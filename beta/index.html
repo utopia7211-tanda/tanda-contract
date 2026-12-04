@@ -3230,7 +3230,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
           if (bb) { const t3 = document.createElement('b'); t3.textContent = bb.h; d.insertBefore(t3, d.firstChild); const sp = document.createElement('div'); sp.innerHTML = fmtLegal(bb.lead); d.appendChild(sp);
             if (bb.rest) { const key = 'bb' + bb.h, dt = document.createElement('details'); dt.className = 'more'; dt.open = OPEN.has(key); dt.innerHTML = `<summary><i class="o">자세한 내용 보기 ▾</i><i class="c">내용 접기 ▴</i></summary><div class="kvs lg">${fmtLegal(bb.rest)}</div>`; dt.ontoggle = () => { dt.open ? OPEN.add(key) : OPEN.delete(key); }; d.appendChild(dt); } }
           else { const sm = summOf(it.title || it.only, it.text);
-            if (sm) { const sd = document.createElement('div'); sd.className = 'sum'; sd.innerHTML = `<em>한눈에 보기</em>${fmtLegal(sm)}`; d.appendChild(sd); const ol = document.createElement('div'); ol.className = 'orig'; ol.textContent = '원문'; d.appendChild(ol); }
+            if (sm) { const sd = document.createElement('div'); sd.className = 'sum'; sd.innerHTML = fmtLegal(sm); d.appendChild(sd); const ol = document.createElement('div'); ol.className = 'orig'; ol.textContent = '원문'; d.appendChild(ol); }
             const sp = document.createElement('div'); sp.innerHTML = fmtLegal(it.text); d.appendChild(sp); } }
         card.appendChild(d); }
       else { if (!cvs[g.pi]) cvs[g.pi] = await pageCanvas(g.pi, 1); const sn = snippet(g.pi, g, cvs); if (sn) card.appendChild(sn); }
