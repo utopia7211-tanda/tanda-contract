@@ -3456,7 +3456,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     const add = kind === 'add';
     if (!add && blockIfMissing()) return;
     const v = V(), code = await window.__packW({ t: TYPE, m: MODE, v: VALS[TYPE], sel: SHEET_SEL[TYPE], at: new Date().toISOString(), es: 1, ...(add ? { ch: { who: 'c', kind: 'add', prev: {}, c: [], u: [], a: [] } } : {}) });
-    const url = GHB + '#e=' + encodeURIComponent(code);
+    const url = GHB + '?v=' + Date.now().toString(36) + '#e=' + encodeURIComponent(code);
     const msg = add ? `[탄다 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자(${v.adName || ''}) 등록 신청서입니다. 아래 링크를 눌러 확인하고 서명해 주세요. 서명 후 추가운전자에게 서명 링크를 보내게 됩니다. (링크 유효 14일)\n${url}` : `[탄다 전자계약] ${v.custName || ''} 고객님, 아래 링크를 눌러 장기렌트 계약서를 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 계약서 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}`;
     lb.hidden = false;
     lb.innerHTML = `<b>고객에게 보낼 서명 링크</b><textarea id="esLinkTx" readonly style="width:100%;height:96px;margin:6px 0;font-size:12px;box-sizing:border-box">${esc2(msg)}</textarea>
@@ -3471,7 +3471,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     const v = V(), prev = { ...(ES.prev || {}) };
     for (const w of Object.keys(mine())) prev[w] = { st: ES.st[w], at: ES.at[w], dev: navigator.userAgent.slice(0, 140) };
     const code = await window.__packW({ t: TYPE, m: MODE, v: VALS[TYPE], sel: SHEET_SEL[TYPE], at: ES.linkAt || new Date().toISOString(), es: 1, ch: { who: nx, prev, c: [...ES.checks], u: [...ES.used], a: [...ES.ad], kind: ES.kind || '', vf: ES.vf || [] } });
-    const url = GHB + '#e=' + encodeURIComponent(code), rurl = GHB + '#r=' + encodeURIComponent(code), nm = nameOf(nx) || '', ph = String((nx === 'g' ? v.gPhone : v.adPhone) || ''), r = ES.remote || {};
+    const url = GHB + '?v=' + Date.now().toString(36) + '#e=' + encodeURIComponent(code), rurl = GHB + '?v=' + Date.now().toString(36) + '#r=' + encodeURIComponent(code), nm = nameOf(nx) || '', ph = String((nx === 'g' ? v.gPhone : v.adPhone) || ''), r = ES.remote || {};
     const toNext = `[탄다 전자계약] ${nm}님, ${v.custName || ''}님의 장기렌트 계약에 ${ROLE[nx]}로 서명이 필요합니다. 아래 링크를 눌러 내용을 확인하고 서명해 주세요. (담당 ${r.staff || ''} ${r.phone || ''} · 링크 유효 14일)\n${url}`;
     const toStaff = `[탄다 전자계약] ${v.custName || ''}님 계약 — ${ROLE[ES.who]} 서명 완료. 아래 링크를 열어 ${ROLE[nx]} ${nm}님(${ph})과 통화로 본인 확인${nx === 'g' ? ' · 보증 내용 설명' : ''}을 한 뒤 서명 링크를 보내 주세요. (영업사원 로그인 필요)\n${rurl}`;
     const sms = (num, body) => `sms:${String(num).replace(/[^\d]/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(body)}`;
@@ -3563,7 +3563,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       $('esVf').onchange = async e => {
         if (!e.target.checked) { $('esVfBtns').hidden = true; return; }
         o.ch.vf = [...(o.ch.vf || []), { by: me, role: nx, at: new Date().toISOString() }];
-        const code = await window.__packW(o), url = GHB + '#e=' + encodeURIComponent(code);
+        const code = await window.__packW(o), url = GHB + '?v=' + Date.now().toString(36) + '#e=' + encodeURIComponent(code);
         const msg = `[탄다 전자계약] ${nm || ''}님, ${v.custName || ''}님의 장기렌트 ${o.ch.kind === 'add' ? '추가운전자 등록 신청서' : '계약'}에 ${ROLE[nx]}로 서명이 필요합니다. 아래 링크를 눌러 내용을 확인하고 서명해 주세요. (담당 ${me} · 링크 유효 14일)\n${url}`;
         $('esVfTx').value = msg; $('esVfSms').href = `sms:${ph.replace(/[^\d]/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}`; $('esVfBtns').hidden = false;
         $('esVfShare').onclick = async () => { try { await navigator.share({ text: msg }); } catch (x) { try { await navigator.clipboard.writeText(msg); $('esTip').textContent = '복사했습니다. 카톡 대화방에 붙여넣어 보내세요.'; } catch (y) { $('esVfTx').select(); } } };
