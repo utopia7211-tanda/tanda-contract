@@ -2964,6 +2964,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     '#esOv .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}#esOv .bar .btn{flex:1;max-width:360px}' +
     '#esOv canvas.pg{width:100%;height:auto;border:1px solid #ccc;border-radius:6px;touch-action:manipulation}#esOv .tip{font-size:13px;color:#b00010;min-height:20px}#esOv .pad{width:100%;height:220px;border:2px dashed #999;border-radius:10px;touch-action:none;background:#fff}' +
     '#esOv .x{position:absolute;top:10px;right:12px;border:0;background:#eee;border-radius:999px;padding:6px 12px;font-size:14px}#esOv label.ag{display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-weight:600}#esOv label.ag input{width:22px;height:22px;flex:none}';
+  css.textContent += '#esOv .ci .tx .sum{margin:6px 0 10px;padding:10px 12px;border-radius:10px;background:#eef4ff;border:1px solid #c9daff;font-size:15.5px;line-height:1.6;font-weight:600;white-space:normal}#esOv .ci .tx .sum em{display:block;font-style:normal;font-size:12.5px;color:#1d4ed8;font-weight:700;margin-bottom:2px}#esOv .ci .tx .orig{font-size:12.5px;color:#888;margin:0 0 2px}';
   css.textContent += '#esOv .ci .tx mark{background:#fff1b8;color:inherit;font-weight:700;padding:0 2px;border-radius:3px}#esOv .kvs.lg{white-space:pre-wrap;font-size:15px;line-height:1.65;padding:4px 12px 10px}';
   css.textContent += '#esOv details.more{margin:8px 0 2px;border:1px solid #e3e6ea;border-radius:10px;background:#f8f9fb}#esOv details.more summary{list-style:none;padding:10px 12px;font-size:14px;color:#1d4ed8;font-weight:600}#esOv details.more summary::-webkit-details-marker{display:none}#esOv details.more summary i{font-style:normal}#esOv details.more .c,#esOv details.more[open] .o{display:none}#esOv details.more[open] .c{display:inline}#esOv details.more .kvs{padding:0 12px 8px;margin:0}';
   css.textContent += '#esOv label.allag{display:flex;gap:12px;align-items:flex-start;margin:16px 0 6px;padding:14px;border:2px solid #111;border-radius:12px;background:#fff;cursor:pointer}#esOv label.allag.on{border-color:#1d7a3a;background:#e8f3ec}#esOv label.allag input{width:26px;height:26px;flex:none;margin:0;accent-color:#1d7a3a}#esOv label.allag b{display:block;font-size:17px}#esOv label.allag small{display:block;font-size:13px;color:#555;line-height:1.5;margin-top:3px}#esOv .ob.ch{border-top:1px dashed #ddd}#esOv .ob button:disabled{opacity:.4}';
@@ -3133,6 +3134,27 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   }
   // 동의 항목 (글자로 크게)
   const OPEN = new Set();
+  // 한눈에 보기: 특약 · 계약 주요 내용 한 줄 요약 (원문은 아래에 그대로 · PDF에는 원문만)
+  const g1 = (t, re, d) => { const m = String(t).match(re); return m ? m[1] : d; };
+  const SUMM = [
+    [/^\s*제\s*1\s*조\s*\(정보수집\)/, t => 'FMS 단말기를 달아 차량 위치 · 운행 정보를 수집하며, 반납과 정산이 모두 끝날 때까지 보관합니다.'],
+    [/^\s*제\s*2\s*조\s*\(운행통제/, t => `대여료를 ${g1(t, /\[?(\d+)일\]?\s*이상 연체하거나/, '2')}일 연체하면 미리 알린 뒤 정차 중 시동이 제한되고, ${g1(t, /\[?(\d+)일\]?\s*이상 연체한 경우/, '5')}일 연체하면 계약이 자동 해지되어 차량을 강제로 회수합니다. 회수 비용은 고객 부담입니다.`],
+    [/^\s*제\s*3\s*조\s*\(면책\)/, t => '정당한 운행 통제 · 차량 회수로 생긴 손해는 회사가 책임지지 않으며, 대여료 감면 · 반환이나 민사 · 형사상 책임을 물을 수 없습니다.'],
+    [/^\s*제\s*4\s*조\s*\(관리책임/, t => '운행이 통제된 동안에도 차량 관리 책임은 고객에게 있고, 그 기간의 과태료 · 파손 · 도난 · 배터리 방전 비용은 고객 부담입니다.'],
+    [/^\s*제\s*5\s*조\s*\(단말기/, t => 'FMS 단말기를 떼거나 전원 · 통신을 끊으면 운행 통제 · 계약 해지될 수 있고, 재설치 · 수리비는 고객 부담입니다.'],
+    [/^차량계약$/, t => '출고 전에 세금 · 차량 가격이 바뀌면 월 대여료가 달라질 수 있고, 원하지 않으면 계약을 철회할 수 있습니다.'],
+    [/^중도해지수수료$/, t => `계약기간 중 차량을 반납하면 남은 대여료에 수수료율(${g1(t, /수수료율:\s*([\d.]+%)/, '')})을 곱한 중도해지수수료를 냅니다.`],
+    [/^초과운행부담금$/, t => { const a = g1(t, /이하\s*1km\s*당\s*([\d,]+원)/, ''), b = g1(t, /초과\s*1km\s*당\s*([\d,]+원)/, ''); return `약정 주행거리를 넘겨 달리면 넘은 거리만큼 1km당 ${a && b ? `${a}(1만km 이하) · ${b}(1만km 초과)` : '정해진 요금'}을 냅니다.`; }],
+    [/^보험조건/, t => '계약서에 정한 운전자가 아닌 사람이 운전하다 사고가 나면 보험 처리가 되지 않고, 사고 비용 전액을 고객이 냅니다.'],
+    [/^사고처리$/, t => '사고가 나면 회사 양식의 사고경위서를 내야 하고, 회사에 불리한 합의를 상대방과 마음대로 하면 안 됩니다. 어기면 생긴 손해를 배상합니다.'],
+    [/^반환지연$/, t => '계약이 끝난 뒤 늦게 반납하면 위약금과 별도로 늦은 기간의 대여료를 내고, 그동안 난 사고는 고객이 책임집니다.'],
+    [/^계약해지$/, t => `고객 잘못으로 수리비가 차량 장부가액의 ${g1(t, /장부가액의\s*([\d.]+%)/, '80%')}를 넘거나, 과실 50% 이상 사고와 단독 사고가 합쳐 3회 이상이면 계약이 해지되고 차량을 돌려받습니다.`],
+    [/^차량반환$/, t => '계약이 끝나면 처음 받은 상태(판금 · 도장이 필요 없는 상태, 차 키 전부)로 회사가 정한 곳에 반납합니다.'],
+    [/^대여료\s*연체$/, t => `대여료 · 보증금을 ${g1(t, /(\d+)일\s*연체\s*시\s*시동/, '2')}일 연체하면 시동이 제한되고, ${g1(t, /(\d+)일\s*연체\s*시\s*계약/, '5')}일 연체하면 계약이 자동 해지됩니다. 이로 인한 손해는 고객 책임입니다.`],
+    [/^미납\s*통행료/, t => `미납 통행료 · 과태료 · 주차료 등이 회사로 오면 건당 ${g1(t, /건당\s*([\d,]+원)/, '')} 처리수수료를 청구하며, 늦게 내서 독촉 · 압류 등이 생기면 비용을 더 청구할 수 있습니다.`],
+  ];
+  function summOf(title, text) { const tt = String(title || String(text || '').trim().split('\n')[0]).trim(), tx = String(text || '').trim();
+    for (const [re, f] of SUMM) if (re.test(re.source.startsWith('^\\s*제') ? tx : tt)) return f(tx); return ''; }
   // 블랙박스 동의: 제목 + 첫 문장만 보이고 나머지는 펼쳐 보기
   const BBH = { '①': '블랙박스 장착 안내 · 사고 영상 제공', '②': '블랙박스 영상정보 수집 · 이용', '③': '위치정보 수집 · 이용 (블랙박스 · 내비게이션)' };
   function BBOX(t) { const m = String(t).match(/^\s*([①②③])\s*([\s\S]*)$/); if (!m || !/블랙박스/.test(t.slice(0, 40))) return null;
@@ -3207,7 +3229,9 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       if (it) { const d = document.createElement('div'); d.className = 'tx'; const ttl = it.title || it.only; if (ttl) { const b2 = document.createElement('b'); b2.textContent = ttl; d.appendChild(b2); } if (it.text) { const bb = BBOX(it.text);
           if (bb) { const t3 = document.createElement('b'); t3.textContent = bb.h; d.insertBefore(t3, d.firstChild); const sp = document.createElement('div'); sp.innerHTML = fmtLegal(bb.lead); d.appendChild(sp);
             if (bb.rest) { const key = 'bb' + bb.h, dt = document.createElement('details'); dt.className = 'more'; dt.open = OPEN.has(key); dt.innerHTML = `<summary><i class="o">자세한 내용 보기 ▾</i><i class="c">내용 접기 ▴</i></summary><div class="kvs lg">${fmtLegal(bb.rest)}</div>`; dt.ontoggle = () => { dt.open ? OPEN.add(key) : OPEN.delete(key); }; d.appendChild(dt); } }
-          else { const sp = document.createElement('div'); sp.innerHTML = fmtLegal(it.text); d.appendChild(sp); } }
+          else { const sm = summOf(it.title || it.only, it.text);
+            if (sm) { const sd = document.createElement('div'); sd.className = 'sum'; sd.innerHTML = `<em>한눈에 보기</em>${fmtLegal(sm)}`; d.appendChild(sd); const ol = document.createElement('div'); ol.className = 'orig'; ol.textContent = '원문'; d.appendChild(ol); }
+            const sp = document.createElement('div'); sp.innerHTML = fmtLegal(it.text); d.appendChild(sp); } }
         card.appendChild(d); }
       else { if (!cvs[g.pi]) cvs[g.pi] = await pageCanvas(g.pi, 1); const sn = snippet(g.pi, g, cvs); if (sn) card.appendChild(sn); }
       const row = document.createElement('div'); row.className = 'ob';
