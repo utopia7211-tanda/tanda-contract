@@ -1399,7 +1399,9 @@ async function shareOrOpen(blob, name) {
 }
 function offerFile(blob, name) {   // claude.ai 조직 밖(비멤버)은 파일 받기가 막힘 → 작성 내용을 담은 링크로 PDF 저장 전용 화면(GitHub)을 열어 저장
   status('stPdf', `이 화면에서는 PDF를 바로 받을 수 없습니다. 아래 [PDF 저장 화면 열기]를 누르면 새 창에서 작성한 내용 그대로 PDF가 저장됩니다.${MODE === 'contract' ? '\n▶ 차량인도시 "인수증"버튼을 눌러 계약서류 작성을 완료하세요.' : ''}`, 'err');
+  try { localStorage.setItem('tanda_dl_blocked', '1'); } catch (e) {}   // 다음부터는 [PDF 저장] 한 번에 저장 화면으로
   if (window.__ghLink) window.__ghLink();
+  if (window.__ghDirect) window.__ghDirect();
 }
 async function savePdfBlob(blob, name, extra) {
   const dl = await downloads();
@@ -2766,6 +2768,22 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       gl.href = GH + '#w=' + encodeURIComponent(code); gl.style.display = 'block'; gl.scrollIntoView({ block: 'nearest' });
     } catch (e) { console.error(e); const w = $('btnWCopy'); if (w) w.classList.remove('ghost'); }
   };
+  // 저장이 막혔던 기기: [PDF 저장] 자체를 저장 화면 링크로 바꿔 한 번에 이동 (새 창은 사용자가 누른 링크로만 열 수 있음)
+  const onGh = /github\.io$/.test(location.hostname) || /#w=/.test(location.hash);
+  const pb = $('btnPdf'), go = document.createElement('a'); go.id = 'btnPdfGo'; go.className = 'btn'; go.target = '_blank'; go.rel = 'noopener'; go.href = GH;
+  go.style.cssText = 'display:none;text-decoration:none;text-align:center'; pb.parentNode.insertBefore(go, pb.nextSibling);
+  let gt = 0; const refresh = () => { clearTimeout(gt); gt = setTimeout(async () => {
+    try { const code = await packW({ t: TYPE, m: MODE, v: VALS[TYPE] || {}, at: new Date().toISOString(), s: window.__sgCred ? window.__sgCred() : null, na: (() => { try { return ATT.length + (MODE === 'receipt' ? RATT.reg.pages.length + RATT.ins.pages.length : 0); } catch (e) { return 0; } })() }); go.href = GH + '#w=' + encodeURIComponent(code); } catch (e) {}
+  }, 120); };
+  let ghOn = false;
+  window.__ghDirect = () => {
+    if (onGh || ghOn) return; ghOn = true; go.textContent = (pb.textContent || 'PDF 저장') + ' ↗'; pb.style.display = 'none'; go.style.display = ''; refresh();
+    ['input', 'change', 'click', 'focusout'].forEach(ev => document.addEventListener(ev, e => { if (e.target !== go) refresh(); }, true));
+    setInterval(refresh, 3000);
+    new MutationObserver(() => { go.textContent = (pb.textContent || 'PDF 저장') + ' ↗'; }).observe(pb, { childList: true, characterData: true, subtree: true });
+  };
+  go.addEventListener('click', e => { if (blockIfMissing()) { e.preventDefault(); return; } status('stPdf', '새 창에서 PDF를 저장합니다. 창이 열리지 않으면 다시 눌러 주세요.', 'ok'); });
+  if (!onGh) { let bl = false; try { bl = localStorage.getItem('tanda_dl_blocked') === '1'; } catch (e) {} if (bl) setTimeout(window.__ghDirect, 0); }
   { const sk = document.querySelector('.sticky'); const sync = () => { if (sk) box.classList.toggle('wzh', sk.classList.contains('wzh')); }; if (sk) { new MutationObserver(sync).observe(sk, { attributes: true, attributeFilter: ['class'] }); sync(); } }   // 단계별 화면: [PDF 저장] 버튼과 같이 보이고 숨김
   $('btnWCopy').onclick = async () => {
     const V = VALS[TYPE] || {};
