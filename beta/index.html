@@ -2950,7 +2950,8 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     const L = LAYOUT[TYPE], cs = [];
     L.checkboxes.forEach((c, i) => { if (c.page === pi && (c.box || c.rect) && CONSENT.test(c.caption || '') && !base.has(i)) cs.push({ i, c, b: c.box || squareFrom(c.rect, L.pages[pi]) }); });
     const gs = [];
-    for (const x of cs) { const g = gs.find(g => Math.abs(g.y - x.b[1]) < 9); if (g) g.m.push(x); else gs.push({ y: x.b[1], m: [x] }); }
+    const CHAN = /^(문자·알림톡|전화|이메일)$/;
+    for (const x of cs) { const ch = CHAN.test(x.c.caption || ''), g = gs.find(g => !!g.chan === ch && Math.abs(g.y - x.b[1]) < 9); if (g) g.m.push(x); else gs.push({ y: x.b[1], m: [x], chan: ch }); }
     gs.forEach(g => { g.multi = !g.m.some(x => /동의|^예$|아니오/.test(x.c.caption)); g.ok = g.multi || g.m.some(x => ES.checks.has(x.i)); g.no = g.m.some(x => ES.checks.has(x.i) && /미동의|비동의|하지 않음|아니오/.test(x.c.caption)); });
     return gs;
   }
@@ -2963,6 +2964,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     '#esOv .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}#esOv .bar .btn{flex:1;max-width:360px}' +
     '#esOv canvas.pg{width:100%;height:auto;border:1px solid #ccc;border-radius:6px;touch-action:manipulation}#esOv .tip{font-size:13px;color:#b00010;min-height:20px}#esOv .pad{width:100%;height:220px;border:2px dashed #999;border-radius:10px;touch-action:none;background:#fff}' +
     '#esOv .x{position:absolute;top:10px;right:12px;border:0;background:#eee;border-radius:999px;padding:6px 12px;font-size:14px}#esOv label.ag{display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-weight:600}#esOv label.ag input{width:22px;height:22px;flex:none}';
+  css.textContent += '#esOv label.allag{display:flex;gap:12px;align-items:flex-start;margin:16px 0 6px;padding:14px;border:2px solid #111;border-radius:12px;background:#fff;cursor:pointer}#esOv label.allag.on{border-color:#1d7a3a;background:#e8f3ec}#esOv label.allag input{width:26px;height:26px;flex:none;margin:0;accent-color:#1d7a3a}#esOv label.allag b{display:block;font-size:17px}#esOv label.allag small{display:block;font-size:13px;color:#555;line-height:1.5;margin-top:3px}#esOv .ob.ch{border-top:1px dashed #ddd}#esOv .ob button:disabled{opacity:.4}';
   css.textContent += '#esOv .chips2{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 -2px;scrollbar-width:none}#esOv .chips2 button{flex:none;border:1px solid #ccc;background:#fff;color:#333;border-radius:999px;padding:6px 11px;font-size:12.5px}#esOv .chips2 button.on{background:#111;color:#fff;border-color:#111}#esOv .chips2 button.ok{background:#e8f3ec;border-color:#9cc7a8}' +
     '#esOv .sh{font-size:15px;margin:16px 0 4px;color:#111}#esOv .kv>div{display:flex;justify-content:space-between;gap:14px;padding:10px 2px;border-bottom:1px solid #eee;font-size:15.5px}#esOv .kv span{color:#666;flex:none;max-width:45%}#esOv .kv b{text-align:right;word-break:keep-all;overflow-wrap:anywhere}' +
     '#esOv .ci{border:1.5px solid #cfd8cf;border-radius:12px;margin:10px 0;overflow:hidden;background:#fff}#esOv .ci.need{border-color:#d93025}#esOv .ci .tx{padding:12px 14px 4px;font-size:16px;line-height:1.65;white-space:pre-wrap}#esOv .ci .tx b{display:block;margin-bottom:4px}' +
@@ -3062,8 +3064,12 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       STEPS = STEPS.filter(st => st.k !== 'docs' || st.docs.length);
     }
   }
-  const gRole = g => { try { const it = itemText(g, current().book), t = it ? (it.title || '') + ' ' + (it.only || '') : ''; return /\(연대보증인\)/.test(t) ? 'g' : /\(추가운전자\)/.test(t) ? 'd' : 'c'; } catch (e) { return 'c'; } };
+  const gRole = g => { if (g.chan) return 'c'; try { const it = itemText(g, current().book), t = it ? (it.title || '') + ' ' + (it.only || '') : ''; return /\(연대보증인\)/.test(t) ? 'g' : /\(추가운전자\)/.test(t) ? 'd' : 'c'; } catch (e) { return 'c'; } };
   const isOpt = (g, book) => { if (g.multi) return true; const it = itemText(g, book); return !!(it && /선택/.test([it.title, it.only, it.text].filter(Boolean).join(' ').slice(0, 80))); };
+  const rowOf = g => { const c = g.m[0].c; return c.anchor ? c.anchor[2] : -1; };
+  const chanPair = (g, gs) => gs.find(h => !h.chan && h.pi === g.pi && rowOf(h) === rowOf(g) - 1);
+  const POS = x => !/미동의|비동의|하지 않음|아니오/.test(x.c.caption || '') && /동의|^예$|이상없음|손상 없음/.test(x.c.caption || '');
+  function chanMiss(st) { const gs = stepGroups(st); return gs.some(g => g.chan && (p => p && p.m.some(x => POS(x) && ES.checks.has(x.i)))(chanPair(g, gs)) && !g.m.some(x => ES.checks.has(x.i))); }
   function reqNo(st) { const book = current().book; for (const g of stepGroups(st)) if (g.no && !isOpt(g, book)) { const it = itemText(g, book); return ((it && (it.title || it.only || it.text)) || '동의 항목').split('\n')[0].slice(0, 40); } return ''; }
   const stepGroups = st => st.k === 'cons' ? st.pis.flatMap(pi => groups(pi, base).map(g => ({ ...g, pi }))).filter(g => { const r = gRole(g); return isChain() ? r === ES.who : r === 'c' || !!signers()[r]; }) : [];
   const kv = rows => `<div class="kv">${rows.filter(r => r && r[1] != null && String(r[1]).trim() !== '').map(([a, b]) => `<div><span>${esc2(a)}</span><b>${esc2(b)}</b></div>`).join('')}</div>`;
@@ -3149,6 +3155,8 @@ document.fonts && document.fonts.ready.then(scheduleRender);
         secs.push(secOf[key]); }
       secOf[key].gs.push(g); secOf[key].qs.push(cell(sh, 'C', r) || cell(sh, 'B', r)); g._sec = secOf[key];
     }
+    for (const g of gs) if (g.chan) { const p = chanPair(g, gs); if (p && p._sec) { p._sec.chan = g; g._sec = p._sec; } }
+    const pickChan = (g, on) => { g.m.forEach(x => on ? ES.checks.add(x.i) : ES.checks.delete(x.i)); };
     if (secs.length) {
       let curSh = '';
       for (const sc of secs) {
@@ -3163,9 +3171,17 @@ document.fonts && document.fonts.ready.then(scheduleRender);
         const row = document.createElement('div'); row.className = 'ob';
         for (const [lab, neg] of [['동의함', false], ['동의하지 않음', true]]) {
           const b = document.createElement('button'); b.type = 'button'; const on = ans === (neg ? 'no' : 'yes'); b.textContent = (on ? '✓ ' : '') + lab; b.className = on ? (neg ? 'no' : 'yes') : '';
-          b.onclick = () => { for (const g of sc.gs) { g.m.forEach(y => ES.checks.delete(y.i)); const x = g.m.find(y => /미동의|비동의|하지 않음/.test(y.c.caption || '') === neg); if (x) ES.checks.add(x.i); } consList(el, st); };
+          b.onclick = () => { for (const g of sc.gs) { g.m.forEach(y => ES.checks.delete(y.i)); const x = g.m.find(y => /미동의|비동의|하지 않음/.test(y.c.caption || '') === neg); if (x) ES.checks.add(x.i); }
+            if (sc.chan) { const p = chanPair(sc.chan, gs); if (neg) pickChan(sc.chan, false); else if (p && sc.gs.includes(p) && !sc.chan.m.some(x => ES.checks.has(x.i))) pickChan(sc.chan, true); }
+            consList(el, st); };
           row.appendChild(b); }
         card.appendChild(row);
+        if (sc.chan) { const p = chanPair(sc.chan, gs), agreed = p && p.m.some(x => POS(x) && ES.checks.has(x.i));
+          const cr = document.createElement('div'); cr.className = 'ob ch'; const lb = document.createElement('span'); lb.textContent = '광고 수신 채널'; cr.appendChild(lb);
+          sc.chan.m.forEach(x => { const on = ES.checks.has(x.i), b = document.createElement('button'); b.type = 'button'; b.disabled = !agreed; b.textContent = (on ? '✓ ' : '') + x.c.caption; b.className = on ? 'yes' : '';
+            b.onclick = () => { on ? ES.checks.delete(x.i) : ES.checks.add(x.i); consList(el, st); }; cr.appendChild(b); });
+          card.appendChild(cr);
+          if (agreed && !sc.chan.m.some(x => ES.checks.has(x.i))) { const w3 = document.createElement('div'); w3.className = 'warn'; w3.textContent = '광고를 받을 채널을 하나 이상 골라 주세요.'; card.appendChild(w3); card.classList.add('need'); } }
         if (ans === 'no' && !sc.opt) { const w2 = document.createElement('div'); w2.className = 'warn'; w2.textContent = '필수 항목입니다. 동의하지 않으면 계약할 수 없습니다.'; card.appendChild(w2); card.classList.add('need'); }
         el.appendChild(card);
       }
@@ -3187,6 +3203,19 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       if (g.no && !isOpt(g, book)) { const w2 = document.createElement('div'); w2.className = 'warn'; w2.textContent = RCPT() ? '필수 확인 항목입니다. 「아니오」이면 인수를 진행할 수 없으니 담당자에게 알려 주세요.' : '필수 항목입니다. 동의하지 않으면 계약할 수 없습니다.'; card.appendChild(w2); card.classList.add('need'); }
       else if (!g.multi && isOpt(g, book)) { const t2 = document.createElement('div'); t2.className = 'opt'; t2.textContent = '선택 항목 · 동의하지 않아도 계약할 수 있습니다'; card.insertBefore(t2, card.firstChild); }
       el.appendChild(card);
+    }
+    // 하단: 전체 동의 (선택 항목 포함 · 한 번에)
+    const tgt = gs.filter(g => g.chan || g.m.some(POS));
+    if (tgt.length > 1) {
+      const allOn = tgt.every(g => g.chan ? g.m.every(x => ES.checks.has(x.i)) : g.m.some(x => POS(x) && ES.checks.has(x.i)) && !g.no);
+      const w = document.createElement('label'); w.className = 'allag' + (allOn ? ' on' : '');
+      w.innerHTML = `<input type="checkbox"${allOn ? ' checked' : ''}><span><b>${RCPT() ? '위 항목을 모두 확인했습니다' : '위 동의 항목에 모두 동의합니다'}</b><small>${RCPT() ? '모든 항목이 「예 · 이상없음」으로 선택됩니다.' : '선택 항목과 광고 수신 채널까지 모두 「동의」로 선택됩니다. 원하지 않는 선택 항목은 위에서 다시 바꿀 수 있습니다.'}</small></span>`;
+      w.querySelector('input').onchange = e => { const on = e.target.checked;
+        for (const g of tgt) { if (g.chan) { pickChan(g, on); continue; }
+          if (on) { const x = g.m.find(POS); if (!g.multi) g.m.forEach(y => ES.checks.delete(y.i)); ES.checks.add(x.i); }
+          else g.m.forEach(y => ES.checks.delete(y.i)); }
+        consList(el, st); };
+      el.appendChild(w);
     }
   }
   // 약관: 2단 원문을 단(열)별로 잘라 휴대폰 폭에 맞게
@@ -3282,6 +3311,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       if (st.k === 'adchk' && ES.ad.size < AD_ITEMS.length) return tip(`확인하지 않은 항목이 ${AD_ITEMS.length - ES.ad.size}개 있습니다.`);
       if (st.k === 'used' && ES.used.size < USED_ITEMS.length) return tip(`확인하지 않은 항목이 ${USED_ITEMS.length - ES.used.size}개 있습니다.`);
       const req = reqNo(st); if (req) return tip(`「${req}」은(는) 필수 항목입니다. 동의하지 않으면 ${RCPT() ? '인수를 진행할 수 없습니다. 담당자에게 알려 주세요' : '계약할 수 없습니다'}.`);
+      if (chanMiss(st)) return tip('광고성 정보 수신에 동의하셨다면 받을 채널(문자·알림톡 / 전화 / 이메일)을 하나 이상 골라 주세요.');
       const left = stepGroups(st).filter(g => !g.ok).length; if (left) return tip(`동의 여부를 고르지 않은 항목이 ${left}개 있습니다. 빨간 테두리 항목을 골라 주세요.`);
       if (st.k === 'damage') { const nd = noDmgIdx(st); if (!ES.photos.length && !(nd >= 0 && ES.checks.has(nd))) return tip('손상 부위 사진을 올리거나 「외관 손상 없음」을 체크해 주세요.');
         const bad = ES.photos.findIndex(p => !p.part || !p.dmg); if (bad >= 0) return tip(`사진 ${bad + 1}의 부위 번호와 손상 내용을 골라 주세요.`); }
