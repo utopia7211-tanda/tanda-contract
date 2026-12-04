@@ -1397,9 +1397,9 @@ async function shareOrOpen(blob, name) {
   try { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 120000); return 'tried'; } catch (e) {}
   return null;
 }
-function offerFile(blob, name) {   // claude.ai 조직 밖(비멤버)은 파일 받기·공유·새 창이 모두 막힘 → 작성 내용 코드로 본사에 출력 요청
-  status('stPdf', `이 화면에서는 PDF를 받을 수 없습니다(claude.ai 조직 멤버만 저장 가능). 아래 [작성 내용 복사]를 눌러 카톡으로 본사에 보내 주세요. 본사가 PDF로 만들어 드립니다.${MODE === 'contract' ? '\n▶ 차량인도시 "인수증"버튼을 눌러 계약서류 작성을 완료하세요.' : ''}`, 'err');
-  const w = $('btnWCopy'); if (w) { w.classList.remove('ghost'); w.scrollIntoView({ block: 'nearest' }); }
+function offerFile(blob, name) {   // claude.ai 조직 밖(비멤버)은 파일 받기가 막힘 → 작성 내용을 담은 링크로 PDF 저장 전용 화면(GitHub)을 열어 저장
+  status('stPdf', `이 화면에서는 PDF를 바로 받을 수 없습니다. 아래 [PDF 저장 화면 열기]를 누르면 새 창에서 작성한 내용 그대로 PDF가 저장됩니다.${MODE === 'contract' ? '\n▶ 차량인도시 "인수증"버튼을 눌러 계약서류 작성을 완료하세요.' : ''}`, 'err');
+  if (window.__ghLink) window.__ghLink();
 }
 async function savePdfBlob(blob, name, extra) {
   const dl = await downloads();
@@ -2700,6 +2700,8 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     b.append(s, x);
   }
   function apply(p) { ME = p; badge(); syncForm(); try { scheduleRender(); } catch (e) {} }
+  window.__sgCred = () => getSaved();   // PDF 저장 화면(GitHub)으로 로그인 상태 넘기기
+  window.__sgLogin = async c => { if (!c || !c.n || !c.p) return false; const r = await lookup(c.n, c.p); if (r.err) return false; putSaved({ n: c.n, p: c.p }, MOBILE); ov.hidden = true; msg(''); apply(r.prof); return true; };
   function show(t) { ov.hidden = false; msg(t); setTimeout(() => { const n = document.getElementById('sgName'); if (n) n.focus(); }, 50); }
   const ERR = {
     nolist: '사용자 명단을 불러오지 못했습니다. 잠시 후 새로고침하거나 본부(1899-5875)에 문의하세요.',
@@ -2754,6 +2756,16 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     + '<div style="margin-top:6px;color:#555">PDF 저장이 안 되는 화면이면 이 버튼을 누르고, 복사된 내용을 <b>카톡으로 본사에 보내세요</b>. 본사가 그대로 PDF로 만들어 드립니다. (첨부 사진은 함께 가지 않으니 따로 보내 주세요)</div>'
     + '<textarea id="wcText" readonly style="display:none;width:100%;margin-top:6px;height:90px;font-size:12px"></textarea><div class="status" id="stW"></div>';
   const st = $('stPdf'); st.parentNode.insertBefore(box, st.nextSibling);
+  const GH = 'https://utopia7211-tanda.github.io/tanda-contract/';
+  const gl = document.createElement('a'); gl.id = 'btnGh'; gl.className = 'btn'; gl.target = '_blank'; gl.rel = 'noopener'; gl.href = GH;
+  gl.style.cssText = 'display:none;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;margin-bottom:8px;background:#1d7a3a;border-color:#1d7a3a;color:#fff';
+  gl.textContent = 'PDF 저장 화면 열기 (새 창) →'; box.insertBefore(gl, box.firstChild);
+  window.__ghLink = async () => {
+    try {
+      const code = await packW({ t: TYPE, m: MODE, v: VALS[TYPE] || {}, at: new Date().toISOString(), s: window.__sgCred ? window.__sgCred() : null, na: (() => { try { return ATT.length + (MODE === 'receipt' ? RATT.reg.pages.length + RATT.ins.pages.length : 0); } catch (e) { return 0; } })() });
+      gl.href = GH + '#w=' + encodeURIComponent(code); gl.style.display = 'block'; gl.scrollIntoView({ block: 'nearest' });
+    } catch (e) { console.error(e); const w = $('btnWCopy'); if (w) w.classList.remove('ghost'); }
+  };
   { const sk = document.querySelector('.sticky'); const sync = () => { if (sk) box.classList.toggle('wzh', sk.classList.contains('wzh')); }; if (sk) { new MutationObserver(sync).observe(sk, { attributes: true, attributeFilter: ['class'] }); sync(); } }   // 단계별 화면: [PDF 저장] 버튼과 같이 보이고 숨김
   $('btnWCopy').onclick = async () => {
     const V = VALS[TYPE] || {};
@@ -2788,6 +2800,22 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   document.addEventListener('paste', e => { const s = (e.clipboardData && e.clipboardData.getData('text')) || ''; if (!/TANDA1W:/.test(s)) return; e.preventDefault(); e.stopImmediatePropagation(); ci.value = s.trim(); tryW(s); }, true);
   const bp = $('btnPaste'); if (bp) { const old = bp.onclick; bp.onclick = async function () { let t = ''; try { t = await navigator.clipboard.readText(); } catch (x) {} if (/TANDA1W:/.test(t)) { ci.value = t.trim(); tryW(t); } else if (old) old.apply(this, arguments); }; }
   const rs = $('btnReset'); if (rs) rs.addEventListener('click', () => { window.__WSTAFF = null; }, true);
+  // 3) PDF 저장 화면(GitHub): 링크로 넘어온 작성 내용 + 로그인 자동 적용 → PDF 저장
+  const hm = location.hash.match(/^#w=(.+)$/);
+  if (hm) {
+    const raw = decodeURIComponent(hm[1]);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}   // 주소창·방문기록에 작성 내용을 남기지 않음
+    (async () => {
+      for (let i = 0; i < 100 && !(window.TANDA_STAFF && window.__sgLogin); i++) await new Promise(r => setTimeout(r, 100));
+      let o = null; try { o = await unpackW(raw); } catch (e) {}
+      if (!o) { status('stCode', '작성 내용을 읽지 못했습니다. 원래 화면에서 [PDF 저장 화면 열기]를 다시 눌러 주세요.', 'err'); return; }
+      if (o.s) await window.__sgLogin(o.s);
+      await tryW(PFX + raw);
+      if (o.na > 0) { const t = `작성한 내용을 불러왔습니다 (고객 ${o.v.custName || '-'}). 첨부했던 사진 ${o.na}장은 함께 넘어오지 않습니다. 이 화면에서 사진을 다시 첨부한 뒤 [PDF 저장]을 누르세요.`; status('stCode', t, 'err'); status('stPdf', t, 'err'); return; }
+      status('stCode', `작성한 내용을 불러왔습니다 (고객 ${o.v.custName || '-'}). PDF를 저장합니다…`, 'ok');
+      setTimeout(() => { const b = $('btnPdf'); if (b) b.click(); }, 1500);
+    })();
+  }
 }
 </script>
 </body>
