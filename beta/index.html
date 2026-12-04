@@ -2964,6 +2964,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     '#esOv .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}#esOv .bar .btn{flex:1;max-width:360px}' +
     '#esOv canvas.pg{width:100%;height:auto;border:1px solid #ccc;border-radius:6px;touch-action:manipulation}#esOv .tip{font-size:13px;color:#b00010;min-height:20px}#esOv .pad{width:100%;height:220px;border:2px dashed #999;border-radius:10px;touch-action:none;background:#fff}' +
     '#esOv .x{position:absolute;top:10px;right:12px;border:0;background:#eee;border-radius:999px;padding:6px 12px;font-size:14px}#esOv label.ag{display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-weight:600}#esOv label.ag input{width:22px;height:22px;flex:none}';
+  css.textContent += '#esOv details.more{margin:8px 0 2px;border:1px solid #e3e6ea;border-radius:10px;background:#f8f9fb}#esOv details.more summary{list-style:none;padding:10px 12px;font-size:14px;color:#1d4ed8;font-weight:600}#esOv details.more summary::-webkit-details-marker{display:none}#esOv details.more summary i{font-style:normal}#esOv details.more .c,#esOv details.more[open] .o{display:none}#esOv details.more[open] .c{display:inline}#esOv details.more .kvs{padding:0 12px 8px;margin:0}';
   css.textContent += '#esOv label.allag{display:flex;gap:12px;align-items:flex-start;margin:16px 0 6px;padding:14px;border:2px solid #111;border-radius:12px;background:#fff;cursor:pointer}#esOv label.allag.on{border-color:#1d7a3a;background:#e8f3ec}#esOv label.allag input{width:26px;height:26px;flex:none;margin:0;accent-color:#1d7a3a}#esOv label.allag b{display:block;font-size:17px}#esOv label.allag small{display:block;font-size:13px;color:#555;line-height:1.5;margin-top:3px}#esOv .ob.ch{border-top:1px dashed #ddd}#esOv .ob button:disabled{opacity:.4}';
   css.textContent += '#esOv .chips2{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 -2px;scrollbar-width:none}#esOv .chips2 button{flex:none;border:1px solid #ccc;background:#fff;color:#333;border-radius:999px;padding:6px 11px;font-size:12.5px}#esOv .chips2 button.on{background:#111;color:#fff;border-color:#111}#esOv .chips2 button.ok{background:#e8f3ec;border-color:#9cc7a8}' +
     '#esOv .sh{font-size:15px;margin:16px 0 4px;color:#111}#esOv .kv>div{display:flex;justify-content:space-between;gap:14px;padding:10px 2px;border-bottom:1px solid #eee;font-size:15.5px}#esOv .kv span{color:#666;flex:none;max-width:45%}#esOv .kv b{text-align:right;word-break:keep-all;overflow-wrap:anywhere}' +
@@ -3130,6 +3131,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     }
   }
   // 동의 항목 (글자로 크게)
+  const OPEN = new Set();
   async function consList(el, st) {
     const gs = stepGroups(st), book = current().book; el.innerHTML = ''; if (!gs.length) return;
     const cvs = {};
@@ -3165,9 +3167,10 @@ document.fonts && document.fonts.ready.then(scheduleRender);
         const card = document.createElement('div'); card.className = 'ci' + (ans ? '' : ' need');
         if (sc.opt) { const t2 = document.createElement('div'); t2.className = 'opt'; t2.textContent = '선택 항목 · 동의하지 않아도 계약할 수 있습니다'; card.appendChild(t2); }
         const d = document.createElement('div'); d.className = 'tx';
-        d.innerHTML = `<b>${esc2(sc.title.replace(/\[(필수|선택)\]\s*/, ''))}${sc.role && sc.role !== '임차인' ? ` (${esc2(sc.role)})` : ''}</b>` + (sc.lines.length ? `<div class="kvs">${sc.lines.map(([k, v]) => k ? `<div><span>${esc2(k)}</span><p>${esc2(v)}</p></div>` : `<div class="kh">${esc2(v)}</div>`).join('')}</div>` : '')
+        d.innerHTML = `<b>${esc2(sc.title.replace(/\[(필수|선택)\]\s*/, ''))}${sc.role && sc.role !== '임차인' ? ` (${esc2(sc.role)})` : ''}</b>` + (sc.lines.length ? `<details class="more"${OPEN.has(sc.sh + sc.title + sc.role) ? ' open' : ''}><summary><i class="o">자세한 내용 보기 ▾</i><i class="c">내용 접기 ▴</i></summary><div class="kvs">${sc.lines.map(([k, v]) => k ? `<div><span>${esc2(k)}</span><p>${esc2(v)}</p></div>` : `<div class="kh">${esc2(v)}</div>`).join('')}</div></details>` : '')
           + `<div class="q">${esc2([...new Set(sc.qs)].map(q => q.replace(/^위\s*/, '').replace(/\s*\(수신 채널 선택\)/, '').replace(/\s*에?\s*동의하십니까\??\s*$/, '')).join(', '))}에 동의하십니까?</div>`;
         card.appendChild(d);
+        { const dt = d.querySelector('details'), key = sc.sh + sc.title + sc.role; if (dt) dt.ontoggle = () => { dt.open ? OPEN.add(key) : OPEN.delete(key); }; }
         const row = document.createElement('div'); row.className = 'ob';
         for (const [lab, neg] of [['동의함', false], ['동의하지 않음', true]]) {
           const b = document.createElement('button'); b.type = 'button'; const on = ans === (neg ? 'no' : 'yes'); b.textContent = (on ? '✓ ' : '') + lab; b.className = on ? (neg ? 'no' : 'yes') : '';
