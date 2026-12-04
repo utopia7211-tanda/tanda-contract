@@ -3163,7 +3163,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   // 약관·특약 글: 원문은 그대로 두고 읽기 쉽게만 (①②③ 줄 나눔 · 핵심 숫자와 책임 문구 강조)
   function fmtLegal(t) {
     let h = esc2(String(t)).replace(/^\s*(제\s*\d+\s*조\s*\([^)]*\))\s*/, '<b>$1</b>').replace(/\s+(?=[②③④⑤⑥])/g, '\n').replace(/\s+(?=- )/g, '\n');
-    h = h.replace(/(\[?\d[\d,.]*\s*(일|원|%|회|개월|년|배)\]?(?![가-힣])|자동\s?해지|강제로 회수|책임을 지지 않으며|민사·형사상 책임|이의를 제기하지 않기로|부담하며|부담합니다|부담하셔야 합니다|청구할 수 없습니다|보상 처리는 되지 않으며)/g, '<mark>$1</mark>');
+    // (강조 표시 없음)
     return h; }
   async function consList(el, st) {
     const gs = stepGroups(st), book = current().book; el.innerHTML = ''; if (!gs.length) return;
