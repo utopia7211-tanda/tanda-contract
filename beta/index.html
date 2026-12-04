@@ -3130,7 +3130,48 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     const multi = gs.filter(g => g.multi && g.m.length === 1 && /이상없음/.test(g.m[0].c.caption || ''));
     if (multi.length > 1) { const all = document.createElement('button'); all.type = 'button'; all.className = 'btn ghost'; all.style.cssText = 'margin:6px 0;width:100%';
       all.textContent = '✓ 점검 항목 모두 이상없음'; all.onclick = () => { multi.forEach(g => ES.checks.add(g.m[0].i)); consList(el, st); }; el.appendChild(all); }
+    // 개인(신용)정보 동의서: 같은 질문이 반복되지 않게 '사항(①②③…)'별로 묶어 내용과 함께 한 번만 묻기
+    const PRIV = new Set(['신용정보동의', '개인정보동의']), secOf = {}, secs = [];
+    const cell = (sh, c, r) => { try { const v = book.value(sh, c + r); return v == null ? '' : String(v).trim(); } catch (e) { return ''; } };
+    for (const g of gs) {
+      const sh = LAYOUT[TYPE].pages[g.pi].sheet; if (!PRIV.has(sh) || g.m.length !== 2) continue;
+      const c0 = g.m[0].c, r = (c0.anchor ? c0.anchor[2] : -2) + 1; if (r < 1) continue;
+      let hr = 0, sub = 0; for (let rr = r - 1; rr > 0 && !hr; rr--) { const t = cell(sh, 'B', rr); if (/^[①②③④⑤⑥]/.test(t)) hr = rr; else if (!sub && /^\(\d\)/.test(t)) sub = rr; }
+      if (!hr) continue;
+      const role = (cell(sh, 'H', r) || '').replace(/\s/g, ''), key = `${sh}|${sub || hr}|${role}`;
+      if (!secOf[key]) { const top = sub || hr, lines = [];
+        for (let rr = top + 1; rr < r; rr++) { const B = cell(sh, 'B', rr), C = cell(sh, 'C', rr), D = cell(sh, 'D', rr), E = cell(sh, 'E', rr), Gc = cell(sh, 'G', rr), H = cell(sh, 'H', rr);
+          if (/\?$/.test(C) || (!B && !C && !D)) continue; if (/^[①②③④⑤⑥]|^\(\d\)/.test(B)) continue;
+          if (/^▌/.test(B)) { lines.push(['', B.replace(/^▌\s*/, '')]); continue; }
+          if (B === '제공받는 자' && D) continue;
+          if (D && H && !C) lines.push([B, `${D} · 제공 항목: ${H}`]); else if (B) lines.push([B, [C, E, Gc].filter(Boolean).join(' / ')]); else if (C) lines.push(['', [C, E, Gc].filter(Boolean).join(' / ')]); }
+        secOf[key] = { sh, title: (sub ? cell(sh, 'B', hr).replace(/^[①②③④⑤⑥]\s*/, '') + ' — ' + cell(sh, 'B', sub) : cell(sh, 'B', hr).replace(/^[①②③④⑤⑥]\s*/, '')), role, lines, qs: [], gs: [], opt: /선택/.test(cell(sh, 'B', hr)) };
+        secs.push(secOf[key]); }
+      secOf[key].gs.push(g); secOf[key].qs.push(cell(sh, 'C', r) || cell(sh, 'B', r)); g._sec = secOf[key];
+    }
+    if (secs.length) {
+      let curSh = '';
+      for (const sc of secs) {
+        if (sc.sh !== curSh) { curSh = sc.sh; const h = document.createElement('h3'); h.className = 'sh'; h.textContent = TITLE[sc.sh] || sc.sh; el.appendChild(h); }
+        const ans = sc.gs.every(g => g.m.some(x => ES.checks.has(x.i))) ? (sc.gs.some(g => g.no) ? 'no' : 'yes') : '';
+        const card = document.createElement('div'); card.className = 'ci' + (ans ? '' : ' need');
+        if (sc.opt) { const t2 = document.createElement('div'); t2.className = 'opt'; t2.textContent = '선택 항목 · 동의하지 않아도 계약할 수 있습니다'; card.appendChild(t2); }
+        const d = document.createElement('div'); d.className = 'tx';
+        d.innerHTML = `<b>${esc2(sc.title.replace(/\[(필수|선택)\]\s*/, ''))}${sc.role && sc.role !== '임차인' ? ` (${esc2(sc.role)})` : ''}</b>` + (sc.lines.length ? `<div class="kvs">${sc.lines.map(([k, v]) => k ? `<div><span>${esc2(k)}</span><p>${esc2(v)}</p></div>` : `<div class="kh">${esc2(v)}</div>`).join('')}</div>` : '')
+          + `<div class="q">${esc2([...new Set(sc.qs)].map(q => q.replace(/^위\s*/, '').replace(/\s*\(수신 채널 선택\)/, '').replace(/\s*에?\s*동의하십니까\??\s*$/, '')).join(', '))}에 동의하십니까?</div>`;
+        card.appendChild(d);
+        const row = document.createElement('div'); row.className = 'ob';
+        for (const [lab, neg] of [['동의함', false], ['동의하지 않음', true]]) {
+          const b = document.createElement('button'); b.type = 'button'; const on = ans === (neg ? 'no' : 'yes'); b.textContent = (on ? '✓ ' : '') + lab; b.className = on ? (neg ? 'no' : 'yes') : '';
+          b.onclick = () => { for (const g of sc.gs) { g.m.forEach(y => ES.checks.delete(y.i)); const x = g.m.find(y => /미동의|비동의|하지 않음/.test(y.c.caption || '') === neg); if (x) ES.checks.add(x.i); } consList(el, st); };
+          row.appendChild(b); }
+        card.appendChild(row);
+        if (ans === 'no' && !sc.opt) { const w2 = document.createElement('div'); w2.className = 'warn'; w2.textContent = '필수 항목입니다. 동의하지 않으면 계약할 수 없습니다.'; card.appendChild(w2); card.classList.add('need'); }
+        el.appendChild(card);
+      }
+    }
     for (const [j, g] of gs.entries()) {
+      if (g._sec) continue;
       const card = document.createElement('div'); card.className = 'ci' + (g.ok ? '' : ' need');
       const it = itemText(g, book);
       if (it) { const d = document.createElement('div'); d.className = 'tx'; const ttl = it.title || it.only; if (ttl) { const b2 = document.createElement('b'); b2.textContent = ttl; d.appendChild(b2); } if (it.text) d.appendChild(document.createTextNode(it.text)); card.appendChild(d); }
@@ -3553,6 +3594,8 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     '#esOv .tip{font-size:14px;color:#d92d20;font-weight:600;margin:8px 2px;min-height:20px}',
     '#esOv .x{top:14px;right:14px;background:#fff;border:1px solid #e5e7eb;color:#344054;font-weight:600;z-index:4}',
     '#esOv .g2 input,#esOv .g3 input,#esOv .pf select,#esOv .pf input{border:1.5px solid #d0d5dd;border-radius:12px;padding:12px;font-size:16px;background:#fff}',
+    '#esOv .ci .kvs{margin:10px 0 4px;border-top:1px solid #f1f2f4}#esOv .ci .kvs>div{padding:8px 0;border-bottom:1px solid #f1f2f4}#esOv .ci .kvs span{display:block;font-size:12.5px;font-weight:700;color:#667085;margin-bottom:2px}#esOv .ci .kvs p{margin:0;font-size:14.5px;line-height:1.6;color:#344054}#esOv .ci .kvs .kh{font-size:13px;font-weight:700;color:#111827;padding-top:12px}',
+    '#esOv .ci .q{margin-top:12px;font-size:16px;font-weight:700;color:#0b0f19;line-height:1.55}',
     '#esOv ol{background:#fff;border:1px solid #eceef2;border-radius:16px;padding:14px 16px 14px 38px!important;line-height:2!important;color:#344054!important}'
   ].join('');
   paintBox(); setInterval(() => { if (ov.hidden && !ES.cust) paintBox(); }, 4000);
