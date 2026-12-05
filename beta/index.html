@@ -2939,7 +2939,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       for (const s of sp) if (s[0] === 'p' && s[5] && s[5].sig) { const [x0, y0, x1, y1] = s[5].sig; ctx.save(); ctx.fillStyle = '#0b1f66'; ctx.font = `700 ${16 * T.S * k}px ${FONT}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.fillText('위 내용을 충분히 숙지함 (전자서명으로 확인)', T.X((x0 + x1) / 2) * k, T.Y((y0 + y1) / 2) * k, T.S * (x1 - x0) * k); ctx.restore(); }
       const isd = Object.entries(ES.iss || {}).filter(([, t]) => String(t || '').trim());
       if (isd.length) { ctx.save(); ctx.fillStyle = '#b00020'; ctx.font = `600 ${11.5 * T.S * k}px ${FONT}`; ctx.textBaseline = 'middle';
-        for (const [i, t] of isd) { const cb = L.checkboxes[+i]; if (!cb || cb.page !== pi) continue; const b = cb.box || cb.rect; ctx.fillText('이상 있음: ' + String(t).trim(), T.X(850) * k, T.Y((b[1] + b[3]) / 2) * k, T.S * 300 * k); }
+        for (const [i, t] of isd) { const cb = L.checkboxes[+i]; if (!cb || cb.page !== pi) continue; const b = cb.box || cb.rect; const nums = allPh().map((q, ix) => q.item === +i ? ix + 1 : 0).filter(Boolean); ctx.fillText('이상 있음: ' + String(t).trim() + (nums.length ? ` (사진 ${nums.join(', ')})` : ''), T.X(850) * k, T.Y((b[1] + b[3]) / 2) * k, T.S * 300 * k); }
         ctx.restore(); }
     }
     for (const s of sp) {
@@ -2960,9 +2960,9 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     }
     const ink = ES.ink[pi]; if (ink && ink.length) { ctx.save(); ctx.strokeStyle = '#0b1f66'; ctx.lineWidth = 2.6 * T.S * k; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       for (const st of ink) { ctx.beginPath(); st.forEach((q, j) => j ? ctx.lineTo(T.X(q[0]) * k, T.Y(q[1]) * k) : ctx.moveTo(T.X(q[0]) * k, T.Y(q[1]) * k)); if (st.length === 1) ctx.lineTo(T.X(st[0][0] + 1) * k, T.Y(st[0][1]) * k); ctx.stroke(); } ctx.restore(); }
-    if (/_p20\.webp$/.test(pg.img || '') && ES.photos && ES.photos.length) {   // 별첨 손상 내역 표 (사진 내용)
-      const rows = [1081, 1128, 1176, 1224, 1271, 1319, 1366], n = ES.photos.length; ctx.save(); ctx.fillStyle = '#111'; ctx.textBaseline = 'middle';
-      for (let i = 0; i < Math.min(n, 6); i++) { const p = ES.photos[i], y = (rows[i] + rows[i + 1]) / 2, more = i === 5 && n > 6;
+    if (/_p20\.webp$/.test(pg.img || '') && dmgPh().length) {   // 별첨 손상 내역 표 (사진 내용)
+      const rows = [1081, 1128, 1176, 1224, 1271, 1319, 1366], PH = dmgPh(), n = PH.length; ctx.save(); ctx.fillStyle = '#111'; ctx.textBaseline = 'middle';
+      for (let i = 0; i < Math.min(n, 6); i++) { const p = PH[i], y = (rows[i] + rows[i + 1]) / 2, more = i === 5 && n > 6;
         ctx.font = `700 ${14 * T.S * k}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(p.part || '', T.X(160) * k, T.Y(y) * k);
         ctx.font = `400 ${13 * T.S * k}px ${FONT}`; ctx.textAlign = 'left'; ctx.fillText(([p.dmg, p.memo].filter(Boolean).join(' · ') + (more ? ` 외 ${n - 6}건` : '')).slice(0, 44), T.X(238) * k, T.Y(y) * k);
         ctx.textAlign = 'center'; ctx.fillText(more ? `사진 ${i + 1}~${n}` : `사진 ${i + 1}`, T.X(1014) * k, T.Y(y) * k); }
@@ -2998,6 +2998,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     '#esOv .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}#esOv .bar .btn{flex:1;max-width:360px}' +
     '#esOv canvas.pg{width:100%;height:auto;border:1px solid #ccc;border-radius:6px;touch-action:manipulation}#esOv .tip{font-size:13px;color:#b00010;min-height:20px}#esOv .pad{width:100%;height:220px;border:2px dashed #999;border-radius:10px;touch-action:none;background:#fff}' +
     '#esOv .x{position:absolute;top:10px;right:12px;border:0;background:#eee;border-radius:999px;padding:6px 12px;font-size:14px}#esOv label.ag{display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-weight:600}#esOv label.ag input{width:22px;height:22px;flex:none}';
+  css.textContent += '#esOv .iph{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 6px}#esOv .iph span{position:relative}#esOv .iph img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #ddd}#esOv .iph button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#111;color:#fff;font-size:14px;line-height:22px;padding:0}#esOv .iph label{padding:8px 12px;font-size:14px}#esOv .pf textarea{width:100%;box-sizing:border-box;font:inherit;padding:6px;border:1px solid #ccc;border-radius:6px}';
   css.textContent += '#esOv textarea.issx{width:100%;box-sizing:border-box;min-height:64px;margin:8px 0 4px;padding:10px;border:1.5px solid #e0a3ad;border-radius:10px;font:15px/1.5 inherit;font-family:inherit}';
   css.textContent += '#esOv .ci .tx .otx{font-size:14.5px;line-height:1.6;color:#344054}';
   css.textContent += '#esOv .ci .tx .sum{margin:6px 0 10px;padding:10px 12px;border-radius:10px;background:#eef4ff;border:1px solid #c9daff;font-size:15.5px;line-height:1.6;font-weight:600;white-space:normal}#esOv .ci .tx .sum em{display:block;font-style:normal;font-size:12.5px;color:#1d4ed8;font-weight:700;margin-bottom:2px}#esOv .ci .tx .orig{font-size:12.5px;color:#888;margin:0 0 2px}';
@@ -3077,7 +3078,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     '추가운전자의 운전으로 발생한 사고 · 과태료 · 손해 및 계약상 의무는 임차인이 함께 책임집니다.',
     '추가운전자는 위 개인정보(성명 · 생년월일 · 운전면허번호 · 연락처 · 주소)를 운전자격 확인 · 보험 등록 · 계약 관리 목적으로 임대인이 수집 · 이용하고, 보험사에 제공하는 데 동의합니다. 보유기간: 계약 종료 후 관계 법령에서 정한 기간.'];
   const PARTS = [...Array(18).keys()].map(i => String(i + 1)).concat('ABCDEFGHIJKLMNOPQ'.split(''));
-  const DMG = ['스크래치', '찍힘', '도장 불량', '파손', '기타'];
+  const DMG = ['스크래치', '찍힘', '도장 불량', '파손', '오염 · 얼룩', '부품 · 지급품 누락', '작동 이상', '기타'];
   ES.photos = ES.photos || [];
   function mkSteps() {
     if (ADDK()) { const ai = addIdx(); STEPS = [{ k: 'adinfo', title: '추가운전자 등록 정보', pis: [ai] }, { k: 'adchk', title: '확인 및 동의', pis: [ai] }]; return; }
@@ -3211,7 +3212,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     const cvs = {};
     const multi = gs.filter(g => g.multi && g.m.length === 1 && /이상없음/.test(g.m[0].c.caption || ''));
     if (multi.length > 1) { const all = document.createElement('button'); all.type = 'button'; all.className = 'btn ghost'; all.style.cssText = 'margin:6px 0;width:100%';
-      all.textContent = '✓ 점검 항목 모두 이상없음'; all.onclick = () => { multi.forEach(g => { ES.checks.add(g.m[0].i); if (ES.iss) delete ES.iss[g.m[0].i]; }); consList(el, st); }; el.appendChild(all); }
+      all.textContent = '✓ 점검 항목 모두 이상없음'; all.onclick = () => { multi.forEach(g => { ES.checks.add(g.m[0].i); if (ES.iss) delete ES.iss[g.m[0].i]; }); ES.photos = (ES.photos || []).filter(p => p.item == null); consList(el, st); }; el.appendChild(all); }
     // 개인(신용)정보 동의서: 같은 질문이 반복되지 않게 '사항(①②③…)'별로 묶어 내용과 함께 한 번만 묻기
     const PRIV = new Set(['신용정보동의', '개인정보동의']), secOf = {}, secs = [];
     const cell = (sh, c, r) => { try { const v = book.value(sh, c + r); return v == null ? '' : String(v).trim(); } catch (e) { return ''; } };
@@ -3285,8 +3286,15 @@ document.fonts && document.fonts.ready.then(scheduleRender);
         lb.textContent = `${j + 1}. 점검 결과`;
         const b1 = document.createElement('button'); b1.type = 'button'; b1.textContent = (okOn ? '✓ ' : '') + '이상 없음'; b1.className = okOn ? 'yes' : ''; b1.onclick = () => { ES.checks.add(i0); delete ES.iss[i0]; consList(el, st); };
         const b2 = document.createElement('button'); b2.type = 'button'; b2.textContent = (bad ? '✓ ' : '') + '이상 있음'; b2.className = bad ? 'no' : ''; b2.onclick = () => { ES.checks.delete(i0); if (!bad) ES.iss[i0] = ''; consList(el, st); };
+        b1.onclick = () => { ES.checks.add(i0); delete ES.iss[i0]; ES.photos = (ES.photos || []).filter(p => p.item !== i0); consList(el, st); };
         row.appendChild(b1); row.appendChild(b2); card.appendChild(row);
-        if (bad) { const ta = document.createElement('textarea'); ta.className = 'issx'; ta.placeholder = '어떤 이상이 있는지 적어 주세요 (예: 뒷좌석 시트 얼룩, 충전케이블 없음)'; ta.value = ES.iss[i0] || ''; ta.oninput = () => { ES.iss[i0] = ta.value; card.classList.toggle('need', !ta.value.trim()); }; card.appendChild(ta); if (!ta.value.trim()) card.classList.add('need'); }
+        if (bad) { const ta = document.createElement('textarea'); ta.className = 'issx'; ta.placeholder = '어떤 이상이 있는지 적어 주세요 (예: 뒷좌석 시트 얼룩, 충전케이블 없음)'; ta.value = ES.iss[i0] || ''; ta.oninput = () => { ES.iss[i0] = ta.value; card.classList.toggle('need', !ta.value.trim()); }; card.appendChild(ta); if (!ta.value.trim()) card.classList.add('need');
+          const lbl = String((it && (it.title || it.only || it.text)) || '').split('\n')[0].trim().slice(0, 40), mine2 = (ES.photos || []).filter(p => p.item === i0);
+          const pw = document.createElement('div'); pw.className = 'iph';
+          pw.innerHTML = mine2.map(p => `<span><img src="${p.url}" alt=""><button type="button" data-x="${ES.photos.indexOf(p)}" aria-label="사진 삭제">×</button></span>`).join('') + `<label class="btn ghost">📷 사진 ${mine2.length ? '더 ' : ''}올리기<input type="file" accept="image/*" capture="environment" multiple hidden></label>`;
+          pw.querySelectorAll('[data-x]').forEach(x => x.onclick = () => { ES.photos.splice(+x.dataset.x, 1); consList(el, st); });
+          pw.querySelector('input').onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return; await addPhotos(fs, { item: i0, label: lbl }); consList(el, st); };
+          card.appendChild(pw); }
         el.appendChild(card); continue; }
       g.m.filter(x => !(fms && /미동의|비동의|하지 않음/.test(x.c.caption || ''))).forEach(x => { const on = ES.checks.has(x.i), neg = /미동의|비동의|하지 않음|아니오/.test(x.c.caption || ''), b = document.createElement('button'); b.type = 'button';
         b.textContent = (on ? '✓ ' : '') + (x.c.caption || '선택'); b.className = on ? (neg ? 'no' : 'yes') : '';
@@ -3305,7 +3313,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       w.innerHTML = `<input type="checkbox"${allOn ? ' checked' : ''}><span><b>${RCPT() ? '위 항목을 모두 확인했습니다' : '위 동의 항목에 모두 동의합니다'}</b><small>${RCPT() ? '모든 항목이 「예 · 이상없음」으로 선택됩니다.' : '선택 항목과 광고 수신 채널까지 모두 「동의」로 선택됩니다. 원하지 않는 선택 항목은 위에서 다시 바꿀 수 있습니다.'}</small></span>`;
       w.querySelector('input').onchange = e => { const on = e.target.checked;
         for (const g of tgt) { if (g.chan) { pickChan(g, on); continue; }
-          if (on) { const x = g.m.find(POS); if (!g.multi) g.m.forEach(y => ES.checks.delete(y.i)); ES.checks.add(x.i); if (ES.iss) delete ES.iss[x.i]; }
+          if (on) { const x = g.m.find(POS); if (!g.multi) g.m.forEach(y => ES.checks.delete(y.i)); ES.checks.add(x.i); if (ES.iss) delete ES.iss[x.i]; ES.photos = (ES.photos || []).filter(p => p.item !== x.i); }
           else g.m.forEach(y => ES.checks.delete(y.i)); }
         consList(el, st); };
       el.appendChild(w);
@@ -3319,21 +3327,22 @@ document.fonts && document.fonts.ready.then(scheduleRender);
         c.getContext('2d').drawImage(im, x0 * s, top, (x1 - x0) * s, bot - top, 0, 0, c.width, c.height); c.className = 'pg'; c.style.marginBottom = '8px'; el.appendChild(c); } }
   }
   // 손상 사진
-  async function addPhotos(files) {
+  const dmgPh = () => (ES.photos || []).filter(p => p.item == null), allPh = () => [...dmgPh(), ...(ES.photos || []).filter(p => p.item != null)];
+  async function addPhotos(files, extra) {
     for (const f of files) { try {
       const url = URL.createObjectURL(f), im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
       const sc = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
       c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
       const d = c.toDataURL('image/jpeg', 0.82), i2 = new Image(); await new Promise(r => { i2.onload = r; i2.src = d; });
-      ES.photos.push({ url: d, img: i2, part: '', dmg: '', memo: '', at: new Date().toISOString() });
+      ES.photos.push({ url: d, img: i2, part: '', dmg: '', memo: '', at: new Date().toISOString(), ...(extra || {}) });
     } catch (e) { console.warn(e); } }
   }
   function noDmgIdx(st) { const L = LAYOUT[TYPE]; return L.checkboxes.findIndex(c => st.pis.includes(c.page) && /손상\s*없음/.test(c.caption || '')); }
   function photoList(el, st, redraw) {
-    el.innerHTML = ES.photos.map((p, i) => `<div class="ph"><img src="${p.url}" alt=""><div class="pf"><b>사진 ${i + 1}</b>
-      <label>부위 번호<select data-p="${i}" data-f="part"><option value="">선택</option>${PARTS.map(x => `<option${p.part === x ? ' selected' : ''}>${x}</option>`).join('')}<option${p.part === '기타' ? ' selected' : ''}>기타</option></select></label>
+    let no = 0; el.innerHTML = ES.photos.map((p, i) => p.item != null ? '' : `<div class="ph"><img src="${p.url}" alt=""><div class="pf"><b>사진 ${++no}</b>
+      <label>부위 번호<select data-p="${i}" data-f="part"><option value="">선택</option>${PARTS.map(x => `<option${p.part === x ? ' selected' : ''}>${x}</option>`).join('')}<option${p.part === '실내' ? ' selected' : ''}>실내</option><option${p.part === '기타' ? ' selected' : ''}>기타</option></select></label>
       <label>손상 내용<select data-p="${i}" data-f="dmg"><option value="">선택</option>${DMG.map(x => `<option${p.dmg === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
-      <label>메모<input data-p="${i}" data-f="memo" value="${esc2(p.memo)}" placeholder="예: 앞범퍼 왼쪽 5cm"></label>
+      <label style="grid-column:1/-1">설명<textarea data-p="${i}" data-f="memo" rows="2" placeholder="예: 앞범퍼 왼쪽 5cm 긁힘 / 뒷좌석 바닥 얼룩">${esc2(p.memo)}</textarea></label>
       <button type="button" class="btn ghost" data-del="${i}" style="padding:4px 10px;font-size:13px">삭제</button></div></div>`).join('');
     el.querySelectorAll('[data-p]').forEach(x => x.onchange = x.oninput = () => { ES.photos[+x.dataset.p][x.dataset.f] = x.value; });
     el.querySelectorAll('[data-del]').forEach(x => x.onclick = () => { ES.photos.splice(+x.dataset.del, 1); photoList(el, st, redraw); redraw(); });
@@ -3368,8 +3377,8 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     if (st.k === 'used') { body = `<p>중고차량은 신차와 조건이 다릅니다. 아래 5가지를 하나씩 읽고 <b>[확인]</b>을 눌러 주세요.</p>` + USED_ITEMS.map((t, i) => `<div class="ci${ES.used.has(i) ? '' : ' need'}"><div class="tx">${i + 1}. ${esc2(t)}</div><div class="ob"><span>${i + 1}. 확인 여부</span><button type="button" data-u="${i}" class="${ES.used.has(i) ? 'yes' : ''}">${ES.used.has(i) ? '✓ 확인' : '확인'}</button></div></div>`).join(''); seenTx = '중고차량 상태와 조건을 모두 확인했습니다.'; }
     if (st.k === 'terms') { body = '<p>약관 원문입니다. 화면을 내려 끝까지 읽어 주세요. 손가락 두 개로 벌리면 크게 볼 수 있습니다.</p><div id="esTerms"></div>'; seenTx = '자동차 장기대여 약관을 모두 읽고 이해했습니다.'; }
     if (st.k === 'docs') body = st.docs.map((d, i) => `<div class="dc"><b>${esc2(d.title)}</b><p>${esc2(DOCDESC[d.sh] || '')}</p><details data-doc="${i}"><summary>📄 원문 보기 (${d.pis.length}쪽)</summary><div></div></details><label class="ag" style="margin:6px 0 0"><input type="checkbox" data-dck="${i}" ${SEEN.has(n + ':' + i) ? 'checked' : ''}> <span>확인했습니다</span></label></div>`).join('');
-    if (st.k === 'damage') { body = `<p>차량 바깥을 한 바퀴 둘러보고 <b>흠집 · 찍힘 · 파손이 있으면 사진을 찍어 올려</b> 주세요. 부위 번호는 아래 그림의 번호입니다. 손상이 없으면 맨 아래 「외관 손상 없음」을 체크합니다.</p>
-      <div id="esDia"></div><label class="btn" style="display:block;text-align:center;margin:10px 0">📷 손상 부위 사진 추가<input type="file" id="esPhIn" accept="image/*" capture="environment" multiple hidden></label>
+    if (st.k === 'damage') { body = `<p>차량 바깥을 한 바퀴 둘러보고 <b>흠집 · 찍힘 · 파손이 있으면 사진을 찍어 올려</b> 주세요. 부위 번호는 아래 그림의 번호입니다. 점검 항목에 없는 이상(실내 오염 · 냄새 · 부품 누락 등)도 사진을 올리고 부위를 「실내」나 「기타」로 고른 뒤 <b>설명</b>을 적어 주세요. 손상이 없으면 맨 아래 「외관 손상 없음」을 체크합니다.</p>
+      <div id="esDia"></div><label class="btn" style="display:block;text-align:center;margin:10px 0">📷 손상 · 기타 이상 사진 추가<input type="file" id="esPhIn" accept="image/*" capture="environment" multiple hidden></label>
       <div id="esPh"></div><label class="ag" id="esNoL"><input type="checkbox" id="esNoDmg"> <span>인도받는 차량에 외관 손상이 없습니다.</span></label>`; seenTx = '외관 상태를 직접 확인했고, 표시 · 사진 내용이 인도 시점의 상태입니다.'; }
     const hasOrig = st.pis.length && !['terms', 'docs', 'damage'].includes(st.k);
     ov.innerHTML = `<div class="in">${chips(n)}<h2 style="margin-top:4px">${n + 1}/${STEPS.length} · ${esc2(st.title)}</h2>${body}<div id="esCons"></div>
@@ -3389,7 +3398,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       const nd = noDmgIdx(st), L = LAYOUT[TYPE], pi0 = st.pis[0];
       const dia = async () => { const pg = L.pages[pi0], cv = await pageCanvas(pi0, 1), T = tf(pg), k = cv.width / pg.w, y0 = T.Y(400) * k, y1 = T.Y(965) * k, x0 = T.X(80) * k, x1 = T.X(1160) * k;
         const c = document.createElement('canvas'); c.width = x1 - x0; c.height = y1 - y0; c.getContext('2d').drawImage(cv, x0, y0, x1 - x0, y1 - y0, 0, 0, c.width, c.height); c.className = 'pg'; $('esDia').innerHTML = ''; $('esDia').appendChild(c); };
-      const sync = () => { const has = ES.photos.length > 0; if (has && nd >= 0) ES.checks.delete(nd); $('esNoDmg').checked = nd >= 0 && ES.checks.has(nd); $('esNoDmg').disabled = has; $('esNoL').style.opacity = has ? 0.5 : 1; };
+      const sync = () => { const has = dmgPh().length > 0; if (has && nd >= 0) ES.checks.delete(nd); $('esNoDmg').checked = nd >= 0 && ES.checks.has(nd); $('esNoDmg').disabled = has; $('esNoL').style.opacity = has ? 0.5 : 1; };
       const redraw = () => { sync(); if (orig && orig.open) showPages($('esPgs'), st.pis, PEN); };
       await dia(); photoList($('esPh'), st, redraw); sync();
       $('esPhIn').onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return; $('esTip').textContent = '사진을 불러오는 중…'; await addPhotos(fs); $('esTip').textContent = ''; photoList($('esPh'), st, redraw); redraw(); };
@@ -3408,8 +3417,8 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       const req = reqNo(st); if (req) return tip(`「${req}」은(는) 필수 항목입니다. 동의하지 않으면 ${RCPT() ? '인수를 진행할 수 없습니다. 담당자에게 알려 주세요' : '계약할 수 없습니다'}.`);
       if (chanMiss(st)) return tip('광고성 정보 수신에 동의하셨다면 받을 채널(문자·알림톡 / 전화 / 이메일)을 하나 이상 골라 주세요.');
       const left = stepGroups(st).filter(g => !g.ok).length; if (left) return tip(`동의 여부를 고르지 않은 항목이 ${left}개 있습니다. 빨간 테두리 항목을 골라 주세요.`);
-      if (st.k === 'damage') { const nd = noDmgIdx(st); if (!ES.photos.length && !(nd >= 0 && ES.checks.has(nd))) return tip('손상 부위 사진을 올리거나 「외관 손상 없음」을 체크해 주세요.');
-        const bad = ES.photos.findIndex(p => !p.part || !p.dmg); if (bad >= 0) return tip(`사진 ${bad + 1}의 부위 번호와 손상 내용을 골라 주세요.`); }
+      if (st.k === 'damage') { const nd = noDmgIdx(st); if (!dmgPh().length && !(nd >= 0 && ES.checks.has(nd))) return tip('손상 부위 사진을 올리거나 「외관 손상 없음」을 체크해 주세요.');
+        const dl = dmgPh(), bad = dl.findIndex(p => !p.part || !p.dmg); if (bad >= 0) return tip(`사진 ${bad + 1}의 부위 번호와 손상 내용을 골라 주세요.`); const nm2 = dl.findIndex(p => (p.part === '기타' || p.part === '실내' || p.dmg === '기타') && !String(p.memo || '').trim()); if (nm2 >= 0) return tip(`사진 ${nm2 + 1}에 어떤 이상인지 설명을 적어 주세요.`); }
       if (st.k === 'docs') { const un = st.docs.findIndex((_, i) => !ov.querySelector(`[data-dck="${i}"]`).checked); st.docs.forEach((_, i) => { if (ov.querySelector(`[data-dck="${i}"]`).checked) SEEN.add(n + ':' + i); });
         if (un >= 0) return tip(`「${st.docs[un].title}」의 확인 체크를 해 주세요.`); }
       else if (!$('esSeen').checked) return tip('확인 체크를 해 주세요.');
@@ -3476,7 +3485,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       const t = new Date(), p2 = n => String(n).padStart(2, '0');
       ES.ts = `${t.getFullYear()}-${p2(t.getMonth() + 1)}-${p2(t.getDate())} ${p2(t.getHours())}:${p2(t.getMinutes())}`;
       ES.snap = JSON.stringify(VALS[TYPE]);
-      const raw = JSON.stringify({ u: [...ES.used], t: TYPE, v: VALS[TYPE], c: [...ES.checks].sort((a, b) => a - b), s: ES.sig, at: ES.at, ink: ES.ink, ph: ES.photos.map(p => [p.url, p.part, p.dmg, p.memo, p.at]), dev: ES.dev, ts: ES.ts });
+      const raw = JSON.stringify({ u: [...ES.used], t: TYPE, v: VALS[TYPE], c: [...ES.checks].sort((a, b) => a - b), s: ES.sig, at: ES.at, ink: ES.ink, ph: ES.photos.map(p => [p.url, p.part, p.dmg, p.memo, p.at, p.item, p.label]), iss: ES.iss, dev: ES.dev, ts: ES.ts });
       ES.hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw))), x => x.toString(16).padStart(2, '0')).join('');
       ES.done = true; close(); paintBox(); try { scheduleRender(); } catch (e) {}
       if (ES.cust) { window.__lastPdf = null; setTimeout(scrSaved, 350); }
@@ -3487,13 +3496,14 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   // ---------- PDF 마지막 쪽: 전자서명 기록 ----------
   window.esAudit = async function (pdf, book) {
     if (!ES.done) return;
-    for (let i = 0; i < (ES.photos || []).length; i += 2) {   // 손상 부위 사진 (2장씩)
+    const PHS = allPh();
+    for (let i = 0; i < PHS.length; i += 2) {   // 손상 · 이상 사진 (2장씩)
       const W = 1241, H = 1754, k = 2, c = document.createElement('canvas'); c.width = W * k; c.height = H * k; const x = c.getContext('2d'), v0 = V();
-      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#111'; x.font = `800 ${26 * k}px ${FONT}`; x.fillText(`손상 부위 사진 (${i / 2 + 1}/${Math.ceil(ES.photos.length / 2)})`, 84 * k, 110 * k);
-      x.font = `400 ${14 * k}px ${FONT}`; x.fillStyle = '#555'; x.fillText(`${v0.custName || ''} · ${carName(v0) || ''} · ${v0.plate || ''} — 차량 외부상태 확인서(별첨) 손상 내역의 사진`, 84 * k, 142 * k);
-      for (let j = 0; j < 2 && i + j < ES.photos.length; j++) { const p = ES.photos[i + j], top = 180 + j * 780, bw = W - 168, bh = 680, sc = Math.min(bw / p.img.width, bh / p.img.height), dw = p.img.width * sc, dh = p.img.height * sc;
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#111'; x.font = `800 ${26 * k}px ${FONT}`; x.fillText(`손상 · 이상 사진 (${i / 2 + 1}/${Math.ceil(PHS.length / 2)})`, 84 * k, 110 * k);
+      x.font = `400 ${14 * k}px ${FONT}`; x.fillStyle = '#555'; x.fillText(`${v0.custName || ''} · ${carName(v0) || ''} · ${v0.plate || ''} — 인수증 점검 항목 · 차량 외부상태 확인서(별첨)의 사진`, 84 * k, 142 * k);
+      for (let j = 0; j < 2 && i + j < PHS.length; j++) { const p = PHS[i + j], top = 180 + j * 780, bw = W - 168, bh = 680, sc = Math.min(bw / p.img.width, bh / p.img.height), dw = p.img.width * sc, dh = p.img.height * sc;
         x.drawImage(p.img, (84 + (bw - dw) / 2) * k, (top + (bh - dh) / 2) * k, dw * k, dh * k); x.strokeStyle = '#ccc'; x.lineWidth = k; x.strokeRect(84 * k, top * k, bw * k, bh * k);
-        x.fillStyle = '#111'; x.font = `700 ${15 * k}px ${FONT}`; x.fillText(`사진 ${i + j + 1} · 부위 ${p.part} · ${p.dmg}${p.memo ? ' · ' + p.memo : ''}`, 84 * k, (top + bh + 30) * k);
+        x.fillStyle = '#111'; x.font = `700 ${15 * k}px ${FONT}`; x.fillText((p.item != null ? `사진 ${i + j + 1} · 점검 항목 「${p.label || ''}」 · 이상 있음: ${String((ES.iss || {})[p.item] || '').trim()}` : `사진 ${i + j + 1} · 부위 ${p.part} · ${p.dmg}${p.memo ? ' · ' + String(p.memo).replace(/\s+/g, ' ') : ''}`).slice(0, 70), 84 * k, (top + bh + 30) * k);
         x.font = `400 ${12.5 * k}px ${FONT}`; x.fillStyle = '#666'; x.fillText(`등록 ${new Date(p.at).toLocaleString('ko-KR')}`, 84 * k, (top + bh + 54) * k); }
       pdf.addPage('a4', 'portrait'); pdf.addImage(c.toDataURL('image/jpeg', 0.85), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
     }
@@ -3520,7 +3530,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     y += 44; f(800, 19); ctx.fillStyle = '#111'; ctx.fillText('동의 선택', S(84), S(y));
     y += 30; f(400, 15); ctx.fillStyle = '#222'; ctx.fillText(nos.length ? `'동의하지 않음' 선택: ${nos.join(', ')}` : '모든 동의 항목에 동의함', S(84), S(y));
     const nInk = Object.values(ES.ink).reduce((a, b) => a + b.length, 0); if (nInk) { y += 26; ctx.fillText(`고객이 손으로 표시한 곳: ${nInk}획`, S(84), S(y)); }
-    if (ES.photos && ES.photos.length) { y += 26; ctx.fillText(`손상 부위 사진: ${ES.photos.length}장 (앞 쪽에 첨부)`, S(84), S(y)); }
+    if (ES.photos && ES.photos.length) { y += 26; ctx.fillText(`손상 · 이상 사진: ${ES.photos.length}장 (앞 쪽에 첨부)`, S(84), S(y)); }
     y += 50; f(800, 19); ctx.fillStyle = '#111'; ctx.fillText('진행 방식 · 보완 서류', S(84), S(y));
     const lines = [
       ADDK() ? '' : RCPT() ? `고객이 차량을 확인하며 인수증을 서류별 단계로 확인하고 점검 항목 체크 · 손상 표시를 직접 한 뒤 같은 화면에서 서명했습니다. 인수 정보: 주행거리 ${num(v.odo || 0).toLocaleString('ko-KR')}km · 주유(충전)량 ${v.charge || '-'}% · 인도 ${v.delivery || ''} ${v.dTime || ''}` : `고객이 계약서를 서류별 ${STEPS.length}단계로 나누어 확인하고, 단계마다 동의 여부를 직접 선택 · 내용 확인 체크를 한 뒤 서명했고, 서명된 완성본을 확인했습니다.`,
