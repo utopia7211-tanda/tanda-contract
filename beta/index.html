@@ -2894,7 +2894,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     if (filledV(v.adName) && printSel(ADD_SHEET)) r.d = v.adName;
     return r;
   }
-  function mine() { const all = signers(); if (!isChain()) return all; if (ES.who === 'c') { const r = { c: all.c }; if (all.h) r.h = all.h; return r; } return { [ES.who]: all[ES.who] }; }
+  function mine() { const all = signers(); if (RCPT() && ES.pendingPs && !isChain()) { const r = { ...all }; delete r.s; return r; } if (!isChain()) return all; if (ES.who === 'c') { const r = { c: all.c }; if (all.h) r.h = all.h; return r; } return { [ES.who]: all[ES.who] }; }
   const roleOf = w => w === 'H' ? (signers().h ? 'h' : null) : (w === 'h' && !signers().h) ? 'c' : w;
   const nameOf = w => { const v = V(); return w === 'c' || w === 'p' ? v.custName : w === 'g' ? v.gName : w === 'h' ? (v.holder || v.custName) : w === 's' ? String(v.staff || '').replace(/\s+\S+$/, '') : v.adName; };
   const people = () => Object.entries(signers()).filter(([w]) => w !== 'p');
@@ -2991,7 +2991,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     box.className = ok ? '' : 'off';
     let h;
     if (ES.done) h = `<b>✍ 전자서명 완료</b> (${esc2(people().map(x => x[1]).join(', '))} · ${ES.ts}) — [PDF 저장]을 누르면 서명된 ${RCPT() ? '인수증' : '계약서'}가 저장됩니다.<div style="margin-top:6px;display:flex;gap:6px"><button type="button" class="btn ghost" id="esAgain">다시 서명받기</button><button type="button" class="btn ghost" id="esCancel">전자서명 취소</button></div>`;
-    else h = `<button type="button" class="btn" id="esGo">✍ 고객 전자서명으로 ${RCPT() ? '인수증 작성' : '계약하기'}</button><div style="margin-top:6px">${RCPT() ? '고객이 차량을 확인하며 이 화면에서 인수증을 단계별로 확인하고 직접 서명합니다.' : '고객이 이 화면에서 계약서를 서류별로 확인·동의하고 직접 서명합니다. 서명 후 <b>본인서명사실확인서</b>를 받아 보완합니다.'}</div>` + (RCPT() ? '' : `<button type="button" class="btn ghost" id="esLink" style="margin-top:6px">📱 고객 휴대폰으로 서명 링크 보내기</button><div style="margin-top:4px;font-size:12.5px;color:#555">고객이 자기 휴대폰에서 링크를 열어 확인 · 서명하고, 저장된 PDF를 카톡으로 보내 줍니다. (고객은 Claude 가입 · 로그인이 필요 없습니다)</div>`) + `<button type="button" class="btn ghost" id="esAdd" style="margin-top:6px">➕ 추가운전자 등록 신청서 (계약 후 별도 작성)</button>`;
+    else h = `<button type="button" class="btn" id="esGo">✍ 고객 전자서명으로 ${RCPT() ? '인수증 작성' : '계약하기'}</button><div style="margin-top:6px">${RCPT() ? '고객이 차량을 확인하며 이 화면에서 인수증을 단계별로 확인하고 직접 서명합니다.' : '고객이 이 화면에서 계약서를 서류별로 확인·동의하고 직접 서명합니다. 서명 후 <b>본인서명사실확인서</b>를 받아 보완합니다.'}</div>` + (RCPT() ? `<button type="button" class="btn ghost" id="esLink" style="margin-top:6px">📱 고객 휴대폰으로 인수증 링크 보내기</button><div style="margin-top:4px;font-size:12.5px;color:#555">인도자(영업사원 또는 회사) 서명을 먼저 한 뒤 링크를 만듭니다. 고객이 차량을 받으면서 자기 휴대폰으로 확인 · 서명하고, 저장된 PDF를 카톡으로 보내 줍니다.</div>` : `<button type="button" class="btn ghost" id="esLink" style="margin-top:6px">📱 고객 휴대폰으로 서명 링크 보내기</button><div style="margin-top:4px;font-size:12.5px;color:#555">고객이 자기 휴대폰에서 링크를 열어 확인 · 서명하고, 저장된 PDF를 카톡으로 보내 줍니다. (고객은 Claude 가입 · 로그인이 필요 없습니다)</div>`) + `<button type="button" class="btn ghost" id="esAdd" style="margin-top:6px">➕ 추가운전자 등록 신청서 (계약 후 별도 작성)</button>`;
     if (box._h === h) return; box._h = h; box.innerHTML = h;
     const g = $('esGo'); if (g) g.onclick = start;
     const lk = $('esLink'); if (lk) lk.onclick = () => makeLink();
@@ -3010,6 +3010,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     if (!ADDK() && blockIfMissing()) return;
     reset(); SEEN.clear(); ZOOM = false; PEN = false; ES.on = true; ES.mode = MODE;
     if (ES.pendingCh) { const p = ES.pendingCh; ES.who = p.who; ES.prev = p.prev; p.c.forEach(i => ES.checks.add(i)); p.u.forEach(i => ES.used.add(i)); (p.a || []).forEach(i => ES.ad.add(i)); for (const [w, x] of Object.entries(p.imgs)) { ES.sig[w] = x.url; ES.img[w] = x.im; ES.at[w] = p.prev[w].at; ES.st[w] = p.prev[w].st; ES.dev[w] = p.prev[w].dev; } }
+    if (ES.pendingPs) { const p = ES.pendingPs; for (const [w, x] of Object.entries(p.imgs)) { ES.sig[w] = x.url; ES.img[w] = x.im; ES.at[w] = p.prev[w].at; ES.st[w] = p.prev[w].st; ES.dev[w] = p.prev[w].dev; } }
     document.body.style.overflow = 'hidden'; ov.hidden = false; scrStart();
   }
   const DOC = () => ADDK() ? '추가운전자 등록 신청서' : RCPT() ? '인수증' : '계약서';
@@ -3387,7 +3388,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     $('esPrev').onclick = () => scrStep(STEPS.length - 1);
     $('esNext').onclick = () => { const miss = Object.keys(who).filter(w => !ES.sig[w]); if (miss.length) { $('esTip').textContent = `${miss.map(w => ROLE[w]).join(', ')} 서명을 받아 주세요.`; return; } scrFinal(); };
   }
-  function scrPad(w) {
+  function scrPad(w, done) {
     ov.innerHTML = (w === 'p' ? `<div class="in"><h2>자필 확인 문구</h2><p>인수증 내용을 확인했다는 뜻으로 아래 칸에 <b>「위 내용을 충분히 숙지함」</b>을 그대로 써 주세요.</p>`
       : `<div class="in"><h2>${ROLE[w]} 서명</h2><p><b>${esc2(nameOf(w) || '')}</b> 님, 아래 칸에 <b>이름을 정자로</b> 써 주세요.</p>`) + `<canvas class="pad" id="esPad"></canvas><div class="tip" id="esTip"></div></div>`
       + bar(`<button type="button" class="btn ghost" id="esClr">지우기</button><button type="button" class="btn ghost" id="esBack">취소</button><button type="button" class="btn" id="esOk">서명 확인</button>`);
@@ -3398,7 +3399,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     cv.addEventListener('pointermove', e => { if (!down) return; const p = pt(e); if (cur2) cur2.push(p); ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last = p; ink++; e.preventDefault(); });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => cv.addEventListener(t, () => { down = false; }));
     $('esClr').onclick = () => { ctx.clearRect(0, 0, cv.width, cv.height); ink = 0; strokes = []; };
-    $('esBack').onclick = scrSign;
+    $('esBack').onclick = () => done ? done(true) : scrSign();
     $('esOk').onclick = () => {
       if (ink < 25) { $('esTip').textContent = '서명이 너무 짧습니다. 이름을 정자로 써 주세요.'; return; }
       const d = ctx.getImageData(0, 0, cv.width, cv.height).data; let x0 = cv.width, y0 = cv.height, x1 = 0, y1 = 0;
@@ -3407,7 +3408,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       const o = document.createElement('canvas'); o.width = cw; o.height = ch; o.getContext('2d').drawImage(cv, Math.max(0, x0 - pad), Math.max(0, y0 - pad), cw, ch, 0, 0, cw, ch);
       const ox = Math.max(0, x0 - pad), oy = Math.max(0, y0 - pad);
       ES.st[w] = { w: Math.round(cw / dpr), h: Math.round(ch / dpr), s: strokes.map(st => { const out = []; let lx = -9, ly = -9; st.forEach(([x, y], j) => { const a = Math.round((x - ox) / dpr), b = Math.round((y - oy) / dpr); if (j === 0 || j === st.length - 1 || Math.abs(a - lx) + Math.abs(b - ly) >= 2) { out.push(a, b); lx = a; ly = b; } }); return out; }) };
-      const url = o.toDataURL('image/png'); const im = new Image(); im.onload = () => { ES.sig[w] = url; ES.img[w] = im; ES.at[w] = new Date().toISOString(); scrSign(); }; im.src = url;
+      const url = o.toDataURL('image/png'); const im = new Image(); im.onload = () => { ES.sig[w] = url; ES.img[w] = im; ES.at[w] = new Date().toISOString(); done ? done(false) : scrSign(); }; im.src = url;
     };
   }
   // 3) 서명 완료 · 저장 (완성본은 PDF로)
@@ -3505,9 +3506,14 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   async function makeLink(kind) {
     const add = kind === 'add';
     if (!add && blockIfMissing()) return;
-    const v = V(), code = await window.__packW({ t: TYPE, m: MODE, v: VALS[TYPE], sel: SHEET_SEL[TYPE], at: new Date().toISOString(), es: 1, ...(add ? { ch: { who: 'c', kind: 'add', prev: {}, c: [], u: [], a: [] } } : {}) });
+    if (RCPT() && !add && !ES.preS) {   // 인수증 링크: 인도자(영업사원 · 회사) 서명을 먼저 받아 링크에 넣음
+      ov.hidden = false; document.body.style.overflow = 'hidden';
+      return scrPad('s', cancel => { ov.hidden = true; document.body.style.overflow = ''; if (cancel) return; ES.preS = { st: ES.st.s, at: ES.at.s, dev: navigator.userAgent.slice(0, 140) }; makeLink(kind); });
+    }
+    const ps = RCPT() && !add ? { s: ES.preS } : null; ES.preS = null;
+    const v = V(), code = await window.__packW({ t: TYPE, m: MODE, v: VALS[TYPE], sel: SHEET_SEL[TYPE], at: new Date().toISOString(), es: 1, ...(ps ? { ps } : {}), ...(add ? { ch: { who: 'c', kind: 'add', prev: {}, c: [], u: [], a: [] } } : {}) });
     const url = GHB + '?v=' + Date.now().toString(36) + '#e=' + encodeURIComponent(code);
-    const msg = add ? `[탄다 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자(${v.adName || ''}) 등록 신청서입니다. 아래 링크를 눌러 확인하고 서명해 주세요. 서명 후 추가운전자에게 서명 링크를 보내게 됩니다. (링크 유효 14일)\n${url}` : `[탄다 전자계약] ${v.custName || ''} 고객님, 아래 링크를 눌러 장기렌트 계약서를 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 계약서 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}`;
+    const msg = RCPT() && !add ? `[탄다 차량 인수증] ${v.custName || ''} 고객님, 차량을 받으시면서 아래 링크를 눌러 인수증을 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 인수증 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}` : add ? `[탄다 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자(${v.adName || ''}) 등록 신청서입니다. 아래 링크를 눌러 확인하고 서명해 주세요. 서명 후 추가운전자에게 서명 링크를 보내게 됩니다. (링크 유효 14일)\n${url}` : `[탄다 전자계약] ${v.custName || ''} 고객님, 아래 링크를 눌러 장기렌트 계약서를 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 계약서 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}`;
     lb.hidden = false;
     lb.innerHTML = `<b>고객에게 보낼 서명 링크</b><textarea id="esLinkTx" readonly style="width:100%;height:96px;margin:6px 0;font-size:12px;box-sizing:border-box">${esc2(msg)}</textarea>
       <div style="display:flex;gap:6px"><button type="button" class="btn" id="esCopy" style="flex:1">메시지 복사</button><button type="button" class="btn ghost" id="esShareL" style="flex:1">카톡 등으로 보내기</button></div>
@@ -3638,6 +3644,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
         const imgs = {}; for (const [w, p] of Object.entries(o.ch.prev || {})) if (p && p.st) imgs[w] = await strokesImg(p.st);
         ES.pendingCh = { who: o.ch.who, prev: o.ch.prev || {}, c: o.ch.c || [], u: o.ch.u || [], a: o.ch.a || [], imgs }; ES.kind = o.ch.kind || ''; ES.vf = o.ch.vf || [];
       }
+      if (o.ps) { const imgs = {}; for (const [w, p] of Object.entries(o.ps)) if (p && p.st) imgs[w] = await strokesImg(p.st); ES.pendingPs = { prev: o.ps, imgs }; }
       await new Promise(r => setTimeout(r, 900));
       if (!ADDK() && blockIfMissing()) { try { document.querySelectorAll('.modal,.ov,[role=dialog]').forEach(m => { if (m !== ov) m.hidden = true; }); } catch (e) {} return fail('계약서에 비어 있는 항목이 있어 서명을 진행할 수 없습니다. 담당 영업사원에게 연락해 주세요.'); }
       start();
