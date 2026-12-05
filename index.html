@@ -491,7 +491,7 @@ const LAYOUT = { gen: window.LAYOUT_gen, cf: window.LAYOUT_cf };
   }
 })();
 // 인수증 모드 추가 서류: 계약사실확인원(세로) · 사고대응가이드(가로 9쪽) — 맨 뒤에 붙임(기존 칸 번호 영향 없음)
-const CGUIDE_SHEET = '고객 안내문', CERT_SHEET = '계약사실확인원', GUIDE_SHEET = '사고대응가이드', USED_SHEET = '중고차확인서', ADD_SHEET = '추가운전자신청서', EMG_SHEET = '비상연락처동의서', EMPF_SHEET = '임직원특약';
+const GUAR_SHEET = '연대보증약정서', CGUIDE_SHEET = '고객 안내문', CERT_SHEET = '계약사실확인원', GUIDE_SHEET = '사고대응가이드', USED_SHEET = '중고차확인서', ADD_SHEET = '추가운전자신청서', EMG_SHEET = '비상연락처동의서', EMPF_SHEET = '임직원특약';
 const XBOX = {"empf.webp":{"no":[947,220,1177,244],"custName":[229,347,619,395],"plate":[789,347,1179,395],"car":[229,395,1179,443],"delivery":[229,443,619,491],"term":[789,443,1179,491],"date":[0,1040,1241,1074],"sigCust":[491,1100,791,1136]},"emerg.webp":{"no":[947,220,1177,244],"custName":[229,307,619,357],"phone":[789,307,1179,357],"plate":[229,357,619,407],"car":[789,357,1179,407],"ec1Name":[229,464,619,514],"ec1Rel":[789,464,1179,514],"ec1Phone":[229,514,1179,564],"ec2Name":[229,621,619,671],"ec2Rel":[789,621,1179,671],"ec2Phone":[229,671,1179,721],"date":[0,1330,1241,1364],"sigCust":[491,1400,791,1436]},"emerg1.webp":{"no":[947,220,1177,244],"custName":[229,307,619,357],"phone":[789,307,1179,357],"plate":[229,357,619,407],"car":[789,357,1179,407],"ec1Name":[229,464,619,514],"ec1Rel":[789,464,1179,514],"ec1Phone":[229,514,1179,564],"date":[0,1173,1241,1207],"sigCust":[491,1243,791,1279]},"cert_gen.webp":{"no":[947,220,1177,244],"custName":[229,323,619,375],"custId":[789,323,1179,375],"ceo":[229,375,619,427],"phone":[789,375,1179,427],"addr":[229,427,1179,479],"plate":[229,757,619,809],"car":[789,757,1179,809],"vin":[229,809,619,861],"color":[789,809,1179,861],"product":[229,922,1179,974],"period":[229,974,1179,1026],"maint":[229,1026,619,1078],"km":[789,1026,1179,1078],"purpose":[229,1078,1179,1130],"date":[0,1360,1241,1394]},"cert_cf.webp":{"no":[947,220,1177,244],"custName":[229,323,619,375],"custId":[789,323,1179,375],"ceo":[229,375,619,427],"phone":[789,375,1179,427],"addr":[229,427,1179,479],"plate":[229,757,619,809],"car":[789,757,1179,809],"vin":[229,809,619,861],"color":[789,809,1179,861],"product":[229,922,1179,974],"period":[229,974,1179,1026],"maint":[229,1026,619,1078],"km":[789,1026,1179,1078],"purpose":[229,1078,1179,1130],"date":[0,1360,1241,1394]},"used_notice.webp":{"no":[947,220,1177,244],"car":[229,323,1179,375],"plate":[229,375,619,427],"vin":[789,375,1179,427],"firstReg":[229,427,619,479],"usedKm":[789,427,1179,479],"usedBuy":[229,479,1179,531],"date":[0,1130,1241,1164],"custName":[453,1205,753,1241]},"guide_01.webp":{"staffLine":[355,698,999,742]},"guide_02.webp":{"staffName":[786,329,1046,357],"staffPhone":[659,398,1102,444],"plate":[121,817,480,857],"car":[506,817,864,857],"insAge":[890,817,1249,857],"deduct":[1275,817,1633,857]},"guide_03.webp":{},"guide_04.webp":{},"guide_05.webp":{},"guide_06.webp":{},"guide_07.webp":{},"guide_08.webp":{},"guide_09.webp":{"staffLine":[497,896,1257,940]},"adddrv.webp":{"no":[947,220,1177,244],"custName":[229,307,619,357],"phone":[789,307,1179,357],"plate":[229,357,619,407],"car":[789,357,1179,407],"period":[229,407,1179,457],"adName":[229,514,619,564],"adBirth":[789,514,1179,564],"adRel":[229,564,619,614],"adPhone":[789,564,1179,614],"adLicense":[229,614,619,664],"adFrom":[789,614,1179,664],"adAddr":[229,664,1179,714],"date":[0,1160,1241,1194],"sigCust":[491,1225,791,1261],"sigDrv":[491,1290,791,1326]}};
 (function addReceiptExtras() {
   for (const t of ['gen', 'cf']) {
@@ -511,6 +511,13 @@ const XBOX = {"empf.webp":{"no":[947,220,1177,244],"custName":[229,347,619,395],
       L.pages.push({ img: null, w: 1241, h: 1754, sheet: CGUIDE_SHEET, scale: 1, extra: 'cguide', noNum: 1 });
       L.sheets.splice(L.sheets.indexOf('표지') + 1, 0, CGUIDE_SHEET);
     }
+    {   // 연대보증 약정서 — 계약서 바로 다음 쪽(연대보증인이 있을 때만 출력 · 2026.12.05)
+      let at = -1; L.pages.forEach((p, i) => { if (p.sheet === '계약서') at = i; }); at += 1;
+      L.pages.splice(at, 0, { img: null, w: 1241, h: 1754, sheet: GUAR_SHEET, scale: 1, extra: 'guar' });
+      for (const f of L.fields) if (f.page >= at) f.page += 1;
+      for (const c of L.checkboxes) if (c.page >= at) c.page += 1;
+      L.sheets.splice(L.sheets.indexOf('계약서') + 1, 0, GUAR_SHEET);
+    }
     if (t === 'gen') {   // 임직원 특별 상품 특약 — 계약서 바로 다음 쪽(특약 '적용'일 때만 출력)
       let at = -1; L.pages.forEach((p, i) => { if (p.sheet === '계약서') at = i; }); at += 1;
       L.pages.splice(at, 0, { img: 'empf.webp', w: 1241, h: 1754, sheet: EMPF_SHEET, scale: 1, extra: 'empf' });
@@ -527,7 +534,7 @@ const XBOX = {"empf.webp":{"no":[947,220,1177,244],"custName":[229,347,619,395],
     }
   }
 })();
-const PAGE_RANK = ['표지', CGUIDE_SHEET, '계약서', EMPF_SHEET, '자동결제신청', '결제약관', USED_SHEET, '확인서', '신용정보동의', '개인정보동의', EMG_SHEET, '약관'];
+const PAGE_RANK = ['표지', CGUIDE_SHEET, '계약서', GUAR_SHEET, EMPF_SHEET, '자동결제신청', '결제약관', USED_SHEET, '확인서', '신용정보동의', '개인정보동의', EMG_SHEET, '약관'];
 function pageOrder(L) {   // 출력 순서 = 전자계약 화면 순서(2026.12.05): 계약서 → 결제 → 중고차 → 주요 내용 → 개인(신용)정보 → 약관, 나머지 서류는 원래 순서대로 뒤에
   const rk = i => { const r = PAGE_RANK.indexOf(L.pages[i].sheet); return r < 0 ? PAGE_RANK.length : r; };
   return L.pages.map((p, i) => i).sort((a, b) => rk(a) - rk(b) || a - b);
@@ -701,7 +708,7 @@ const COMMON_TOP = [
   ['고객 기본사항', [['custName', '고객명(상호)', 'text'], ['custBirth', '생년월일 (법인은 법인등록번호)', 'text'], ['bizNo', '사업자등록번호 (개인은 비움)', 'text'],
     ['ceo', '대표자명', 'text'], ['license', '운전면허번호', 'text'], ['phone', '휴대폰번호', 'text'], ['addr', '주소', 'text', { full: 1 }]]],
   ['연대보증인 (있을 때만)', [['gName', '성명', 'text'], ['gBirth', '생년월일', 'text'], ['gLicense', '운전면허번호', 'text'], ['gPhone', '휴대폰번호', 'text'],
-    ['gRel', '관계', 'text'], ['gAddr', '주소', 'text']]],
+    ['gRel', '관계', 'text'], ['gAddr', '주소', 'text'], ['gResid', '만기 잔존가치 (원) — 보증 최고액 계산용 · 견적기 값', 'money']]],
   ['비상연락처 (선택 · 비워 두면 사후 보완 · 별지 동의서 · 연락 두절 시 소재 확인용)', [['ec1Name', '비상연락인 성명', 'text'], ['ec1Rel', '임차인과의 관계', 'text', { ph: '예) 배우자, 부모, 형제, 지인' }], ['ec1Phone', '휴대폰번호', 'text', { ph: '010-0000-0000' }]]],
   ['차량 정보', [['maker', '제조사', 'text'], ['model', '대여차종', 'text'], ['extColor', '외장색상', 'text'], ['intColor', '내장색상', 'text'],
     ['price', '차량소비자가격 (원)', 'money'], ['qty', '계약대수', 'num', { def: 1 }], ['options', '옵션사항', 'text', { full: 1, def: '없음' }],
@@ -997,7 +1004,7 @@ function buildSheets() {
 }
 const RCPT_SHEETS = n => n.startsWith('인수증') || n === '청구스케쥴' || n === CERT_SHEET || n === GUIDE_SHEET || n === ADD_SHEET; const RSEL = { [ADD_SHEET]: false };   // 인수증 모드 서류 선택(기본 모두 출력)
 const isUsed = () => TYPE === 'gen' && (VALS.gen || {}).carNew === '중고차';
-const printSel = n => n === USED_SHEET ? MODE === 'contract' && isUsed() : !DROP_SHEETS.has(n) && (MODE === 'receipt' ? RCPT_SHEETS(n) && RSEL[n] !== false : !!SHEET_SEL[TYPE][n]);
+const printSel = n => n === GUAR_SHEET ? MODE === 'contract' && filledV((VALS[TYPE] || {}).gName) : n === USED_SHEET ? MODE === 'contract' && isUsed() : !DROP_SHEETS.has(n) && (MODE === 'receipt' ? RCPT_SHEETS(n) && RSEL[n] !== false : !!SHEET_SEL[TYPE][n]);
 function markPages() { document.querySelectorAll('.pg').forEach(p => { p.classList.toggle('off', !printSel(p.dataset.sheet)); p.classList.toggle('hide', MODE === 'receipt' && !RCPT_SHEETS(p.dataset.sheet)); });  try { scheduleRender(); } catch (e) {} }
 
 // =====================================================================  page rendering
@@ -1208,7 +1215,7 @@ function extraVals(type, book) {
     insAge: V.insAge, deduct: String(V.deduct || '').replace(/^고객부담금\s*/, '') };
 }
 // ===================================================================== 고객 안내문 (서명 방법 · 서명·날인할 곳 · 제출서류) — 2026.12.03
-const SIGN_SPOTS = { '계약서': '임차인 서명(또는 인감 날인) · 연대보증인이 있으면 연대보증인도', '확인서': '항목별 내용 확인 체크 + 서명', [DRV_SHEET]: '임차인 성명 · 생년월일 기재 + 자필 서명', [USED_SHEET]: '항목마다 □ 표시 + 서명', '발주서': '서명(또는 날인)', '원상회복': '서명(또는 날인)', '친환경특약': '서명(또는 날인)',
+const SIGN_SPOTS = { '계약서': '임차인 서명(또는 인감 날인) · 연대보증인이 있으면 연대보증인도', [GUAR_SHEET]: '연대보증인: 확인란 □ 체크 · 보증 최고액 자필 · 날짜 · 성명 자필 + 서명(또는 인감 날인)', '확인서': '항목별 내용 확인 체크 + 서명', [DRV_SHEET]: '임차인 성명 · 생년월일 기재 + 자필 서명', [USED_SHEET]: '항목마다 □ 표시 + 서명', '발주서': '서명(또는 날인)', '원상회복': '서명(또는 날인)', '친환경특약': '서명(또는 날인)',
   '자동결제신청': '신청인 서명 — 예금주가 다르면 예금주도 서명', '신용정보동의': '동의 체크 + 성명 + 서명', '개인정보동의': '동의 체크 + 성명 + 서명',
   [EMG_SHEET]: '확인·동의 체크 + 임차인 서명', [EMPF_SHEET]: '임차인 서명', [ADD_SHEET]: '임차인·추가운전자 서명', '연장신청서': '서명(또는 날인)',
   '인수증': '고객 서명 · 주행거리·주유(충전)량·체크 항목 자필', '인수증별첨': '고객 서명 (차량 외부상태 표시)' };
@@ -1298,8 +1305,67 @@ async function drawCustGuide(ctx, type, k, book) {
   let sc = 1, end = draw(sc);
   while (end > 1700 && sc > 0.72) { sc -= 0.04; end = draw(sc); }
 }
+
+// ---------- 연대보증 약정서 (2026.12.05 · 민법 제428조의2·3 — 서면 자필 서명 · 최고액 · 보증기간) ----------
+function guarMax(type) {
+  const V = VALS[type] || {}, n = x => Number(String(x == null ? '' : x).replace(/[^\d.-]/g, '')) || 0;
+  let total = 0, how = '';
+  if (type === 'cf') { const N = n(V.cfTerm) || 36, m1 = N - 24, r1 = n(V.rent1), r2 = n(V.rent2) || r1, r3 = n(V.rent3) || r2; total = r1 * m1 + r2 * 12 + r3 * 12; how = `1기 ${r1.toLocaleString('ko-KR')}원×${m1} + 2기 ${r2.toLocaleString('ko-KR')}원×12 + 3기 ${r3.toLocaleString('ko-KR')}원×12`; }
+  else { const m = n(V.term), r = n(V.rent); total = r * m; how = `월 ${r.toLocaleString('ko-KR')}원 × ${m}개월`; }
+  const resid = n(V.gResid), etc = Math.round(n(V.price) * 0.1), sum = total + resid + etc;
+  return { total, how, resid, etc, max: sum ? Math.ceil(sum / 10000) * 10000 : 0 };
+}
+function korAmt(n) {
+  n = Math.floor(n); if (!n) return '영';
+  const d = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'], u = ['', '십', '백', '천'], big = ['', '만', '억', '조']; let out = '', g = 0;
+  while (n > 0) { const part = n % 10000; if (part) { let s = ''; String(part).padStart(4, '0').split('').forEach((c, i) => { const v = +c; if (v) s += d[v] + u[3 - i]; }); out = s + big[g] + out; } n = Math.floor(n / 10000); g++; }
+  return out;
+}
+function guarEnd(V) { const m = String(V.expiry || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? `${+m[1] + 3}년 ${+m[2]}월 ${+m[3]}일` : ''; }
+function drawGuarPage(ctx, type, k, book) {
+  const V = VALS[type] || {}, X = extraVals(type, book), W = 1241, M = 84, CW = W - M * 2, G = guarMax(type), won = x => x ? x.toLocaleString('ko-KR') + '원' : '';
+  const mon = type === 'cf' ? parseInt(V.cfTerm, 10) || 36 : num(V.term) || 0, exp = filledV(V.expiry) ? V.expiry : (filledV(V.delivery) && mon ? calcExpiry(V.delivery, mon) : '');
+  const S = v => v * k, f = (w, sz) => { ctx.font = `${w} ${S(sz)}px ${FONT}`; };
+  ctx.save(); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, S(W), S(1754)); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  let y = 96; f(800, 34); ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.fillText('연 대 보 증 약 정 서', S(W / 2), S(y)); ctx.textAlign = 'left';
+  y += 30; f(400, 14); ctx.fillStyle = '#555'; ctx.textAlign = 'center'; ctx.fillText(`자동차 장기대여 계약${X.no ? ` (계약번호 ${X.no})` : ''}의 연대보증에 관한 약정입니다. 이 약정서는 계약서의 일부입니다(약관 제17조 제2항).`, S(W / 2), S(y)); ctx.textAlign = 'left';
+  const row = (cells, h = 36) => { let x = M; ctx.strokeStyle = '#999'; ctx.lineWidth = S(1); for (const [lab, val, w] of cells) { ctx.fillStyle = '#f3f3f3'; ctx.fillRect(S(x), S(y), S(130), S(h)); ctx.strokeRect(S(x), S(y), S(130), S(h)); ctx.strokeRect(S(x + 130), S(y), S(w - 130), S(h)); f(700, 14); ctx.fillStyle = '#333'; ctx.fillText(lab, S(x + 10), S(y + h / 2 + 5)); f(500, 15); ctx.fillStyle = '#111'; ctx.fillText(String(val || ''), S(x + 140), S(y + h / 2 + 5), S(w - 150)); x += w; } y += h; };
+  const sec = t => { y += 34; f(800, 17); ctx.fillStyle = '#111'; ctx.fillText(t, S(M), S(y)); y += 10; };
+  sec('1. 계약 및 당사자');
+  row([['임차인', V.custName, CW / 2], ['차량', X.car || [V.maker, V.model].filter(Boolean).join(' '), CW / 2]]);
+  row([['계약기간', type === 'cf' ? `Change Free ${V.cfTerm || ''}` : (V.term ? `${V.term}개월` : ''), CW / 2], ['월 대여료', type === 'cf' ? won(Number(String(V.rent1 || '').replace(/[^\d]/g, ''))) + ' (1기)' : won(Number(String(V.rent || '').replace(/[^\d]/g, ''))), CW / 2]]);
+  row([['인도일', V.delivery || '(인도일 확정 후)', CW / 2], ['만기일', exp || '인도일부터 계약기간 종료일', CW / 2]]);
+  row([['연대보증인', V.gName, CW / 2], ['생년월일', V.gBirth, CW / 2]]);
+  row([['휴대폰', V.gPhone, CW / 2], ['임차인과 관계', V.gRel, CW / 2]]);
+  row([['주소', V.gAddr, CW]]);
+  const para = (t, o = {}) => { f(o.b ? 700 : 400, o.sz || 15); ctx.fillStyle = o.c || '#222'; for (const ln of wrapText(ctx, t, S(CW - (o.ind || 0)))) { y += o.lh || 24; ctx.fillText(ln, S(M + (o.ind || 0)), S(y)); } };
+  sec('2. 보증하는 채무의 범위');
+  para('연대보증인은 임차인이 위 계약(약관 · 특약 포함)에 따라 임대인에게 부담하는 대여료, 연체이자(지연배상금), 중도해지 위약금, 규정손해금, 감가 · 원상복구비, 초과운행부담금, 범칙금 · 과태료 · 통행료 등 대납금과 행정대행수수료, 차량 회수 · 보관 비용, 사고 · 도난 · 금지행위로 인한 손해배상금 등 일체의 금전채무를 임차인과 연대하여 이행합니다.');
+  sec('3. 보증채무 최고액');
+  y += 8; ctx.fillStyle = '#fff4f4'; ctx.fillRect(S(M), S(y), S(CW), S(64)); ctx.strokeStyle = '#e60012'; ctx.lineWidth = S(2); ctx.strokeRect(S(M), S(y), S(CW), S(64));
+  f(800, 22); ctx.fillStyle = '#111'; ctx.fillText(G.max ? `금 ${korAmt(G.max)}원정 (₩${G.max.toLocaleString('ko-KR')})` : '금                                         원정 (₩                              )', S(M + 18), S(y + 40)); y += 64;
+  para(`산정: 총 대여료 ${won(G.total) || '—'}(${G.how}) + 만기 잔존가치 ${won(G.resid) || '—'} + 기타 비용(차량가격의 10%: 연체이자 · 회수비용 · 과태료 · 기타 손해배상 등) ${won(G.etc) || '—'}, 만 원 단위 올림`, { sz: 13, c: '#555', lh: 21 });
+  para('연대보증인의 책임은 위 최고액을 넘지 않습니다.', { sz: 14, lh: 22 });
+  sec('4. 보증기간');
+  para(`계약 시작일부터 계약 만기일 이후 3년이 되는 날${guarEnd({ expiry: exp }) ? `(${guarEnd({ expiry: exp })})` : ''}까지 발생한 채무를 보증합니다. 계약이 연장 · 갱신되는 경우 새로 서면 약정을 합니다.`);
+  sec('5. 연대보증인이 알아야 할 사항');
+  para('① 연대보증이므로, 임대인은 임차인에게 먼저 청구하거나 강제집행하지 않고도 연대보증인에게 바로 청구할 수 있습니다.', { ind: 0 });
+  para('② 임대인은 계약 체결 시 보증에 영향을 줄 수 있는 임차인의 채무 관련 신용정보를 연대보증인에게 알리며, 임차인이 3개월 이상 채무를 이행하지 않거나 계약이 해지되는 경우 지체 없이 연대보증인에게 알립니다(민법 제436조의2).');
+  para('③ 이 약정은 연대보증인이 직접 서명한 서면으로만 효력이 있습니다(전자서명 불가 · 민법 제428조의2). 본인서명사실확인서(또는 인감증명서)를 함께 제출합니다.');
+  sec('6. 연대보증인 확인 (자필로 써 주세요)');
+  y += 8; ctx.strokeStyle = '#999'; ctx.lineWidth = S(1); ctx.strokeRect(S(M), S(y), S(CW), S(150));
+  f(400, 15); ctx.fillStyle = '#222'; ctx.fillText('□ 임차인의 신용상태 등 보증에 영향을 줄 수 있는 정보를 설명 들었습니다.', S(M + 16), S(y + 32));
+  ctx.fillText('□ 위 보증 범위 · 최고액 · 보증기간을 읽고 이해하였습니다.', S(M + 16), S(y + 62));
+  ctx.fillText('보증 최고액 (자필):  금 ____________________________________ 원', S(M + 16), S(y + 104));
+  f(400, 12.5); ctx.fillStyle = '#777'; ctx.fillText('※ 위 3항의 최고액을 한글 또는 숫자로 직접 써 주세요.', S(M + 16), S(y + 132)); y += 150;
+  y += 52; f(500, 16); ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.fillText('20      년      월      일', S(W / 2), S(y)); ctx.textAlign = 'left';
+  y += 56; f(700, 16); ctx.fillText('연대보증인', S(M + 40), S(y)); f(400, 16); ctx.fillText(`성명(자필) ${V.gName ? '' : ''}____________________     서명 또는 인감 ____________________ (인)`, S(M + 170), S(y));
+  y += 54; f(700, 16); ctx.fillText('임  대  인', S(M + 40), S(y)); f(500, 16); ctx.fillText('주식회사 에이원렌탈   대표이사   서 백 로   (인)', S(M + 170), S(y));
+  ctx.restore();
+}
 function drawExtraPage(ctx, type, pg, k, book) {
   if (pg.extra === 'cguide') return drawCustGuide(ctx, type, k, book);
+  if (pg.extra === 'guar') return drawGuarPage(ctx, type, k, book);
   const B = XBOX[pg.img] || {}, X = extraVals(type, book);
   if (pg.extra === 'cert') {
     for (const key of Object.keys(B)) {
@@ -1655,7 +1721,7 @@ const AI_KEYS = {
   plate: '차량번호 (자동차등록증·번호판, 예: 12가3456)', vin: '차대번호 17자리 (자동차등록증, 영문 대문자·숫자 그대로)',
   custName: '고객명 또는 법인 상호', custBirth: '고객 생년월일 YYYY-MM-DD (법인이면 법인등록번호)', bizNo: '사업자등록번호 000-00-00000 (개인이면 null)', ceo: '대표자명',
   license: '운전면허번호 00-00-000000-00', phone: '고객 휴대폰번호', addr: '고객 주소 (등본·신분증·사업자등록증 기준, 법인은 본점 소재지)',
-  gName: '연대보증인 성명', gBirth: '연대보증인 생년월일', gLicense: '연대보증인 운전면허번호', gPhone: '연대보증인 휴대폰', gRel: '연대보증인과 고객의 관계', gAddr: '연대보증인 주소',
+  gName: '연대보증인 성명', gBirth: '연대보증인 생년월일', gLicense: '연대보증인 운전면허번호', gPhone: '연대보증인 휴대폰', gRel: '연대보증인과 고객의 관계', gAddr: '연대보증인 주소', gResid: '만기 잔존가치(보증 최고액 계산용)',
   staff: '견적서의 계약 담당자 (이름 직함)',
   maker: '제조사', model: '대여차종 (모델·트림 전체 이름)', extColor: '외장색상', intColor: '내장색상', price: '차량소비자가격 (원, 숫자)', options: '옵션사항',
   subsidyAmt: '보조금 금액 (원, 숫자)',
@@ -1759,7 +1825,7 @@ function needKeys(V) {
   if (MODE === 'receipt') return ['writeDate', 'custName', 'model', 'delivery', 'plate', ...(TYPE === 'cf' ? ['cfTerm', 'rent1'] : ['term', 'rent']), 'deposit'];
   const k = [...NEED[TYPE], 'writeDate'];   // 계약 담당자는 비어 있어도 됨(표지에 손으로 기입)
   if (filledV(V.bizNo)) k.push('ceo');
-  if (['gName', 'gBirth', 'gLicense', 'gPhone', 'gRel', 'gAddr'].some(x => filledV(V[x]))) k.push('gName', 'gBirth', 'gPhone', 'gRel', 'gAddr');
+  if (['gName', 'gBirth', 'gLicense', 'gPhone', 'gRel', 'gAddr'].some(x => filledV(V[x]))) k.push('gName', 'gBirth', 'gPhone', 'gRel', 'gAddr', 'gResid');
   if (['ec2Name', 'ec2Rel', 'ec2Phone'].some(x => filledV(V[x]))) k.push('ec2Name', 'ec2Rel', 'ec2Phone');
   if (V.subsidy === '적용') k.push('subsidyAmt');
   return k;
