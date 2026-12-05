@@ -290,7 +290,7 @@ html:has(body.wiz),body.wiz{height:100%;overflow:hidden;background:#f4f4f2}
 #wzLoadNeed b{color:#3d2a00}
 #wzRcNote{margin:10px 0 0;padding:0 2px;background:none;color:#666;font-size:12.5px;line-height:1.55}
 #wzRcNote b{color:#333}#wzPv{margin:0 0 16px;padding:16px 18px;background:#fff;border:1px solid #dcdcd8;border-radius:12px}
-#wzPv{display:none!important}   /* '고칠 곳이 있나요?' 목록은 위 단계줄 · 저장 전 점검과 겹쳐 숨김 (2026-12-06) */
+#wzPv{display:none!important}.wiz.wz-save #wzSide{display:none!important}   /* '고칠 곳이 있나요?' 목록은 위 단계줄 · 저장 전 점검과 겹쳐 숨김 (2026-12-06) */
 .wiz.wz-final #wzPv{margin:-16px -16px 16px;border:0;border-bottom:1px solid #dcdcd8;border-radius:0;padding:18px 20px;background:#fff}#wzPv .h{font-size:14px;color:#666;margin-bottom:12px;line-height:1.5}#wzPv .h b{display:block;color:#111;font-size:17px;margin-bottom:2px}#wzPv .ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}#wzPv button{font:inherit;font-size:15px;font-weight:600;text-align:left;border:1px solid #dcdcd8;background:#fff;color:#222;border-radius:8px;padding:10px 12px;cursor:pointer;line-height:1.3}#wzPv button i{font-style:normal;color:#999;margin-right:6px;font-weight:500}#wzPv button:hover{border-color:#111}#wzPv button.miss{border-color:#e6a19c;color:#c5221f;background:#fff7f6}#wzPv button .ok{color:#1d7a3a;margin-left:6px;font-size:12.5px;font-weight:700}@media(max-width:480px){#wzPv .ls{grid-template-columns:1fr 1fr}#wzPv button{font-size:14.5px}}@media(max-width:480px){header{overflow:hidden;gap:8px!important;padding:0 10px!important}header img.a1,header img.td{height:17px!important}header .sep{display:none}header .manual{font-size:12px!important;padding:5px 9px!important;white-space:nowrap}}
 #wzModal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}
 #wzModal .bx{background:#fff;border-radius:16px;max-width:460px;width:100%;padding:26px 24px 20px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
@@ -2432,9 +2432,10 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     signCard.innerHTML = menuHtml([['paper', '지류 출력', `${rc ? '인수증' : '계약서'}를 PDF로 저장해 출력하고, 고객이 종이에 서명합니다`], ['e', '전자 서명', g ? `${window.paperOnlyWhy()}은 전자 서명을 할 수 없습니다` : `고객이 이 화면이나 휴대폰 링크로 ${rc ? '인수증을 확인하고' : '계약서를 확인 · 동의하고'} 전자서명합니다`]], 'data-sw');
     signCard.querySelectorAll('[data-sw]').forEach(x => { x.classList.toggle('sel', x.dataset.sw === window.SIGNWAY); if (x.dataset.sw === 'e' && g) x.classList.add('dis'); });
   }
-  window.wzGoSign = () => { const S = steps(), i = S.findIndex(x => x.sw); if (i >= 0) go(i); };
+  window.wzGoSign = window.wzGoSave = () => { const S = steps(), i = S.findIndex(x => x.save); if (i >= 0) go(i); };
+  window.wzGoFin = () => { const S = steps(), i = S.findIndex(x => x.fin); if (i >= 0) go(i); };
   signCard.addEventListener('click', e => { const g = e.target.closest('[data-sw]'); if (!g || g.classList.contains('dis')) return;
-    window.SIGNWAY = g.dataset.sw; paintSign(); try { window.dispatchEvent(new Event('signway')); } catch (x) {} go(steps().length - 1); });
+    window.SIGNWAY = g.dataset.sw; paintSign(); try { window.dispatchEvent(new Event('signway')); } catch (x) {} });   // 같은 화면에서 바로 반영
   const backCard = document.createElement('p'); backCard.id = 'wzBackCt'; backCard.className = 'hint'; backCard.style.cssText = 'margin:12px 0 0;text-align:right';
   backCard.innerHTML = '인수증이 아니라 계약서를 새로 작성하려면 <button type="button" style="font:inherit;font-weight:700;border:0;background:none;text-decoration:underline;cursor:pointer;padding:0">계약서 작성으로 전환 ›</button>';
   { const ub = upCard && upCard.querySelector('.body'); if (ub) ub.appendChild(backCard); }
@@ -2464,8 +2465,9 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     const pre = [...form.querySelectorAll(':scope > [data-wz=rpre]')]; if (pre.length) S.push({ t: '인수 준비', els: pre, d: '인수증 작성 안내와 첨부 서류입니다.' });
     form.querySelectorAll(':scope > [data-sec]').forEach(c => { if (/중고차일 때/.test(c.dataset.sec) && !(typeof isUsed === 'function' && isUsed())) return; S.push({ t: short(c.dataset.sec), els: [c], sec: c.dataset.sec, auto: /^(정비서비스|특약)$/.test(short(c.dataset.sec)) ? 1 : 0 }); });
     if (MODE === 'contract' && docCard) S.push({ t: '제출서류', els: [docCard], d: '계약 시 받을 서류를 확인하고, 받은 서류를 체크하세요.' });
-    if (!window.ESIGN_OFF) S.push({ t: '서명 방식', sw: 1, els: [signCard], d: '지류로 출력할지, 고객이 전자 서명할지 고르세요.' });
-    S.push({ t: '최종 확인·저장', els: [sheetCard, sticky, stPdf, contact].filter(Boolean), fin: true });
+    S.push({ t: '최종 확인', els: [sheetCard].filter(Boolean), fin: true });
+    S.push({ t: '저장 · 보내기', els: [...(window.ESIGN_OFF ? [] : [signCard]), sticky, stPdf, contact].filter(Boolean), save: true, sw: !window.ESIGN_OFF,
+      d: window.ESIGN_OFF ? `[${MODE === 'receipt' ? '인수증 PDF 저장' : 'PDF 저장'}]을 눌러 저장한 뒤 출력해 고객 서명을 받으세요.` : '서명 방식을 고르고, 저장하거나 고객에게 서명 링크를 보내세요.' });
     return S;
   }
   function stepsReceipt() {
@@ -2474,8 +2476,9 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       { t: '상품 확인', els: [prodCard].filter(Boolean), d: '불러온 계약서의 상품이 골라져 있습니다. 맞는지 확인하세요.' }];
     const pre = [...form.querySelectorAll(':scope > [data-wz=rpre]')]; if (pre.length) S.push({ t: '인수 준비', els: pre, d: '인수증 작성 안내와 첨부 서류입니다.' });
     form.querySelectorAll(':scope > [data-sec]').forEach(c => S.push({ t: short(c.dataset.sec), els: [c], sec: c.dataset.sec }));
-    if (!window.ESIGN_OFF) S.push({ t: '서명 방식', sw: 1, els: [signCard], d: '지류로 출력할지, 고객이 전자 서명할지 고르세요.' });
-    S.push({ t: '최종 확인·저장', els: [sheetCard, sticky, stPdf, contact].filter(Boolean), fin: true });
+    S.push({ t: '최종 확인', els: [sheetCard].filter(Boolean), fin: true });
+    S.push({ t: '저장 · 보내기', els: [...(window.ESIGN_OFF ? [] : [signCard]), sticky, stPdf, contact].filter(Boolean), save: true, sw: !window.ESIGN_OFF,
+      d: window.ESIGN_OFF ? `[${MODE === 'receipt' ? '인수증 PDF 저장' : 'PDF 저장'}]을 눌러 저장한 뒤 출력해 고객 서명을 받으세요.` : '서명 방식을 고르고, 저장하거나 고객에게 서명 링크를 보내세요.' });
     return S;
   }
   const isSkip = x => !!(codeOk && x.auto && MODE === 'contract' && !missIn(x).length);   // 심사코드로 이미 정해진 단계
@@ -2524,16 +2527,21 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     for (const el of body.children) { if (el === desc || el === form) continue; el.classList.toggle('wzh', !show.has(el)); }
     let anyForm = false; for (const el of form.children) { const on = show.has(el); el.classList.toggle('wzh', !on); if (on) anyForm = true; }
     form.classList.toggle('wzh', !anyForm);
-    desc.innerHTML = st.fin ? `<b>최종 확인</b> — 미리보기에서 ${MODE === 'receipt' ? '인수증·청구스케쥴' : '계약서'}를 확인하고, 출력할 서류를 고른 뒤 [${MODE === 'receipt' ? '인수증 PDF 저장' : 'PDF 저장'}]을 누르세요. 고칠 곳은 미리보기 위 단계 버튼을 눌러 돌아가세요.` : (st.d || '');
+    desc.innerHTML = st.fin ? `<b>최종 확인</b> — 미리보기에서 ${MODE === 'receipt' ? '인수증·청구스케쥴' : '계약서'}를 확인하고, 출력할 서류를 고른 뒤 [저장 · 보내기 ▶]를 누르세요. 고칠 곳은 위 단계 버튼을 눌러 돌아가세요.` : (st.d || '');
     desc.classList.toggle('wzh', !desc.innerHTML);
-    document.body.classList.toggle('wz-final', !!st.fin);
+    document.body.classList.toggle('wz-final', !!st.fin); document.body.classList.toggle('wz-save', !!st.save);
+    if (st.save) {   // 저장 · 보내기: 서명 방식 → 서명 버튼 → 저장 → 안내 순서
+      const ord = [st.sw ? signCard : null, $('esBox'), sticky, stPdf, $('wcBox'), rcNote, contact].filter(x => x && x.parentNode === sticky.parentNode);
+      const first = ord.reduce((a, x) => (a && (a.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_PRECEDING)) ? x : (a || x), null);
+      if (first) { const par = first.parentNode, ref = first; ord.forEach(x => par.insertBefore(x, ref)); }
+    }
     body.classList.toggle('cols2', st.cols === 1 && window.innerWidth >= 1000);
     if (st.fin) { try { scheduleRender(); } catch (e) {} fromFin = true;
       pv.innerHTML = `<div class="h"><b>고칠 곳이 있나요?</b>항목을 누르면 그 화면으로 돌아갑니다. 고친 뒤 [최종 확인]을 누르면 여기로 돌아옵니다.</div><div class="ls">${S.slice(0, -1).map((x, i) => x.t === '시작하기' ? '' : `<button type="button" data-i="${i}" class="${missIn(x).length ? 'miss' : ''}"><i>${i + 1}</i>${x.t.replace(/ 등록 신청서$/, ' 신청서')}${x.t === '심사코드' && codeOk ? '<span class="ok">적용됨</span>' : ''}</button>`).join('')}</div>`; }
-    $('wzBack').classList.toggle('on', fromFin && !st.fin);
+    $('wzBack').classList.toggle('on', fromFin && !st.fin && !st.save);
     showLoad();
     { const h = upCard && upCard.querySelector('h2'); if (h) h.textContent = MODE === 'receipt' ? '작성한 계약서 불러오기' : '견적서·서류 업로드 → 자동 작성'; }
-    rcNote.classList.toggle('wzh', !(st.fin && MODE === 'contract'));
+    rcNote.classList.toggle('wzh', !(st.save && MODE === 'contract'));
     if (st.fin) { renderChk(S); sheetSummary(); } else { chk.classList.add('wzh'); if (sheetCard) { sheetCard.classList.remove('wzopen'); const h = sheetCard.querySelector('h2'); h.textContent = '출력할 서류'; } }
     regBar(st);
     // 쪽 나누기
@@ -2557,7 +2565,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     bar.innerHTML = `<div class="chips">${S.map((x, i) => `<button type="button" data-i="${i}" class="${i === cur ? 'on' : done(i) ? (missIn(x).length ? 'miss' : 'done') : ''}${isSkip(x) && i !== cur ? ' skip' : ''}" title="${isSkip(x) ? '심사코드로 채워져 건너뜁니다 — 눌러서 확인할 수 있습니다' : ''}">${i + 1}. ${x.t}${isSkip(x) && i !== cur ? '<span class="sk">자동</span>' : ''}${x.t === '심사코드' && codeOk ? '<span class="ok">✓</span>' : ''}${i === cur && pages.length > 1 ? ` (${sub + 1}/${pages.length})` : ''}</button>`).join('')}</div><div class="prog"><i style="width:${Math.round((cur + (sub + 1) / pages.length) / S.length * 100)}%"></i></div>`;
     $('wzPrev').disabled = cur === 0 && sub === 0; $('wzN').textContent = `${cur + 1} / ${S.length}`;
     const lastSub = sub >= pages.length - 1;
-    $('wzNext').style.display = st.fin ? 'none' : ''; $('wzNext').textContent = !lastSub ? '다음 쪽 ▶' : cur === S.length - 2 ? '최종 확인 ▶' : '다음 ▶';
+    $('wzNext').style.display = st.save ? 'none' : ''; $('wzNext').textContent = !lastSub ? '다음 쪽 ▶' : cur === S.length - 3 ? '최종 확인 ▶' : cur === S.length - 2 ? '저장 · 보내기 ▶' : '다음 ▶';
     const on = bar.querySelector('button.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
     body.scrollTop = 0;
   }
@@ -2573,7 +2581,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     go(nextIdx(S, cur, 1));
   };
   $('wzSumBtn').onclick = () => sideP.classList.toggle('open');
-  $('wzBack').onclick = () => go(steps().length - 1);
+  $('wzBack').onclick = () => window.wzGoFin();
   pv.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) go(+b.dataset.i); });
   bar.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) go(+b.dataset.i); });
   let t = null; const later = () => { clearTimeout(t); t = setTimeout(() => { const S = steps(); if (S[cur]) renderSum(S); }, 150); };
@@ -2956,6 +2964,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
 {
   const ES = window.ESIGN = { st: {}, dev: {}, who: 'c', prev: null, on: false, done: false, sig: {}, img: {}, at: {}, checks: new Set(), ink: {}, snap: '', ts: '', hash: '', mode: '' };
   const MIN_RATIO = 0.1, OFF = !!window.ESIGN_OFF, CERT_DAYS = 7;   // CERT_DAYS: 본인서명사실확인서 원본 제출 기한(서명일부터)
+  if (OFF) document.head.appendChild(Object.assign(document.createElement('style'), { textContent: '#esBox{display:none!important}' }));   // 정식판: 화면 설명과 겹쳐 숨김
   const ON_GH = () => !window.__forceNotGH && (/github\.io$/.test(location.hostname) || /^(localhost|127\.)/.test(location.hostname));   // claude 화면은 서명 PDF 저장이 막힐 수 있어 새 창(GitHub)에서 서명   // OFF: 정식판 — 전자서명 끔(지류 출력만)
   const ROLE = { c: '계약자(임차인)', g: '연대보증인', h: '예금주', d: '추가운전자', s: '인도자(담당 영업사원)', p: '자필 확인 문구' };
   // 서명 위치 (원본 이미지 좌표) — [역할, 성명 x(없으면 null), 글자 줄 y, '(서명)' 글자 x, 글자 폭]
@@ -3531,13 +3540,13 @@ return tinf_uncompress;
     const ok = true;
     box.classList.toggle('off', !ok); { const sk = document.querySelector('.sticky'); if (sk) box.classList.toggle('wzh', sk.classList.contains('wzh')); }
     let h; const SW = (OFF || guarPaper()) ? 'paper' : (window.SIGNWAY || ''), doc = RCPT() ? '인수증' : '계약서';
-    const head = (t, chg = true) => `<div class="esH"><span>서명 방식</span><b>${t}</b>${chg ? '<button type="button" class="lnk" id="esChg">바꾸기</button>' : ''}</div>`;
-    const pdfBtn = $('btnPdf'); if (pdfBtn) pdfBtn.style.display = (SW === 'e' && !ES.done) ? 'none' : '';
+    const head = (t, chg = true) => (OFF || t === '전자 서명 완료') ? `<div class="esH"><span>서명 방식</span><b>${t}</b></div>` : '';   // 서명 방식은 같은 화면 위쪽에서 고름
+    const pdfBtn = $('btnPdf'); if (pdfBtn) pdfBtn.style.display = (SW === 'paper' || ES.done) ? '' : 'none';
     if (ES.done) h = head('전자 서명 완료', false) + `<div class="esS">${esc2(people().map(x => x[1]).join(', '))} · ${ES.ts}<br>[PDF 저장]을 누르면 서명된 ${doc}가 저장됩니다.${RCPT() || ADDK() ? '' : `<br><b>고객의 본인서명사실확인서 원본을 받아 서명일부터 ${CERT_DAYS}일 이내 본사로 보내 주세요.</b>`}</div><div class="esL"><button type="button" class="lnk" id="esAgain">다시 서명받기</button><button type="button" class="lnk" id="esCancel">전자서명 취소</button></div>`;
     else if (SW === 'paper') h = head('지류 출력', !OFF && !guarPaper()) + `<div class="esS">${guarPaper() ? (window.paperOnlyWhy() === '법인 계약' ? '법인 계약은 지류로만 작성합니다. 출력한 계약서에 법인인감으로 날인하고, 법인인감증명서를 함께 받아 주세요.' : '연대보증인이 있어 지류로만 작성합니다. 임차인과 연대보증인이 출력한 계약서에 직접 서명하고, 연대보증인의 본인서명사실확인서를 함께 받아 주세요.') : `[${RCPT() ? '인수증 PDF 저장' : 'PDF 저장'}] 후 출력해 고객이 종이에 서명합니다.`}</div>`;
     else if (SW === 'e') h = head('전자 서명') + `<div class="esB"><button type="button" class="btn" id="esLink">고객 휴대폰으로 링크 보내기</button>${ON_GH() ? '<button type="button" class="btn ghost" id="esGo">이 화면에서 서명받기</button>' : '<a class="btn ghost" id="esGoGh" target="_blank" rel="noopener" href="#" style="text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center">이 화면에서 서명받기 (새 창)</a>'}</div>`
       + `<div class="esG"><b>전자 서명 전 꼭 확인</b><ol><li>링크는 <b>문자로</b> 보내세요. 카톡은 링크가 길어 열리지 않을 수 있습니다.</li>${RCPT() ? '' : '<li><b>연대보증인이 있는 계약 · 법인 계약</b>은 지류로만 합니다.</li>'}<li>서명 링크는 <b>14일</b>이 지나면 열리지 않습니다.</li>${RCPT() ? '' : `<li>서명이 끝나면 고객의 <b>본인서명사실확인서 원본</b>을 받아 <b>서명일부터 ${CERT_DAYS}일 이내</b> 본사로 보내 주세요.</li>`}</ol>${ON_GH() ? '' : '<div class="esS">이 화면(claude)에서는 서명한 PDF를 저장할 수 없을 수 있어, [이 화면에서 서명받기]는 새 창(GitHub 작성기)에서 엽니다.</div>'}</div>`;
-    else h = `<div class="esH"><span>서명 방식을 고르세요</span></div><div class="esB"><button type="button" class="btn ghost" id="esPickP">지류 출력</button><button type="button" class="btn ghost" id="esPickE">전자 서명</button></div>`;
+    else h = `<div class="esS" style="font-size:14px">위에서 서명 방식을 고르세요.</div>`;
     if (false) h += `<div style="margin-top:8px;padding:8px 10px;background:#fff4e5;border-radius:8px;font-size:13px"><b>연대보증인은 전자서명이 안 됩니다.</b> 출력한 「연대보증 약정서」에 연대보증인이 직접 서명하고, 본인서명사실확인서와 함께 우편으로 받아 주세요. (보증은 서면 서명이 있어야 효력이 생깁니다 · 민법 제428조의2)</div>`;
     if (box._h === h) return; box._h = h; box.innerHTML = h;
     const g = $('esGo'); if (g) g.onclick = start;
