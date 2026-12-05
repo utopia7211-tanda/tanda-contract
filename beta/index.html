@@ -3070,6 +3070,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     '#esOv .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}#esOv .bar .btn{flex:1;max-width:360px}' +
     '#esOv canvas.pg{width:100%;height:auto;border:1px solid #ccc;border-radius:6px;touch-action:manipulation}#esOv .tip{font-size:13px;color:#b00010;min-height:20px}#esOv .pad{width:100%;height:220px;border:2px dashed #999;border-radius:10px;touch-action:none;background:#fff}' +
     '#esOv .x{position:absolute;top:10px;right:12px;border:0;background:#eee;border-radius:999px;padding:6px 12px;font-size:14px}#esOv label.ag{display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-weight:600}#esOv label.ag input{width:22px;height:22px;flex:none}';
+  css.textContent += '#esOv .adf label{display:block;font-size:14px;color:#333;margin:6px 0}#esOv .adf input{width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:1px solid #ccc;border-radius:8px;margin-top:4px}';
   css.textContent += '#esOv .iph{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 6px}#esOv .iph span{position:relative}#esOv .iph img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #ddd}#esOv .iph button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#111;color:#fff;font-size:14px;line-height:22px;padding:0}#esOv .iph label{padding:8px 12px;font-size:14px}#esOv .pf textarea{width:100%;box-sizing:border-box;font:inherit;padding:6px;border:1px solid #ccc;border-radius:6px}';
   css.textContent += '#esOv textarea.issx{width:100%;box-sizing:border-box;min-height:64px;margin:8px 0 4px;padding:10px;border:1.5px solid #e0a3ad;border-radius:10px;font:15px/1.5 inherit;font-family:inherit}';
   css.textContent += '#esOv .ci .tx .otx{font-size:14.5px;line-height:1.6;color:#344054}';
@@ -3108,7 +3109,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     const c = $('esCancel'); if (c) c.onclick = () => { reset(); paintBox(); status('stPdf', '전자서명을 취소했습니다. 종이 서명용으로 저장됩니다.', ''); };
   }
   const esc2 = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  function reset() { try { SEEN.clear(); ZOOM = false; PEN = false; } catch (e) {} Object.assign(ES, { iss: {}, on: false, done: false, sig: {}, img: {}, at: {}, ink: {}, photos: [], st: {}, dev: {}, prev: null, snap: '', ts: '', hash: '', mode: '' }); if (!ES.cust) ES.who = 'c'; try { ES.used.clear(); ES.gu.clear(); ES.ad.clear(); } catch (e) {} ES.checks.clear(); try { scheduleRender(); } catch (e) {} }
+  function reset() { try { SEEN.clear(); ZOOM = false; PEN = false; } catch (e) {} Object.assign(ES, { iss: {}, lic: [], on: false, done: false, sig: {}, img: {}, at: {}, ink: {}, photos: [], st: {}, dev: {}, prev: null, snap: '', ts: '', hash: '', mode: '' }); if (!ES.cust) ES.who = 'c'; try { ES.used.clear(); ES.gu.clear(); ES.ad.clear(); } catch (e) {} ES.checks.clear(); try { scheduleRender(); } catch (e) {} }
   const _sf = syncForm; syncForm = function () { const r = _sf.apply(this, arguments); try { if (ES.done && ES.snap !== JSON.stringify(VALS[TYPE])) { reset(); status('stPdf', '계약 내용이 바뀌어 전자서명이 취소됐습니다. 다시 서명받으세요.', 'err'); } paintBox(); } catch (e) {} return r; };
   const _rs = $('btnReset').onclick; $('btnReset').onclick = function () { reset(); return _rs && _rs.apply(this, arguments); };
 
@@ -3400,6 +3401,10 @@ document.fonts && document.fonts.ready.then(scheduleRender);
         c.getContext('2d').drawImage(im, x0 * s, top, (x1 - x0) * s, bot - top, 0, 0, c.width, c.height); c.className = 'pg'; c.style.marginBottom = '8px'; el.appendChild(c); } }
   }
   // 손상 사진
+  const AD_F = [['adName', '성명', 'text', '홍길순'], ['adBirth', '생년월일', 'text', '1990-01-31'], ['adRel', '임차인과의 관계', 'text', '배우자 · 자녀 · 직원 등'], ['adPhone', '휴대폰', 'tel', '010-0000-0000'], ['adLicense', '운전면허번호', 'text', '11-22-333333-44'], ['adFrom', '등록 희망일', 'date', ''], ['adAddr', '주소', 'text', '']];
+  const AD_REQ = ['adName', 'adBirth', 'adRel', 'adPhone', 'adLicense'];
+  const adEdit = () => ADDK() && (!isChain() || ES.who === 'c');
+  const needLic = () => !RCPT() && (!isChain() || ES.who === 'd');
   const dmgPh = () => (ES.photos || []).filter(p => p.item == null), allPh = () => [...dmgPh(), ...(ES.photos || []).filter(p => p.item != null)];
   async function addPhotos(files, extra) {
     for (const f of files) { try {
@@ -3444,9 +3449,11 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     const itemsHtml = (arr, set, key) => arr.map((t, i) => `<div class="ci${set.has(i) ? '' : ' need'}"><div class="tx">${i + 1}. ${esc2(t)}</div><div class="ob"><span>${i + 1}. 확인 여부</span><button type="button" data-${key}="${i}" class="${set.has(i) ? 'yes' : ''}">${set.has(i) ? '✓ 확인' : '확인'}</button></div></div>`).join('');
     if (st.k === 'guar') { body = `<p style="background:#fdecea;border-radius:8px;padding:10px 12px;color:#7a0010"><b>연대보증은 임차인이 갚지 못한 돈을 대신 갚아야 하는 무거운 책임입니다.</b> 아래 내용을 하나씩 읽고 [확인]을 눌러 주세요.</p>` + itemsHtml(GUAR_ITEMS(), ES.gu, 'gu') + sec('연대보증인', [['성명', v.gName], ['관계', v.gRel], ['휴대폰', v.gPhone]]); seenTx = '연대보증의 내용과 책임을 이해했습니다.'; }
     if (st.k === 'adinfo') { body = sec('계약 정보', [['임차인(고객명)', v.custName], ['연락처', v.phone], ['차량번호', v.plate], ['차종', carName(v)], ['계약기간', v.delivery && v.expiry ? `${v.delivery} ~ ${v.expiry}` : v.term ? `${v.term}개월` : '']])
-      + sec('추가운전자', [['성명', v.adName], ['생년월일', v.adBirth], ['임차인과의 관계', v.adRel], ['휴대폰', v.adPhone], ['운전면허번호', v.adLicense], ['등록 희망일', v.adFrom], ['주소', v.adAddr]])
-      + '<p style="font-size:13.5px;color:#555">추가운전자의 <b>운전면허증 사본</b>을 함께 제출해 주세요. 운전자 범위는 계약서 5항 보험 조건에 따릅니다.</p>'; seenTx = '등록 정보가 맞습니다.'; }
-    if (st.k === 'adchk') { body = '<p>아래 내용을 하나씩 읽고 [확인]을 눌러 주세요.</p>' + itemsHtml(AD_ITEMS, ES.ad, 'ad'); seenTx = '추가운전자 등록 조건과 개인정보 수집 · 이용 · 제공에 동의합니다.'; }
+      + (adEdit() ? `<h3 class="sh">추가운전자 정보 입력</h3><p style="font-size:14px;color:#444">등록할 추가운전자의 정보를 직접 입력해 주세요. 운전면허증 사진은 추가운전자가 서명할 때 올립니다.</p><div class="g2 adf">${AD_F.map(([k, l, t, ph]) => `<label>${l}${AD_REQ.includes(k) ? ' <b style="color:#c5221f">*</b>' : ''}<input data-adk="${k}" type="${t || 'text'}" ${t === 'tel' ? 'inputmode="tel"' : ''} placeholder="${ph || ''}" value="${esc2(v[k] || '')}"></label>`).join('')}</div>`
+        : sec('추가운전자', [['성명', v.adName], ['생년월일', v.adBirth], ['임차인과의 관계', v.adRel], ['휴대폰', v.adPhone], ['운전면허번호', v.adLicense], ['등록 희망일', v.adFrom], ['주소', v.adAddr]]))
+      + '<p style="font-size:13.5px;color:#555">운전자 범위는 계약서 5항 보험 조건에 따릅니다.</p>'; seenTx = adEdit() ? '입력한 추가운전자 정보가 맞습니다.' : '등록 정보가 맞습니다.'; }
+    if (st.k === 'adchk') { body = '<p>아래 내용을 하나씩 읽고 [확인]을 눌러 주세요.</p>' + itemsHtml(AD_ITEMS, ES.ad, 'ad')
+      + (needLic() ? `<h3 class="sh">추가운전자 운전면허증 사진</h3><p style="font-size:14px;color:#444">운전면허증 <b>앞면</b>을 찍어 올려 주세요. <b>주민등록번호 뒷자리는 손가락이나 종이로 가리고</b> 찍어 주세요. 사진은 회사 서버에 저장되지 않고 이 신청서 PDF 안에만 들어갑니다.</p><div class="iph" id="esLic"></div>` : ''); seenTx = '추가운전자 등록 조건과 개인정보 수집 · 이용 · 제공에 동의합니다.'; }
     if (st.k === 'used') { body = `<p>중고차량은 신차와 조건이 다릅니다. 아래 5가지를 하나씩 읽고 <b>[확인]</b>을 눌러 주세요.</p>` + USED_ITEMS.map((t, i) => `<div class="ci${ES.used.has(i) ? '' : ' need'}"><div class="tx">${i + 1}. ${esc2(t)}</div><div class="ob"><span>${i + 1}. 확인 여부</span><button type="button" data-u="${i}" class="${ES.used.has(i) ? 'yes' : ''}">${ES.used.has(i) ? '✓ 확인' : '확인'}</button></div></div>`).join(''); seenTx = '중고차량 상태와 조건을 모두 확인했습니다.'; }
     if (st.k === 'terms') { body = '<p>약관 원문입니다. 화면을 내려 끝까지 읽어 주세요. 손가락 두 개로 벌리면 크게 볼 수 있습니다.</p><div id="esTerms"></div>'; seenTx = '자동차 장기대여 약관을 모두 읽고 이해했습니다.'; }
     if (st.k === 'docs') body = st.docs.map((d, i) => `<div class="dc"><b>${esc2(d.title)}</b><p>${esc2(DOCDESC[d.sh] || '')}</p><details data-doc="${i}"><summary>📄 원문 보기 (${d.pis.length}쪽)</summary><div></div></details><label class="ag" style="margin:6px 0 0"><input type="checkbox" data-dck="${i}" ${SEEN.has(n + ':' + i) ? 'checked' : ''}> <span>확인했습니다</span></label></div>`).join('');
@@ -3467,6 +3474,14 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     if (st.k === 'used') ov.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { const i = +b.dataset.u; ES.used.has(i) ? ES.used.delete(i) : ES.used.add(i); const y = ov.scrollTop; scrStep(n).then(() => { ov.scrollTop = y; }); });
     if (st.k === 'terms') await termsView($('esTerms'), st.pis);
     if (st.k === 'docs') ov.querySelectorAll('[data-doc]').forEach(dt => dt.ontoggle = () => { const box2 = dt.querySelector('div'); if (dt.open && !box2.childElementCount) showPages(box2, st.docs[+dt.dataset.doc].pis); });
+    if (st.k === 'adinfo' && adEdit()) ov.querySelectorAll('[data-adk]').forEach(i => i.oninput = i.onchange = () => { VALS[TYPE][i.dataset.adk] = i.value.trim(); });
+    if (st.k === 'adchk' && needLic()) {
+      const draw = () => { const el = $('esLic'); ES.lic = ES.lic || [];
+        el.innerHTML = ES.lic.map((p, i) => `<span><img src="${p.url}" alt=""><button type="button" data-lx="${i}" aria-label="사진 삭제">×</button></span>`).join('') + `<label class="btn${ES.lic.length ? ' ghost' : ''}">📷 면허증 사진 ${ES.lic.length ? '다시 · 더 ' : ''}올리기<input type="file" accept="image/*" capture="environment" multiple hidden></label>`;
+        el.querySelectorAll('[data-lx]').forEach(x => x.onclick = () => { ES.lic.splice(+x.dataset.lx, 1); draw(); });
+        el.querySelector('input').onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return; const n0 = ES.photos.length; await addPhotos(fs); ES.lic.push(...ES.photos.splice(n0)); draw(); }; };
+      draw();
+    }
     if (st.k === 'damage') {
       const nd = noDmgIdx(st), L = LAYOUT[TYPE], pi0 = st.pis[0];
       const dia = async () => { const pg = L.pages[pi0], cv = await pageCanvas(pi0, 1), T = tf(pg), k = cv.width / pg.w, y0 = T.Y(400) * k, y1 = T.Y(965) * k, x0 = T.X(80) * k, x1 = T.X(1160) * k;
@@ -3485,7 +3500,9 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       if (st.k === 'rinfo') { const o = $('esOdo').value.replace(/[^\d]/g, ''), c = $('esChg').value.replace(/[^\d]/g, ''), t = $('esTime').value; Object.assign(VALS[TYPE], { odo: o, charge: c, dTime: t }); try { syncForm(); } catch (e) {}
         if (!o || !c || !t) return tip('주행거리 · 주유(충전)량 · 인도 시각을 모두 적어 주세요.'); }
       if (st.k === 'guar' && ES.gu.size < GUAR_ITEMS().length) return tip(`확인하지 않은 항목이 ${GUAR_ITEMS().length - ES.gu.size}개 있습니다.`);
+      if (st.k === 'adinfo' && adEdit()) { const v3 = V(), miss = AD_F.filter(([k]) => AD_REQ.includes(k) && !filledV(v3[k])).map(x => x[1]); if (miss.length) return tip(`추가운전자 ${miss.join(', ')}을(를) 입력해 주세요.`); if (String(v3.adPhone || '').replace(/\D/g, '').length < 10) return tip('추가운전자 휴대폰 번호를 확인해 주세요.'); try { syncForm(); } catch (e) {} }
       if (st.k === 'adchk' && ES.ad.size < AD_ITEMS.length) return tip(`확인하지 않은 항목이 ${AD_ITEMS.length - ES.ad.size}개 있습니다.`);
+      if (st.k === 'adchk' && needLic() && !(ES.lic || []).length) return tip('추가운전자 운전면허증 사진을 올려 주세요.');
       if (st.k === 'used' && ES.used.size < USED_ITEMS.length) return tip(`확인하지 않은 항목이 ${USED_ITEMS.length - ES.used.size}개 있습니다.`);
       const req = reqNo(st); if (req) return tip(`「${req}」은(는) 필수 항목입니다. 동의하지 않으면 ${RCPT() ? '인수를 진행할 수 없습니다. 담당자에게 알려 주세요' : '계약할 수 없습니다'}.`);
       if (chanMiss(st)) return tip('광고성 정보 수신에 동의하셨다면 받을 채널(문자·알림톡 / 전화 / 이메일)을 하나 이상 골라 주세요.');
@@ -3569,6 +3586,15 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   // ---------- PDF 마지막 쪽: 전자서명 기록 ----------
   window.esAudit = async function (pdf, book) {
     if (!ES.done) return;
+    for (let i = 0; i < (ES.lic || []).length; i++) {   // 추가운전자 운전면허증 사본
+      const W = 1241, H = 1754, k = 2, c = document.createElement('canvas'); c.width = W * k; c.height = H * k; const x = c.getContext('2d'), v0 = V(), p = ES.lic[i];
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#111'; x.font = `800 ${26 * k}px ${FONT}`; x.fillText(`추가운전자 운전면허증 사본${ES.lic.length > 1 ? ` (${i + 1}/${ES.lic.length})` : ''}`, 84 * k, 110 * k);
+      x.font = `400 ${14 * k}px ${FONT}`; x.fillStyle = '#555'; x.fillText(`추가운전자 ${v0.adName || ''} · 임차인 ${v0.custName || ''} · ${carName(v0) || ''}${v0.plate ? ' · ' + v0.plate : ''} — 추가운전자 등록 신청서 첨부`, 84 * k, 142 * k);
+      const bw = W - 168, bh = 1200, sc = Math.min(bw / p.img.width, bh / p.img.height), dw = p.img.width * sc, dh = p.img.height * sc;
+      x.drawImage(p.img, (84 + (bw - dw) / 2) * k, (190 + (bh - dh) / 2) * k, dw * k, dh * k); x.strokeStyle = '#ccc'; x.lineWidth = k; x.strokeRect(84 * k, 190 * k, bw * k, bh * k);
+      x.font = `400 ${12.5 * k}px ${FONT}`; x.fillStyle = '#666'; x.fillText(`등록 ${new Date(p.at).toLocaleString('ko-KR')} · 운전자격은 임대인이 운전자격확인시스템으로 별도 확인합니다.`, 84 * k, (190 + bh + 30) * k);
+      pdf.addPage('a4', 'portrait'); pdf.addImage(c.toDataURL('image/jpeg', 0.85), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+    }
     const PHS = allPh();
     for (let i = 0; i < PHS.length; i += 2) {   // 손상 · 이상 사진 (2장씩)
       const W = 1241, H = 1754, k = 2, c = document.createElement('canvas'); c.width = W * k; c.height = H * k; const x = c.getContext('2d'), v0 = V();
@@ -3637,7 +3663,8 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     const ps = RCPT() && !add ? { s: ES.preS } : null; ES.preS = null;
     const v = V(), code = await linkPack({ t: TYPE, m: MODE, v: VALS[TYPE], sel: SHEET_SEL[TYPE], at: new Date().toISOString(), es: 1, ...(ps ? { ps } : {}), ...(add ? { ch: { who: 'c', kind: 'add', prev: {}, c: [], u: [], a: [] } } : {}) });
     const url = GHB + '?v=' + Date.now().toString(36) + '#e=' + code;
-    const msg = RCPT() && !add ? `[탄다 차량 인수증] ${v.custName || ''} 고객님, 차량을 받으시면서 아래 링크를 눌러 인수증을 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 인수증 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}` : add ? `[탄다 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자(${v.adName || ''}) 등록 신청서입니다. 아래 링크를 눌러 확인하고 서명해 주세요. 서명 후 추가운전자에게 서명 링크를 보내게 됩니다. (링크 유효 14일)\n${url}` : `[탄다 전자계약] ${v.custName || ''} 고객님, 아래 링크를 눌러 장기렌트 계약서를 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 계약서 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}`;
+    const msgAdd = `[탄다 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자 등록 신청서입니다. 아래 링크를 눌러 추가운전자 정보를 입력하고 서명해 주세요. 서명 후 담당자가 추가운전자에게 서명 · 면허증 사진 링크를 보내 드립니다. (링크 유효 14일)\n${url}`;
+    const msg = add ? msgAdd : RCPT() && !add ? `[탄다 차량 인수증] ${v.custName || ''} 고객님, 차량을 받으시면서 아래 링크를 눌러 인수증을 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 인수증 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}` : add ? `[탄다 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자(${v.adName || ''}) 등록 신청서입니다. 아래 링크를 눌러 확인하고 서명해 주세요. 서명 후 추가운전자에게 서명 링크를 보내게 됩니다. (링크 유효 14일)\n${url}` : `[탄다 전자계약] ${v.custName || ''} 고객님, 아래 링크를 눌러 장기렌트 계약서를 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 계약서 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}`;
     lb.hidden = false;
     lb.innerHTML = `<b>고객에게 보낼 서명 링크</b><textarea id="esLinkTx" readonly style="width:100%;height:96px;margin:6px 0;font-size:12px;box-sizing:border-box">${esc2(msg)}</textarea>
       <div style="display:flex;gap:6px"><button type="button" class="btn" id="esCopy" style="flex:1">메시지 복사</button><button type="button" class="btn ghost" id="esShareL" style="flex:1">카톡 등으로 보내기</button></div>
@@ -3691,16 +3718,16 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   css.textContent += '#esOv .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}#esOv .g2 label{font-size:13px;color:#555}#esOv .g2 input{width:100%;box-sizing:border-box;font-size:16px;padding:9px;border:1.5px solid #ccc;border-radius:8px;margin-top:3px}@media(max-width:480px){#esOv .g2{grid-template-columns:1fr}}';
   function scrAddForm() {
     ES.kind = ''; const v = V();
-    const F = [['custName', '임차인(고객명)'], ['phone', '임차인 연락처'], ['plate', '차량번호'], ['adName', '추가운전자 성명'], ['adBirth', '생년월일 (예: 1990-01-31)'], ['adRel', '임차인과의 관계'], ['adPhone', '추가운전자 휴대폰'], ['adLicense', '운전면허번호'], ['adFrom', '등록 희망일', 'date'], ['adAddr', '주소']];
+    const F = [['custName', '임차인(고객명)'], ['phone', '임차인 연락처'], ['plate', '차량번호']];
     document.body.style.overflow = 'hidden'; ov.hidden = false;
     ov.innerHTML = `<div class="in"><button class="x" id="esX">닫기</button><h2>추가운전자 등록 신청서</h2>
       <p>계약 후 언제든 따로 작성할 수 있습니다. 기존 계약은 먼저 [계약서 PDF 불러오기]로 불러오면 임차인 · 차량 · 계약기간이 채워집니다.</p>
       ${kv([['차종', carName(v)], ['계약기간', v.delivery && v.expiry ? `${v.delivery} ~ ${v.expiry}` : v.term ? `${v.term}개월` : '']])}
       <div class="g2" style="margin-top:8px">${F.map(([k, l, t]) => `<label>${l}<input data-k="${k}" ${t ? `type="${t}"` : ''} value="${esc2(v[k] || '')}"></label>`).join('')}</div>
-      <p style="font-size:13px;color:#555">추가운전자의 운전면허증 사본을 함께 받아 주세요. 임차인과 추가운전자가 모두 서명해야 합니다.</p><div class="tip" id="esTip"></div></div>`
+      <p style="font-size:13px;color:#555"><b>추가운전자 정보는 고객(임차인)이 링크에서 직접 입력</b>하고, 운전면허증 사진은 추가운전자가 서명할 때 올립니다. 임차인과 추가운전자가 모두 서명해야 합니다.</p><div class="tip" id="esTip"></div></div>`
       + bar(`<button type="button" class="btn ghost" id="esAdLink">📱 임차인에게 서명 링크</button><button type="button" class="btn" id="esAdHere">이 휴대폰에서 서명받기</button>`);
     const save = () => { ov.querySelectorAll('[data-k]').forEach(i => { VALS[TYPE][i.dataset.k] = i.value.trim(); }); try { syncForm(); } catch (e) {} };
-    const ok = () => { save(); const v2 = V(), miss = [['custName', '임차인'], ['adName', '추가운전자 성명'], ['adBirth', '생년월일'], ['adPhone', '추가운전자 휴대폰'], ['adLicense', '운전면허번호']].filter(([k]) => !filledV(v2[k]));
+    const ok = () => { save(); const v2 = V(), miss = [['custName', '임차인'], ['phone', '임차인 연락처']].filter(([k]) => !filledV(v2[k]));
       if (miss.length) { $('esTip').textContent = `${miss.map(x => x[1]).join(', ')}을(를) 입력해 주세요.`; return false; } return true; };
     $('esX').onclick = () => { save(); close(); };
     $('esAdHere').onclick = () => { if (!ok()) return; ES.kind = 'add'; start(); };
@@ -3717,7 +3744,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       if (dl === undefined) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
       else if (dl) { try { await dl.save({ filename: name, data: blob }); } catch (e) { if (!(e && e.code === 'declined')) offerFile(blob, name); } }
       else offerFile(blob, name);
-      status('stPdf', `${name} 저장했습니다. 추가운전자 운전면허증 사본과 함께 본사로 보내 주세요.`, 'ok');
+      status('stPdf', `${name} 저장했습니다.${(ES.lic || []).length ? ' 운전면허증 사본이 PDF에 함께 들어 있습니다.' : ' 추가운전자 운전면허증 사본과 함께 본사로 보내 주세요.'}`, 'ok');
     } catch (e) { console.error(e); status('stPdf', '추가운전자 신청서 PDF를 만들지 못했습니다.', 'err'); }
     if (!ES.cust) setTimeout(() => { ES.kind = ''; reset(); paintBox(); }, 1500);
   }
