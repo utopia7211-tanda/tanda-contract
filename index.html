@@ -527,9 +527,10 @@ const XBOX = {"empf.webp":{"no":[947,220,1177,244],"custName":[229,347,619,395],
     }
   }
 })();
-function pageOrder(L) {   // 출력 순서: 고객 안내문은 표지 바로 다음
-  const idx = L.pages.map((p, i) => i), g = idx.filter(i => L.pages[i].sheet === CGUIDE_SHEET), rest = idx.filter(i => L.pages[i].sheet !== CGUIDE_SHEET);
-  let at = 0; rest.forEach((i, j) => { if (L.pages[i].sheet === '표지') at = j + 1; }); rest.splice(at, 0, ...g); return rest;
+const PAGE_RANK = ['표지', CGUIDE_SHEET, '계약서', EMPF_SHEET, '자동결제신청', '결제약관', USED_SHEET, '확인서', '신용정보동의', '개인정보동의', EMG_SHEET, '약관'];
+function pageOrder(L) {   // 출력 순서 = 전자계약 화면 순서(2026.12.05): 계약서 → 결제 → 중고차 → 주요 내용 → 개인(신용)정보 → 약관, 나머지 서류는 원래 순서대로 뒤에
+  const rk = i => { const r = PAGE_RANK.indexOf(L.pages[i].sheet); return r < 0 ? PAGE_RANK.length : r; };
+  return L.pages.map((p, i) => i).sort((a, b) => rk(a) - rk(b) || a - b);
 }
 const FX = { gen: window.FX_gen, cf: window.FX_cf };
 let TYPE = 'gen';
@@ -1070,7 +1071,7 @@ function drawCheck(ctx, box, k) {
   ctx.beginPath(); ctx.moveTo(x0 + w * 0.18, y0 + h * 0.52); ctx.lineTo(x0 + w * 0.42, y0 + h * 0.78); ctx.lineTo(x0 + w * 0.86, y0 + h * 0.18); ctx.stroke(); ctx.restore();
 }
 function pageNo(pi) {   // "- n / N -" over the documents currently selected for printing (same style as the Excel footer)
-  const L = LAYOUT[TYPE]; if (L.pages[pi].noNum) return null; const sel = L.pages.map((p, i) => i).filter(i => printSel(L.pages[i].sheet) && !L.pages[i].noNum);
+  const L = LAYOUT[TYPE]; if (L.pages[pi].noNum) return null; const sel = pageOrder(L).filter(i => printSel(L.pages[i].sheet) && !L.pages[i].noNum);
   const n = sel.indexOf(pi); return n < 0 ? null : `- ${n + 1} / ${sel.length} -`;
 }
 // 청구스케쥴 1쪽: '3. 계약 정보' 아래(청구 스케쥴 표 위)에 납부방식·출금계좌 행 추가 — 위쪽 내용을 한 행 높이만큼 올리고 빈자리에 행을 그림
@@ -1213,8 +1214,8 @@ const SIGN_SPOTS = { '계약서': '임차인 서명(또는 인감 날인) · 연
   '인수증': '고객 서명 · 주행거리·주유(충전)량·체크 항목 자필', '인수증별첨': '고객 서명 (차량 외부상태 표시)' };
 function signSpots(type) {   // 출력하는 쪽 번호(하단 '- n / N -' 기준) → [{sheet, todo, pages}]
   type = type || TYPE; const L = LAYOUT[type], at = {}; let n = 0;
-  L.pages.forEach((p, i) => { if (!printSel(p.sheet) || p.noNum) return; n++; (at[p.sheet] = at[p.sheet] || []).push(n); });
-  return Object.entries(SIGN_SPOTS).filter(([s]) => at[s]).map(([s, t]) => { const ps = s === '계약서' ? [at[s][at[s].length - 1]] : at[s]; return { sheet: s === USED_SHEET ? '중고차량 상태 확인서' : s === EMG_SHEET ? '비상연락처 등록·동의서' : s === EMPF_SHEET ? '임직원 특별 상품 특약' : s === ADD_SHEET ? '추가운전자 등록 신청서' : s, todo: t, pages: ps.length > 2 ? `${ps[0]}~${ps[ps.length - 1]}쪽` : ps.join('·') + '쪽' }; });
+  pageOrder(L).forEach(i => { const p = L.pages[i]; if (!printSel(p.sheet) || p.noNum) return; n++; (at[p.sheet] = at[p.sheet] || []).push(n); });
+  return Object.entries(SIGN_SPOTS).filter(([s]) => at[s]).map(([s, t]) => { const ps = s === '계약서' ? [at[s][at[s].length - 1]] : at[s]; return { sheet: s === USED_SHEET ? '중고차량 상태 확인서' : s === EMG_SHEET ? '비상연락처 등록·동의서' : s === EMPF_SHEET ? '임직원 특별 상품 특약' : s === ADD_SHEET ? '추가운전자 등록 신청서' : s, todo: t, pages: ps.length > 2 ? `${ps[0]}~${ps[ps.length - 1]}쪽` : ps.join('·') + '쪽', _p: ps[0] }; }).sort((x, y) => x._p - y._p);
 }
 function guideDocs() {   // 계약 시 제출서류 (작성기 체크리스트와 같은 기준)
   const V = VALS[TYPE] || {}; let k = 'emp'; try { k = dkKind(); } catch (e) {}

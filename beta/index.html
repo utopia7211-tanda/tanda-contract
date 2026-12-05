@@ -528,9 +528,10 @@ const XBOX = {"empf.webp":{"no":[947,220,1177,244],"custName":[229,347,619,395],
     }
   }
 })();
-function pageOrder(L) {   // 출력 순서: 고객 안내문은 표지 바로 다음
-  const idx = L.pages.map((p, i) => i), g = idx.filter(i => L.pages[i].sheet === CGUIDE_SHEET), rest = idx.filter(i => L.pages[i].sheet !== CGUIDE_SHEET);
-  let at = 0; rest.forEach((i, j) => { if (L.pages[i].sheet === '표지') at = j + 1; }); rest.splice(at, 0, ...g); return rest;
+const PAGE_RANK = ['표지', CGUIDE_SHEET, '계약서', EMPF_SHEET, '자동결제신청', '결제약관', USED_SHEET, '확인서', '신용정보동의', '개인정보동의', EMG_SHEET, '약관'];
+function pageOrder(L) {   // 출력 순서 = 전자계약 화면 순서(2026.12.05): 계약서 → 결제 → 중고차 → 주요 내용 → 개인(신용)정보 → 약관, 나머지 서류는 원래 순서대로 뒤에
+  const rk = i => { const r = PAGE_RANK.indexOf(L.pages[i].sheet); return r < 0 ? PAGE_RANK.length : r; };
+  return L.pages.map((p, i) => i).sort((a, b) => rk(a) - rk(b) || a - b);
 }
 const FX = { gen: window.FX_gen, cf: window.FX_cf };
 let TYPE = 'gen';
@@ -1071,7 +1072,7 @@ function drawCheck(ctx, box, k) {
   ctx.beginPath(); ctx.moveTo(x0 + w * 0.18, y0 + h * 0.52); ctx.lineTo(x0 + w * 0.42, y0 + h * 0.78); ctx.lineTo(x0 + w * 0.86, y0 + h * 0.18); ctx.stroke(); ctx.restore();
 }
 function pageNo(pi) {   // "- n / N -" over the documents currently selected for printing (same style as the Excel footer)
-  const L = LAYOUT[TYPE]; if (L.pages[pi].noNum) return null; const sel = L.pages.map((p, i) => i).filter(i => printSel(L.pages[i].sheet) && !L.pages[i].noNum);
+  const L = LAYOUT[TYPE]; if (L.pages[pi].noNum) return null; const sel = pageOrder(L).filter(i => printSel(L.pages[i].sheet) && !L.pages[i].noNum);
   const n = sel.indexOf(pi); return n < 0 ? null : `- ${n + 1} / ${sel.length} -`;
 }
 // 청구스케쥴 1쪽: '3. 계약 정보' 아래(청구 스케쥴 표 위)에 납부방식·출금계좌 행 추가 — 위쪽 내용을 한 행 높이만큼 올리고 빈자리에 행을 그림
@@ -1214,8 +1215,8 @@ const SIGN_SPOTS = { '계약서': '임차인 서명(또는 인감 날인) · 연
   '인수증': '고객 서명 · 주행거리·주유(충전)량·체크 항목 자필', '인수증별첨': '고객 서명 (차량 외부상태 표시)' };
 function signSpots(type) {   // 출력하는 쪽 번호(하단 '- n / N -' 기준) → [{sheet, todo, pages}]
   type = type || TYPE; const L = LAYOUT[type], at = {}; let n = 0;
-  L.pages.forEach((p, i) => { if (!printSel(p.sheet) || p.noNum) return; n++; (at[p.sheet] = at[p.sheet] || []).push(n); });
-  return Object.entries(SIGN_SPOTS).filter(([s]) => at[s]).map(([s, t]) => { const ps = s === '계약서' ? [at[s][at[s].length - 1]] : at[s]; return { sheet: s === USED_SHEET ? '중고차량 상태 확인서' : s === EMG_SHEET ? '비상연락처 등록·동의서' : s === EMPF_SHEET ? '임직원 특별 상품 특약' : s === ADD_SHEET ? '추가운전자 등록 신청서' : s, todo: t, pages: ps.length > 2 ? `${ps[0]}~${ps[ps.length - 1]}쪽` : ps.join('·') + '쪽' }; });
+  pageOrder(L).forEach(i => { const p = L.pages[i]; if (!printSel(p.sheet) || p.noNum) return; n++; (at[p.sheet] = at[p.sheet] || []).push(n); });
+  return Object.entries(SIGN_SPOTS).filter(([s]) => at[s]).map(([s, t]) => { const ps = s === '계약서' ? [at[s][at[s].length - 1]] : at[s]; return { sheet: s === USED_SHEET ? '중고차량 상태 확인서' : s === EMG_SHEET ? '비상연락처 등록·동의서' : s === EMPF_SHEET ? '임직원 특별 상품 특약' : s === ADD_SHEET ? '추가운전자 등록 신청서' : s, todo: t, pages: ps.length > 2 ? `${ps[0]}~${ps[ps.length - 1]}쪽` : ps.join('·') + '쪽', _p: ps[0] }; }).sort((x, y) => x._p - y._p);
 }
 function guideDocs() {   // 계약 시 제출서류 (작성기 체크리스트와 같은 기준)
   const V = VALS[TYPE] || {}; let k = 'emp'; try { k = dkKind(); } catch (e) {}
@@ -3299,14 +3300,14 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     cur = n; const st = STEPS[n], last = n === STEPS.length - 1, v = V(), cf = TYPE === 'cf';
     let body = '', seenTx = '위 내용을 확인했고, 사실과 같습니다.';
     if (st.k === 'cust') { body = sec('계약자', [['성명(상호)', v.custName], ['생년월일', v.custBirth], ['사업자번호', v.bizNo], ['대표자', v.ceo], ['휴대폰', v.phone], ['주소', v.addr], ['운전면허번호', v.license]])
-      ; seenTx = '계약자 정보가 맞습니다.'; }
-    if (st.k === 'gcust') { body = sec('연대보증인', [['성명', v.gName], ['생년월일', v.gBirth], ['관계', v.gRel], ['휴대폰', v.gPhone], ['주소', v.gAddr]]); seenTx = '연대보증인 정보가 맞습니다.'; }
+      + sec('비상연락인', [['성명', v.ec1Name], ['관계', v.ec1Rel], ['휴대폰', v.ec1Phone]]); seenTx = '계약자 정보가 맞습니다.'; }
+    if (st.k === 'gcust') { body = sec('연대보증인', [['성명', v.gName], ['생년월일', v.gBirth], ['관계', v.gRel], ['휴대폰', v.gPhone], ['주소', v.gAddr], ['운전면허번호', v.gLicense]]); seenTx = '연대보증인 정보가 맞습니다.'; }
     if (st.k === 'dcust') { body = sec('추가운전자', [['성명', v.adName], ['생년월일', v.adBirth], ['관계', v.adRel], ['휴대폰', v.adPhone], ['운전면허번호', v.adLicense]]); seenTx = '추가운전자 정보가 맞습니다.'; }
-    if (st.k === 'car') { body = sec(isUsed() ? '대여 차량 (중고차)' : '대여 차량', [['구분', v.carNew], ['차종', carName(v)], ['색상', [v.extColor, v.intColor].filter(Boolean).join(' / ')], ['옵션', v.options], ['차량가격(옵션·VAT 포함)', won(v.price)], ['보조금', v.subsidy === '적용' ? won(v.subsidyAmt) : '']])
+    if (st.k === 'car') { body = sec(isUsed() ? '대여 차량 (중고차)' : '대여 차량', [['구분', v.carNew], ['차종', carName(v)], ['계약대수', num(v.qty || 1) > 1 ? `${num(v.qty)}대` : ''], ['색상', [v.extColor, v.intColor].filter(Boolean).join(' / ')], ['옵션', v.options], ['차량가격(옵션·VAT 포함)', won(v.price)], ['보조금', v.subsidy === '적용' ? won(v.subsidyAmt) : '']])
       + (isUsed() ? sec('중고차 정보', [['차량번호', v.plate], ['차대번호', v.vin], ['최초등록일', v.firstReg], ['계약 시 주행거리', filledV(v.usedKm) ? `${num(v.usedKm).toLocaleString('ko-KR')}km` : ''], ['사고 이력', v.accident], ['만기 처리', v.usedBuy]]) : ''); seenTx = '대여 차량 정보가 맞습니다.'; }
     if (st.k === 'cond') body = sec('대여 조건', cf ? [['상품', `Change Free ${v.cfTerm || ''}`], ['1기 월 대여료(VAT 포함)', won(v.rent1)], ['2기 월 대여료', won(v.rent2)], ['3기 월 대여료', won(v.rent3)]]
         : [['계약기간', v.term ? `${v.term}개월` : ''], ['월 대여료(VAT 포함)', won(v.rent)]])
-      + sec('보증금 · 선납금', [['보증금', won(v.deposit) + (v.depMode === '2회 분납' ? ' (2회 분납)' : '')], ['선납금', num(v.prepay || 0) ? won(v.prepay) : '없음'], ['연 약정주행거리', v.km ? `${num(v.km).toLocaleString('ko-KR')}km` : '']])
+      + sec('보증금 · 선납금', [['보증금', won(v.deposit) + (v.depMode === '2회 분납' ? ' (2회 분납)' : '')], ...(v.depMode === '2회 분납' ? [['1회차 납부', [filledV(v.dep1) ? won(v.dep1) : '', v.dep1Date || v.dep1When || ''].filter(Boolean).join(' · ')], ['2회차 납부', '잔액 · 2회차 대여료와 함께']] : []), ['선납금', num(v.prepay || 0) ? won(v.prepay) : '없음'], ['연 약정주행거리', v.km ? `${num(v.km).toLocaleString('ko-KR')}km` : '']])
       + sec('기간', [['인도일', v.delivery || '차량 인도일(인수증 기준)'], ['만료일', v.expiry || '인도일부터 계약기간 종료 전날']]);
     if (st.k === 'pay') body = sec('대여료 결제', [['결제 방법', '매월 차량 인도일과 같은 날 CMS 자동출금'], ['은행', v.bank], ['계좌번호', v.account], ['예금주', v.holder], ['세금계산서', v.invoice], ['이메일', v.email]]);
     if (st.k === 'ins') body = sec('보험', [['운전 가능 연령', v.insAge], ['대물배상', v.insPD], ['자기신체사고', v.insPI], ['무보험차상해', v.insUM], ['긴급출동', v.insER], ['자차 면책금(사고 건당 고객 부담)', v.deduct], ['임직원 한정 운전', v.insEmp]])
