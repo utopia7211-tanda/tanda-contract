@@ -3054,6 +3054,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       if (by[USED_SHEET]) { STEPS.push({ k: 'used', title: '중고차량 상태 확인', pis: by[USED_SHEET] }); used.add(USED_SHEET); } }
     const cs = {};
     for (const pi of pis) { const sh = L.pages[pi].sheet, t = CONS_SHEETS[sh]; if (!t || !groups(pi, base).length) continue;
+      if (sh === '계약서') { for (const [pt, tt] of [['bb', '블랙박스 동의'], ['fms', 'FMS 특약 동의']]) { const kk = t + pt; if (!cs[kk]) { cs[kk] = { k: 'cons', title: tt, part: pt, pis: [] }; STEPS.push(cs[kk]); } cs[kk].pis.push(pi); } used.add(sh); continue; }
       if (!cs[t]) { cs[t] = { k: 'cons', title: t, pis: [] }; STEPS.push(cs[t]); } cs[t].pis.push(pi); used.add(sh); }
     if (!RCPT() && by['약관']) { STEPS.push({ k: 'terms', title: '자동차 장기대여 약관', pis: by['약관'] }); used.add('약관'); }
     if (RCPT() && by['인수증별첨']) { STEPS.push({ k: 'damage', title: '외관 손상 확인', pis: by['인수증별첨'] }); used.add('인수증별첨'); }
@@ -3068,6 +3069,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       STEPS.forEach(st => { if (st.k === 'docs') { st.docs = st.docs.filter(d => d.sh === ADD_SHEET); st.pis = st.docs.flatMap(d => d.pis); } });
       STEPS = STEPS.filter(st => st.k !== 'docs' || st.docs.length);
     }
+    STEPS = STEPS.filter(st => !st.part || stepGroups(st).length);
   }
   const gRole = g => { if (g.chan) return 'c'; try { const it = itemText(g, current().book), t = it ? (it.title || '') + ' ' + (it.only || '') : ''; return /\(연대보증인\)/.test(t) ? 'g' : /\(추가운전자\)/.test(t) ? 'd' : 'c'; } catch (e) { return 'c'; } };
   const isOpt = (g, book) => { if (g.multi) return true; const it = itemText(g, book); return !!(it && /선택/.test([it.title, it.only, it.text].filter(Boolean).join(' ').slice(0, 80))); };
@@ -3076,7 +3078,8 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   const POS = x => !/미동의|비동의|하지 않음|아니오/.test(x.c.caption || '') && /동의|^예$|이상없음|손상 없음/.test(x.c.caption || '');
   function chanMiss(st) { const gs = stepGroups(st); return gs.some(g => g.chan && (p => p && p.m.some(x => POS(x) && ES.checks.has(x.i)))(chanPair(g, gs)) && !g.m.some(x => ES.checks.has(x.i))); }
   function reqNo(st) { const book = current().book; for (const g of stepGroups(st)) if (g.no && !isOpt(g, book)) { const it = itemText(g, book); return ((it && (it.title || it.only || it.text)) || '동의 항목').split('\n')[0].slice(0, 40); } return ''; }
-  const stepGroups = st => st.k === 'cons' ? st.pis.flatMap(pi => groups(pi, base).map(g => ({ ...g, pi }))).filter(g => { const r = gRole(g); return isChain() ? r === ES.who : r === 'c' || !!signers()[r]; }) : [];
+  const isFmsG = g => { try { const it = itemText(g, current().book), t = it ? [it.title, it.only, it.text].filter(Boolean).join(' ') : ''; return /^\s*(\[[^\]]*\]\s*)?제\s*\d+\s*조/.test(t) || (/FMS|단말기|운행통제/i.test(t) && !/블랙박스/.test(t.slice(0, 40))); } catch (e) { return false; } };
+  const stepGroups = st => st.k === 'cons' ? st.pis.flatMap(pi => groups(pi, base).map(g => ({ ...g, pi }))).filter(g => { if (st.part && (st.part === 'fms') !== isFmsG(g)) return false; const r = gRole(g); return isChain() ? r === ES.who : r === 'c' || !!signers()[r]; }) : [];
   const kv = rows => `<div class="kv">${rows.filter(r => r && r[1] != null && String(r[1]).trim() !== '').map(([a, b]) => `<div><span>${esc2(a)}</span><b>${esc2(b)}</b></div>`).join('')}</div>`;
   const sec = (t, rows) => rows.some(r => r && r[1] != null && String(r[1]).trim() !== '') ? `<h3 class="sh">${esc2(t)}</h3>${kv(rows)}` : '';
   const won = x => (x === '' || x == null) ? '' : num(x).toLocaleString('ko-KR') + '원';
@@ -3232,10 +3235,10 @@ document.fonts && document.fonts.ready.then(scheduleRender);
           if (bb) { const t3 = document.createElement('b'); t3.textContent = bb.h; d.insertBefore(t3, d.firstChild); const sp = document.createElement('div'); sp.innerHTML = fmtLegal(bb.lead); d.appendChild(sp);
             if (bb.rest) { const key = 'bb' + bb.h, dt = document.createElement('details'); dt.className = 'more'; dt.open = OPEN.has(key); dt.innerHTML = `<summary><i class="o">자세한 내용 보기 ▾</i><i class="c">내용 접기 ▴</i></summary><div class="kvs lg">${fmtLegal(bb.rest)}</div>`; dt.ontoggle = () => { dt.open ? OPEN.add(key) : OPEN.delete(key); }; d.appendChild(dt); } }
           else { const sm = summOf(it.title || it.only, it.text); let otx = it.text; const hm = sm && String(otx).match(/^\s*(제\s*\d+\s*조\s*\([^)]*\))\s*/);
-            if (hm) { const t4 = document.createElement('b'); t4.textContent = hm[1]; d.appendChild(t4); otx = String(otx).slice(hm[0].length); }
+            if (hm) { const t4 = document.createElement('b'); t4.textContent = 'FMS ' + hm[1].replace(/^제\s*\d+\s*조\s*\(\s*/, '').replace(/\s*\)\s*$/, ''); d.appendChild(t4); otx = String(otx).slice(hm[0].length); }
             if (sm) { const sd = document.createElement('div'); sd.className = 'sum'; sd.innerHTML = fmtLegal(sm); d.appendChild(sd);
               const key = 'or' + it.text.slice(0, 40), dt = document.createElement('details'); dt.className = 'more'; dt.open = OPEN.has(key);
-              dt.innerHTML = `<summary><i class="o">원문 보기 ▾</i><i class="c">원문 접기 ▴</i></summary><div class="kvs lg">${fmtLegal(otx)}</div>`; dt.ontoggle = () => { dt.open ? OPEN.add(key) : OPEN.delete(key); }; d.appendChild(dt); }
+              dt.innerHTML = `<summary><i class="o">자세한 내용 보기 ▾</i><i class="c">내용 접기 ▴</i></summary><div class="kvs lg">${fmtLegal(otx)}</div>`; dt.ontoggle = () => { dt.open ? OPEN.add(key) : OPEN.delete(key); }; d.appendChild(dt); }
             else { const sp = document.createElement('div'); if (sm) sp.className = 'otx'; sp.innerHTML = fmtLegal(otx); d.appendChild(sp); } } }
         card.appendChild(d); }
       else { if (!cvs[g.pi]) cvs[g.pi] = await pageCanvas(g.pi, 1); const sn = snippet(g.pi, g, cvs); if (sn) card.appendChild(sn); }
