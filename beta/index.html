@@ -2966,7 +2966,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     '#esOv .x{position:absolute;top:10px;right:12px;border:0;background:#eee;border-radius:999px;padding:6px 12px;font-size:14px}#esOv label.ag{display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-weight:600}#esOv label.ag input{width:22px;height:22px;flex:none}';
   css.textContent += '#esOv .ci .tx .otx{font-size:14.5px;line-height:1.6;color:#344054}';
   css.textContent += '#esOv .ci .tx .sum{margin:6px 0 10px;padding:10px 12px;border-radius:10px;background:#eef4ff;border:1px solid #c9daff;font-size:15.5px;line-height:1.6;font-weight:600;white-space:normal}#esOv .ci .tx .sum em{display:block;font-style:normal;font-size:12.5px;color:#1d4ed8;font-weight:700;margin-bottom:2px}#esOv .ci .tx .orig{font-size:12.5px;color:#888;margin:0 0 2px}';
-  css.textContent += '#esOv .ci .tx mark{background:#fff1b8;color:inherit;font-weight:700;padding:0 2px;border-radius:3px}#esOv .kvs.lg{white-space:pre-wrap;font-size:15px;line-height:1.65;padding:4px 12px 10px}';
+  css.textContent += '#esOv .ci .tx mark{background:#fff1b8;color:inherit;font-weight:700;padding:0 2px;border-radius:3px}#esOv .kvs.lg{white-space:pre-wrap;font-size:14.5px;color:#344054;line-height:1.6;padding:4px 12px 10px}';
   css.textContent += '#esOv details.more{margin:8px 0 2px;border:1px solid #e3e6ea;border-radius:10px;background:#f8f9fb}#esOv details.more summary{list-style:none;padding:10px 12px;font-size:14px;color:#1d4ed8;font-weight:600}#esOv details.more summary::-webkit-details-marker{display:none}#esOv details.more summary i{font-style:normal}#esOv details.more .c,#esOv details.more[open] .o{display:none}#esOv details.more[open] .c{display:inline}#esOv details.more .kvs{padding:0 12px 8px;margin:0}';
   css.textContent += '#esOv label.allag{display:flex;gap:12px;align-items:flex-start;margin:16px 0 6px;padding:14px;border:2px solid #111;border-radius:12px;background:#fff;cursor:pointer}#esOv label.allag.on{border-color:#1d7a3a;background:#e8f3ec}#esOv label.allag input{width:26px;height:26px;flex:none;margin:0;accent-color:#1d7a3a}#esOv label.allag b{display:block;font-size:17px}#esOv label.allag small{display:block;font-size:13px;color:#555;line-height:1.5;margin-top:3px}#esOv .ob.ch{border-top:1px dashed #ddd}#esOv .ob button:disabled{opacity:.4}';
   css.textContent += '#esOv .chips2{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 -2px;scrollbar-width:none}#esOv .chips2 button{flex:none;border:1px solid #ccc;background:#fff;color:#333;border-radius:999px;padding:6px 11px;font-size:12.5px}#esOv .chips2 button.on{background:#111;color:#fff;border-color:#111}#esOv .chips2 button.ok{background:#e8f3ec;border-color:#9cc7a8}' +
@@ -3060,9 +3060,10 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     const rest = Object.keys(by).filter(sh => !used.has(sh));
     if (rest.length) STEPS.push({ k: 'docs', title: '그 밖의 서류', pis: rest.flatMap(sh => by[sh]), docs: rest.map(sh => ({ sh, title: TITLE[sh] || sh, pis: by[sh] })) });
     if (!RCPT() && signers().g && !(isChain() && ES.who !== 'g')) { const ci = STEPS.findIndex(st => st.k === 'cond'); STEPS.splice(ci + 1, 0, { k: 'guar', title: '연대보증 내용 확인', pis: by['계약서'] || [] }); }
+    if (!RCPT() && !ADDK()) { const v0 = V(), ci0 = STEPS.findIndex(st => st.k === 'cust'); if (ci0 >= 0) { const ins = []; if (filledV(v0.gName)) ins.push({ k: 'gcust', title: '연대보증인 정보', pis: STEPS[ci0].pis }); if (filledV(v0.adName)) ins.push({ k: 'dcust', title: '추가운전자 정보', pis: STEPS[ci0].pis }); STEPS.splice(ci0 + 1, 0, ...ins); } }
     if (!RCPT() && signers().d && !(isChain() && ES.who !== 'd')) { const di = STEPS.findIndex(st => st.k === 'docs'); STEPS.splice(di < 0 ? STEPS.length : di, 0, { k: 'adchk', title: '추가운전자 등록 확인', pis: by[ADD_SHEET] || [] }); }
     if (isChain() && ES.who !== 'c') {   // 연대보증인 · 추가운전자는 자기와 관련된 것만
-      const keep = ES.who === 'g' ? ['cust', 'car', 'cond', 'guar', 'terms'] : ['cust', 'car', 'ins', 'adchk', 'docs'];
+      const keep = ES.who === 'g' ? ['cust', 'gcust', 'car', 'cond', 'guar', 'terms'] : ['cust', 'dcust', 'car', 'ins', 'adchk', 'docs'];
       STEPS = STEPS.filter(st => keep.includes(st.k) || (st.k === 'cons' && stepGroups(st).length));
       STEPS.forEach(st => { if (st.k === 'docs') { st.docs = st.docs.filter(d => d.sh === ADD_SHEET); st.pis = st.docs.flatMap(d => d.pis); } });
       STEPS = STEPS.filter(st => st.k !== 'docs' || st.docs.length);
@@ -3230,11 +3231,12 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       if (it) { const d = document.createElement('div'); d.className = 'tx'; const ttl = it.title || it.only; if (ttl) { const b2 = document.createElement('b'); b2.textContent = ttl; d.appendChild(b2); } if (it.text) { const bb = BBOX(it.text);
           if (bb) { const t3 = document.createElement('b'); t3.textContent = bb.h; d.insertBefore(t3, d.firstChild); const sp = document.createElement('div'); sp.innerHTML = fmtLegal(bb.lead); d.appendChild(sp);
             if (bb.rest) { const key = 'bb' + bb.h, dt = document.createElement('details'); dt.className = 'more'; dt.open = OPEN.has(key); dt.innerHTML = `<summary><i class="o">자세한 내용 보기 ▾</i><i class="c">내용 접기 ▴</i></summary><div class="kvs lg">${fmtLegal(bb.rest)}</div>`; dt.ontoggle = () => { dt.open ? OPEN.add(key) : OPEN.delete(key); }; d.appendChild(dt); } }
-          else { const sm = summOf(it.title || it.only, it.text);
+          else { const sm = summOf(it.title || it.only, it.text); let otx = it.text; const hm = sm && String(otx).match(/^\s*(제\s*\d+\s*조\s*\([^)]*\))\s*/);
+            if (hm) { const t4 = document.createElement('b'); t4.textContent = hm[1]; d.appendChild(t4); otx = String(otx).slice(hm[0].length); }
             if (sm) { const sd = document.createElement('div'); sd.className = 'sum'; sd.innerHTML = fmtLegal(sm); d.appendChild(sd);
               const key = 'or' + it.text.slice(0, 40), dt = document.createElement('details'); dt.className = 'more'; dt.open = OPEN.has(key);
-              dt.innerHTML = `<summary><i class="o">원문 보기 ▾</i><i class="c">원문 접기 ▴</i></summary><div class="kvs lg">${fmtLegal(it.text)}</div>`; dt.ontoggle = () => { dt.open ? OPEN.add(key) : OPEN.delete(key); }; d.appendChild(dt); }
-            else { const sp = document.createElement('div'); if (sm) sp.className = 'otx'; sp.innerHTML = fmtLegal(it.text); d.appendChild(sp); } } }
+              dt.innerHTML = `<summary><i class="o">원문 보기 ▾</i><i class="c">원문 접기 ▴</i></summary><div class="kvs lg">${fmtLegal(otx)}</div>`; dt.ontoggle = () => { dt.open ? OPEN.add(key) : OPEN.delete(key); }; d.appendChild(dt); }
+            else { const sp = document.createElement('div'); if (sm) sp.className = 'otx'; sp.innerHTML = fmtLegal(otx); d.appendChild(sp); } } }
         card.appendChild(d); }
       else { if (!cvs[g.pi]) cvs[g.pi] = await pageCanvas(g.pi, 1); const sn = snippet(g.pi, g, cvs); if (sn) card.appendChild(sn); }
       const row = document.createElement('div'); row.className = 'ob';
@@ -3294,7 +3296,9 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     cur = n; const st = STEPS[n], last = n === STEPS.length - 1, v = V(), cf = TYPE === 'cf';
     let body = '', seenTx = '위 내용을 확인했고, 사실과 같습니다.';
     if (st.k === 'cust') { body = sec('계약자', [['성명(상호)', v.custName], ['생년월일', v.custBirth], ['사업자번호', v.bizNo], ['대표자', v.ceo], ['휴대폰', v.phone], ['주소', v.addr], ['운전면허번호', v.license]])
-      + sec('연대보증인', [['성명', v.gName], ['관계', v.gRel], ['휴대폰', v.gPhone]]) + sec('추가운전자', [['성명', v.adName], ['관계', v.adRel]]); seenTx = '계약자 정보가 맞습니다.'; }
+      ; seenTx = '계약자 정보가 맞습니다.'; }
+    if (st.k === 'gcust') { body = sec('연대보증인', [['성명', v.gName], ['생년월일', v.gBirth], ['관계', v.gRel], ['휴대폰', v.gPhone], ['주소', v.gAddr]]); seenTx = '연대보증인 정보가 맞습니다.'; }
+    if (st.k === 'dcust') { body = sec('추가운전자', [['성명', v.adName], ['생년월일', v.adBirth], ['관계', v.adRel], ['휴대폰', v.adPhone], ['운전면허번호', v.adLicense]]); seenTx = '추가운전자 정보가 맞습니다.'; }
     if (st.k === 'car') { body = sec(isUsed() ? '대여 차량 (중고차)' : '대여 차량', [['구분', v.carNew], ['차종', carName(v)], ['색상', [v.extColor, v.intColor].filter(Boolean).join(' / ')], ['옵션', v.options], ['차량가격(옵션·VAT 포함)', won(v.price)], ['보조금', v.subsidy === '적용' ? won(v.subsidyAmt) : '']])
       + (isUsed() ? sec('중고차 정보', [['차량번호', v.plate], ['차대번호', v.vin], ['최초등록일', v.firstReg], ['계약 시 주행거리', filledV(v.usedKm) ? `${num(v.usedKm).toLocaleString('ko-KR')}km` : ''], ['사고 이력', v.accident], ['만기 처리', v.usedBuy]]) : ''); seenTx = '대여 차량 정보가 맞습니다.'; }
     if (st.k === 'cond') body = sec('대여 조건', cf ? [['상품', `Change Free ${v.cfTerm || ''}`], ['1기 월 대여료(VAT 포함)', won(v.rent1)], ['2기 월 대여료', won(v.rent2)], ['3기 월 대여료', won(v.rent3)]]
