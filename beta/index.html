@@ -4046,7 +4046,7 @@ return tinf_uncompress;
   { const sk = document.querySelector('.sticky'); if (sk) new MutationObserver(() => lb.classList.toggle('wzh', sk.classList.contains('wzh'))).observe(sk, { attributes: true, attributeFilter: ['class'] }); }
   async function makeLink(kind) {
     const add = kind === 'add';
-    if (!add && blockIfMissing()) return;
+    if (!add && blockIfMissing()) { const why = (($('stPdf') || {}).textContent || '').replace(/^저장 안 됨 — /, ''); lb.hidden = false; lb.innerHTML = `<b style="color:#c5221f">링크를 만들 수 없습니다</b><div style="margin-top:4px">${esc2(why || '필수 항목이 비어 있습니다.')}</div><div style="margin-top:4px;color:#555">빨간색으로 표시된 칸을 채운 뒤 다시 눌러 주세요.</div>`; lb.scrollIntoView({ block: 'nearest' }); return; }
     if (RCPT() && !add && !ES.preS) {   // 인수증 링크: 인도자(영업사원 · 회사) 서명을 먼저 받아 링크에 넣음
       ov.hidden = false; document.body.style.overflow = 'hidden';
       return scrPad('s', cancel => { ov.hidden = true; document.body.style.overflow = ''; if (cancel) return; ES.preS = { st: ES.st.s, at: ES.at.s, dev: navigator.userAgent.replace(/Mozilla\/5\.0 |\(KHTML, like Gecko\) |Version\/[\d.]+ /g, '').slice(0, 90) }; makeLink(kind); });
@@ -4058,11 +4058,11 @@ return tinf_uncompress;
     const msg = add ? msgAdd : RCPT() && !add ? `[탄다 차량 인수증] ${v.custName || ''} 고객님, 차량을 받으시면서 아래 링크를 눌러 인수증을 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 인수증 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}` : add ? `[탄다 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자(${v.adName || ''}) 등록 신청서입니다. 아래 링크를 눌러 확인하고 서명해 주세요. 서명 후 추가운전자에게 서명 링크를 보내게 됩니다. (링크 유효 14일)\n${url}` : `[탄다 전자계약] ${v.custName || ''} 고객님, 아래 링크를 눌러 장기렌트 계약서를 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 계약서 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}`;
     lb.hidden = false;
     lb.innerHTML = `<b>고객에게 보낼 서명 링크</b><textarea id="esLinkTx" readonly style="width:100%;height:96px;margin:6px 0;font-size:12px;box-sizing:border-box">${esc2(msg)}</textarea>
-      <div style="display:flex;gap:6px"><button type="button" class="btn" id="esCopy" style="flex:1">메시지 복사</button><button type="button" class="btn ghost" id="esShareL" style="flex:1">카톡 등으로 보내기</button></div>
+      <div style="display:flex;gap:6px"><button type="button" class="btn" id="esCopy" style="flex:1">메시지 복사</button><button type="button" class="btn ghost" id="esShareL" style="flex:1">카톡 등으로 보내기</button></div>${String(v.phone || '').replace(/\D/g, '').length >= 10 ? `<a class="btn ghost" id="esSmsL" href="sms:${String(v.phone).replace(/\D/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}" style="display:block;text-align:center;text-decoration:none;margin-top:6px">📱 ${esc2(v.custName || '고객')}님(${esc2(v.phone)})에게 문자로 보내기</a>` : ''}
       <div id="esLinkSt" style="margin-top:6px;color:#555">고객 휴대폰에서 링크를 열면 계약서 확인 · 서명 화면이 바로 나옵니다. 계약 내용을 바꾸면 링크를 다시 만들어 보내세요.</div>`;
     const tx = $('esLinkTx'), st2 = t => { $('esLinkSt').textContent = t; };
-    $('esCopy').onclick = async () => { try { await navigator.clipboard.writeText(msg); st2('복사했습니다. 카톡 고객 대화방에 붙여넣어 보내세요.'); } catch (e) { tx.focus(); tx.select(); st2('자동 복사가 막혀 있습니다. 위 글을 길게 눌러 전체 선택 → 복사해 주세요.'); } };
-    $('esShareL').onclick = async () => { try { await navigator.share({ text: msg }); } catch (e) { $('esCopy').click(); } };
+    $('esCopy').onclick = async () => { try { await navigator.clipboard.writeText(msg); st2('복사했습니다. 카톡 고객 대화방에 붙여넣어 보내세요.'); } catch (e) { tx.focus(); tx.select(); tx.setSelectionRange(0, 99999); let ok2 = false; try { ok2 = document.execCommand('copy'); } catch (e2) {} st2(ok2 ? '복사했습니다. 카톡 고객 대화방에 붙여넣어 보내세요.' : '자동 복사가 막혀 있습니다. 위 글을 길게 눌러 전체 선택 → 복사해 주세요.'); } };
+    $('esShareL').onclick = async () => { if (!navigator.share) { $('esCopy').click(); st2('이 브라우저에서는 바로 보내기가 안 됩니다. 복사한 메시지를 카톡 고객 대화방에 붙여넣어 보내세요.'); return; } try { await navigator.share({ text: msg }); st2('보냈습니다. 고객이 링크를 열었는지 확인해 주세요.'); } catch (e) { if (e && e.name === 'AbortError') return; $('esCopy').click(); } };
     lb.scrollIntoView({ block: 'nearest' });
   }
   async function handoff(nx) {   // 다음 서명자에게: 바로 문자 · 카톡 / 담당 영업사원을 거쳐
