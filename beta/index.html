@@ -2439,7 +2439,8 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   const short = t => String(t || '').replace(/<[^>]+>/g, '').replace(/\s*\(.*\)\s*$/, '').trim();
   function steps() {
     if (MODE === 'receipt') return stepsReceipt();
-    const S = [{ t: '시작하기', els: [codeCard, startCard].filter(Boolean), d: '심사코드가 있으면 먼저 붙여넣고, 작성할 서류와 방식을 고르세요.' },
+    const S = [{ t: '시작하기', els: [startCard], d: '작성할 서류와 방식을 고르세요.' },
+      { t: '심사코드', els: [codeCard].filter(Boolean), d: '심사 승인 건이면 카톡으로 받은 심사코드를 붙여넣으세요. 심사 건이 아니면 비워 두고 [다음]을 누르세요.' },
       { t: '서류 업로드', els: [upCard, attCard].filter(Boolean), d: '견적서·신분증·수기 계약서를 올리고 AI로 채우면 뒤 단계 칸과 상품이 미리 채워집니다. 없으면 [다음]으로 넘어가 직접 입력하세요.' },
       { t: '상품 선택', auto: 1, els: [prodCard].filter(Boolean), d: '계약할 상품을 고르세요. 심사코드를 붙여넣었거나 견적서를 올려 AI로 채웠으면 이미 골라져 있습니다.' },
       ];
@@ -2451,7 +2452,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     return S;
   }
   function stepsReceipt() {
-    const S = [{ t: '시작하기', els: [codeCard, startCard].filter(Boolean), d: '심사코드가 있으면 먼저 붙여넣고, 작성할 서류와 방식을 고르세요.' },
+    const S = [{ t: '시작하기', els: [startCard], d: '작성할 서류와 방식을 고르세요.' },
       { t: '계약서 불러오기', els: [upCard].filter(Boolean), load: true, d: '<b>먼저 작성한 계약서를 올려 불러오세요.</b> 이 작성기로 저장한 계약서 PDF는 올리면 바로 반영되고, 종이에 손으로 쓴 계약서는 모든 쪽을 찍어 올린 뒤 [수기 계약서 읽기]를 누르세요. 고객·차량·계약번호·계약 조건이 인수증과 청구스케쥴에 그대로 들어갑니다.' },
       { t: '상품 확인', els: [prodCard].filter(Boolean), d: '불러온 계약서의 상품이 골라져 있습니다. 맞는지 확인하세요.' }];
     const pre = [...form.querySelectorAll(':scope > [data-wz=rpre]')]; if (pre.length) S.push({ t: '인수 준비', els: pre, d: '인수증 작성 안내와 첨부 서류입니다.' });
@@ -2510,7 +2511,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     document.body.classList.toggle('wz-final', !!st.fin);
     body.classList.toggle('cols2', st.cols === 1 && window.innerWidth >= 1000);
     if (st.fin) { try { scheduleRender(); } catch (e) {} fromFin = true;
-      pv.innerHTML = `<div class="h"><b>고칠 곳이 있나요?</b>단계를 누르면 그 입력 화면으로 돌아갑니다. 고친 뒤 [최종 확인 ▶▶]을 누르면 여기로 바로 돌아옵니다.</div><div class="ls">${S.slice(0, -1).map((x, i) => `<button type="button" data-i="${i}" class="${missIn(x).length ? 'miss' : ''}">${i + 1}. ${x.t}${i === 0 && codeOk ? '<span class="ok">✓</span>' : ''}</button>`).join('')}</div>`; }
+      pv.innerHTML = `<div class="h"><b>고칠 곳이 있나요?</b>단계를 누르면 그 입력 화면으로 돌아갑니다. 고친 뒤 [최종 확인 ▶▶]을 누르면 여기로 바로 돌아옵니다.</div><div class="ls">${S.slice(0, -1).map((x, i) => `<button type="button" data-i="${i}" class="${missIn(x).length ? 'miss' : ''}">${i + 1}. ${x.t}${x.t === '심사코드' && codeOk ? '<span class="ok">✓</span>' : ''}</button>`).join('')}</div>`; }
     $('wzBack').classList.toggle('on', fromFin && !st.fin);
     showLoad();
     { const h = upCard && upCard.querySelector('h2'); if (h) h.textContent = MODE === 'receipt' ? '작성한 계약서 불러오기' : '견적서·서류 업로드 → 자동 작성'; }
@@ -2534,7 +2535,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     if (st.sec) { const h = st.els[0].querySelector('h2'); let pe = h.querySelector('.wzpg'); if (pages.length > 1) { if (!pe) { pe = document.createElement('span'); pe.className = 'wzpg'; h.appendChild(pe); } pe.textContent = `${sub + 1} / ${pages.length}쪽`; } else if (pe) pe.remove(); }
     renderSum(S);
     const done = i => seen.has(S[i].t) && i !== cur;
-    bar.innerHTML = `<div class="chips">${S.map((x, i) => `<button type="button" data-i="${i}" class="${i === cur ? 'on' : done(i) ? (missIn(x).length ? 'miss' : 'done') : ''}${isSkip(x) && i !== cur ? ' skip' : ''}" title="${isSkip(x) ? '심사코드로 채워져 건너뜁니다 — 눌러서 확인할 수 있습니다' : ''}">${i + 1}. ${x.t}${isSkip(x) && i !== cur ? '<span class="sk">자동</span>' : ''}${i === 0 && codeOk ? '<span class="ok">✓</span>' : ''}${i === cur && pages.length > 1 ? ` (${sub + 1}/${pages.length})` : ''}</button>`).join('')}</div><div class="prog"><i style="width:${Math.round((cur + (sub + 1) / pages.length) / S.length * 100)}%"></i></div>`;
+    bar.innerHTML = `<div class="chips">${S.map((x, i) => `<button type="button" data-i="${i}" class="${i === cur ? 'on' : done(i) ? (missIn(x).length ? 'miss' : 'done') : ''}${isSkip(x) && i !== cur ? ' skip' : ''}" title="${isSkip(x) ? '심사코드로 채워져 건너뜁니다 — 눌러서 확인할 수 있습니다' : ''}">${i + 1}. ${x.t}${isSkip(x) && i !== cur ? '<span class="sk">자동</span>' : ''}${x.t === '심사코드' && codeOk ? '<span class="ok">✓</span>' : ''}${i === cur && pages.length > 1 ? ` (${sub + 1}/${pages.length})` : ''}</button>`).join('')}</div><div class="prog"><i style="width:${Math.round((cur + (sub + 1) / pages.length) / S.length * 100)}%"></i></div>`;
     $('wzPrev').disabled = cur === 0 && sub === 0; $('wzN').textContent = `${cur + 1} / ${S.length}`;
     const lastSub = sub >= pages.length - 1;
     $('wzNext').style.display = st.fin ? 'none' : ''; $('wzNext').textContent = !lastSub ? '다음 쪽 ▶' : cur === S.length - 2 ? '최종 확인 ▶' : '다음 ▶';
@@ -2878,7 +2879,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     const V = VALS[TYPE] || {};
     try {
       const code = await packW({ t: TYPE, m: MODE, v: V, at: new Date().toISOString() });
-      const txt = `[TANDA ${MODE === 'receipt' ? '인수증' : '계약서'} 작성 내용] 고객 ${V.custName || '-'} · ${V.model || '-'} · 담당 ${V.staff || '-'}\n본사: 계약서 작성기 1단계 심사코드 칸에 이 메시지를 붙여넣으면 PDF로 출력됩니다.\n<<${PFX}${code}>>`;
+      const txt = `[TANDA ${MODE === 'receipt' ? '인수증' : '계약서'} 작성 내용] 고객 ${V.custName || '-'} · ${V.model || '-'} · 담당 ${V.staff || '-'}\n본사: 계약서 작성기 [계약서] › 심사코드 칸에 이 메시지를 붙여넣으면 PDF로 출력됩니다.\n<<${PFX}${code}>>`;
       let ok = false; try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {}
       const ta = $('wcText'); ta.value = txt;
       if (ok) { ta.style.display = 'none'; status('stW', '복사했습니다. 카톡 본사 대화방에 붙여넣어 보내세요.', 'ok'); }
@@ -4131,7 +4132,8 @@ return tinf_uncompress;
     const F = [['custName', '임차인(고객명)'], ['phone', '임차인 연락처'], ['plate', '차량번호']];
     document.body.style.overflow = 'hidden'; ov.hidden = false;
     ov.innerHTML = `<div class="in"><button class="x" id="esX">닫기</button><h2>추가운전자 등록 신청서</h2>
-      <p>계약 후 언제든 따로 작성할 수 있습니다. 기존 계약은 먼저 [계약서 PDF 불러오기]로 불러오면 임차인 · 차량 · 계약기간이 채워집니다.</p>
+      <p>작성한 계약서를 불러오면 임차인 · 차량 · 계약기간이 채워집니다.</p>
+      <label class="btn ghost" style="display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;margin:6px 0 10px">📄 계약서 불러오기 (저장한 PDF · 종이 계약서 사진)<input type="file" id="esAdLoad" multiple accept="image/*,.pdf" hidden></label><div class="tip" id="esAdLd"></div>
       ${kv([['차종', carName(v)], ['계약기간', v.delivery && v.expiry ? `${v.delivery} ~ ${v.expiry}` : v.term ? `${v.term}개월` : '']])}
       <div class="g2" style="margin-top:8px">${F.map(([k, l, t]) => `<label>${l}<input data-k="${k}" ${t ? `type="${t}"` : ''} value="${esc2(v[k] || '')}"></label>`).join('')}</div>
       <p style="font-size:13px;color:#555"><b>추가운전자 정보는 고객(임차인)이 링크에서 직접 입력</b>하고, 운전면허증 사본은 따로 받아 주세요. 임차인과 추가운전자가 모두 서명해야 합니다.</p><div class="tip" id="esTip"></div></div>`
@@ -4141,6 +4143,16 @@ return tinf_uncompress;
     const ok = () => { save(); const v2 = V(), miss = [['custName', '임차인'], ['phone', '임차인 연락처']].filter(([k]) => !filledV(v2[k]));
       if (miss.length) { $('esTip').textContent = `${miss.map(x => x[1]).join(', ')}을(를) 입력해 주세요.`; return false; } return true; };
     $('esX').onclick = () => { save(); close(); };
+    $('esAdLoad').onchange = async e => {
+      const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return; save();
+      const tip = $('esAdLd'), before = JSON.stringify(VALS[TYPE]); tip.textContent = '계약서를 불러오는 중입니다…';
+      try { await addFiles(fs); } catch (x) {}
+      if (JSON.stringify(VALS[TYPE]) === before && fs.some(f => /^image\//.test(f.type)) && $('btnHw')) {
+        tip.textContent = '종이 계약서 사진을 AI로 읽는 중입니다… (1분 정도 걸릴 수 있습니다)'; try { await $('btnHw').onclick(); } catch (x) {}
+      }
+      if (JSON.stringify(VALS[TYPE]) !== before) { scrAddForm(paper); const t2 = $('esAdLd'); if (t2) { t2.style.color = '#1d7a3a'; t2.textContent = '계약서를 불러왔습니다. 임차인 · 차량 정보를 확인하세요.'; } }
+      else tip.textContent = '계약서를 불러오지 못했습니다. 이 작성기로 저장한 계약서 PDF나 종이 계약서 전체 사진을 올려 주세요.';
+    };
     if (paper) { $('esAdPaper').onclick = async () => { save(); close(); await esAddPdf(true); }; return; }
     $('esAdHere').onclick = () => { if (!ok()) return; ES.kind = 'add'; start(); };
     $('esAdLink').onclick = async () => { if (!ok()) return; close(); await makeLink('add'); };
