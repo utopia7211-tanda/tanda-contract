@@ -251,7 +251,7 @@ html:has(body.wiz),body.wiz{height:100%;overflow:hidden;background:#f4f4f2}
 .wiz .pick span{font-size:12px!important}
 #wzSum table{font-size:13px}#wzSum .msg{font-size:12.5px}#wzSum h3{font-size:13px}
 #wzBody.roomy #wzDesc{font-size:15.5px!important}
-#wzBody.roomy .hint,#wzBody.roomy .rcptguide{font-size:13.5px!important}
+#wzBody.roomy .hint,#wzBody.roomy .rcptguide{font-size:13.5px!important}.wiz .rcpt.rcpt2,.rcpt2{margin:0!important;padding:2px 0 2px 22px!important;border:0!important;font-size:15.5px!important;line-height:1.7!important;color:#222!important}.wiz .rcpt2 li,.rcpt2 li{margin:0 0 8px}.rcpt2 b{color:#111}[data-wz=rpre] .hint{font-size:14.5px!important;color:#444!important;line-height:1.6!important}
 #wzBody.roomy .pick span{font-size:13px!important}
 
 /* v6: 로고 행 크게 · 심사코드 적용 표시 */
@@ -910,7 +910,7 @@ function buildForm() {
   const V = VALS[TYPE];
   if (MODE === 'receipt') {
     const note = document.createElement('section'); note.className = 'card'; note.dataset.wz = 'rpre';
-    note.innerHTML = `<h2>차량 인수증 작성 <span class="tag">인도 시</span></h2><div class="body"><p class="rcpt" style="margin:0">차량을 인도하는 날 인수증과 청구스케쥴표를 함께 작성합니다. 계약서와 같은 상품을 고르고, 계약 당시 작성일·일련번호를 넣으면 같은 계약번호가 인수증에 표시됩니다. 계약서 PDF를 ② 업로드에 올리면 고객·차량 정보를 읽어 채웁니다. <b>종이에 손으로 쓴 계약서</b>는 모든 쪽을 찍어(또는 스캔 PDF) ② 업로드에 올리고 <b>[수기 계약서 읽기]</b>를 누르면 계약번호·고객·차량·계약조건(기간·대여료·보증금·선납금)을 읽어 인수증과 청구스케쥴에 채웁니다.<br><b>차량 인도일은 반드시 입력</b>해야 저장됩니다. 도착 시점의 주행거리·주유(충전)량은 지금 알 수 없으니 비워 두면 고객이 차량을 받으면서 직접 적습니다. 체크 항목과 서명도 출력한 인수증에 고객이 직접 확인하고 작성합니다. 작성 후 차량 키 1개와 함께 인도 후 3영업일 이내 회사에 제출하세요.<br>계약사실확인원(주차등록·하이패스 등록용)과 사고대응가이드(담당자 이름·연락처 자동 기재)도 함께 만들어집니다. 필요 없는 서류는 '출력할 서류'에서 빼세요.</p></div>`;
+    note.innerHTML = `<h2>차량 인수증 작성 <span class="tag">인도 시</span></h2><div class="body"><ul class="rcpt rcpt2"><li><b>차량 인도일</b>을 꼭 입력하세요. 입력해야 저장됩니다.</li><li><b>주행거리 · 주유(충전)량</b>은 비워 두면 고객이 차량을 받으면서 직접 적습니다.</li><li><b>체크 항목과 서명</b>은 고객이 직접 확인하고 작성합니다.</li><li><b>계약사실확인원</b>(주차 · 하이패스 등록용)과 <b>사고대응가이드</b>도 함께 만들어집니다. 필요 없으면 최종 확인의 「출력할 서류」에서 빼세요.</li><li>서명받은 인수증은 <b>차량 키 1개와 함께 인도 후 3영업일 이내</b> 회사에 제출하세요.</li></ul></div>`;
     box.appendChild(note);
     const ra = document.createElement('section'); ra.className = 'card'; ra.dataset.wz = 'rpre';
     ra.innerHTML = `<h2>차량등록증 · 보험가입증명서 <span class="tag">선택</span></h2><div class="body"><p class="hint" style="margin:0 0 8px">있으면 올려 두세요(사진 또는 PDF). 인수증 PDF 맨 뒤에 첨부됩니다. 개인 주민등록번호가 보이면 가린 뒤 올리세요.</p>`
