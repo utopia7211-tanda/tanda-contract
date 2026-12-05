@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>window.ESIGN_OFF = true;</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>탄다 계약서 작성기</title>
@@ -250,7 +251,7 @@ html:has(body.wiz),body.wiz{height:100%;overflow:hidden;background:#f4f4f2}
 .wiz .pick span{font-size:12px!important}
 #wzSum table{font-size:13px}#wzSum .msg{font-size:12.5px}#wzSum h3{font-size:13px}
 #wzBody.roomy #wzDesc{font-size:15.5px!important}
-#wzBody.roomy .hint,#wzBody.roomy .rcptguide{font-size:13.5px!important}
+#wzBody.roomy .hint,#wzBody.roomy .rcptguide{font-size:13.5px!important}.wiz .rcpt.rcpt2,.rcpt2{margin:0!important;padding:2px 0 2px 22px!important;border:0!important;font-size:15.5px!important;line-height:1.7!important;color:#222!important}.wiz .rcpt2 li,.rcpt2 li{margin:0 0 8px}.rcpt2 b{color:#111}[data-wz=rpre] .hint{font-size:14.5px!important;color:#444!important;line-height:1.6!important}
 #wzBody.roomy .pick span{font-size:13px!important}
 
 /* v6: 로고 행 크게 · 심사코드 적용 표시 */
@@ -263,19 +264,19 @@ html:has(body.wiz),body.wiz{height:100%;overflow:hidden;background:#f4f4f2}
 #wzCodeOk .ck{flex:none;width:38px;height:38px;border-radius:50%;background:#1d7a3a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
 #wzCodeOk b{display:block;font-size:17px;color:#14532b}#wzCodeOk span{display:block;font-size:13.5px;color:#3c6b4a;margin-top:3px;line-height:1.5}
 #wzBody.roomy #wzCodeOk b{font-size:19px}
-.codecard.wzdone .hint{display:none}.codecard.wzdone #stCode{font-size:12px!important;line-height:1.5}
+.codecard.wzdone .hint{display:none}#wzStart{border:0!important;box-shadow:none!important;background:none!important}#wzStart .body{padding:0!important}#wzStart{padding:0!important}.wzmenu .grp{border:1.5px solid #dcdcd8;border-radius:12px;background:#fff;margin:0 0 10px;overflow:hidden}.wzmenu .grp.sel{border-color:var(--red);background:#fff6f6}.wzmenu .grp.dis{opacity:.5}.wzmenu .grp.dis .hd{cursor:not-allowed}#wzSign{border:0!important;box-shadow:none!important;background:none!important;padding:0!important}#wzSign .body{padding:0!important}.wzmenu .hd{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px;border:0;background:none;cursor:pointer;font:inherit;color:#222}.wzmenu .hd em{margin-left:auto;font-style:normal;font-size:22px;color:#999;transition:transform .15s}.wzmenu .grp.open .hd em{transform:rotate(90deg)}.wzmenu i{font-style:normal;font-size:22px;width:28px;text-align:center}.wzmenu b{display:block;font-size:20px;font-weight:800}.wzmenu small{display:block;font-size:14.5px;color:#666;margin-top:4px}.wzmenu .subs{display:none;gap:10px;padding:0 20px 18px}.wzmenu .grp.open .subs,.wzmenu .grp.sel .subs{display:flex}.wzmenu .subs button{flex:1;min-height:56px;border:1.5px solid #ccc;border-radius:10px;background:#fafafa;font:inherit;font-weight:800;font-size:18px;cursor:pointer;color:#333}.wzmenu .subs button:hover{border-color:#888}.wzmenu .subs button.on{border-color:var(--red);background:var(--red);color:#fff}.codecard.wzdone #stCode{font-size:12px!important;line-height:1.5}
 @media(max-width:899px){#wzCodeOk{padding:12px 14px;gap:10px}#wzCodeOk .ck{width:30px;height:30px;font-size:17px}#wzCodeOk b{font-size:15px}#wzCodeOk span{font-size:12.5px}}
 #wzBar .chips button .ok{color:#1d7a3a;font-weight:800;margin-left:3px}#wzBar .chips button.on .ok{color:#8fe0a8}
 @media(max-width:899px){.wiz{--hh:54px}.wiz header img.a1,.wiz header img.td{height:22px}.wiz header .sep{height:22px}}
 
 /* v7: 미리보기 위 단계 바로가기 */
-#wzPv{position:sticky;top:-16px;z-index:20;margin:-16px -16px 16px;padding:14px 18px 12px;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid #e4e4e1}
-#wzPv .h{font-size:13px;color:#777;margin-bottom:8px}#wzPv .h b{color:#111;font-size:14.5px;margin-right:6px}
-#wzPv .ls{display:flex;flex-wrap:wrap;gap:6px}
-#wzPv button{font:inherit;font-size:13.5px;font-weight:600;border:1.5px solid #d9d9d6;background:#fff;color:#333;border-radius:999px;padding:6px 13px;cursor:pointer}
-#wzPv button:hover{border-color:#111;color:#111}
-#wzPv button.miss{border-color:#e6a19c;color:#c5221f;background:#fff7f6}
-#wzPv button .ok{color:#1d7a3a;margin-left:3px}
+
+
+
+
+
+
+
 #wzBack{display:none}#wzBack.on{display:inline-flex;align-items:center;justify-content:center}
 #wzNav .btn{white-space:nowrap}
 @media(max-width:899px){#wzNav{gap:6px;padding:10px}#wzNav:has(#wzBack.on) .n{display:none}#wzNav:has(#wzBack.on) .btn{font-size:14px;padding:10px 8px}#wzNav:has(#wzBack.on) #wzSumBtn{padding:0 8px!important}}
@@ -287,8 +288,9 @@ html:has(body.wiz),body.wiz{height:100%;overflow:hidden;background:#f4f4f2}
 #wzLoadOk b{display:block;font-size:16px;color:#14532b}#wzLoadOk span{display:block;font-size:13px;color:#3c6b4a;margin-top:3px;line-height:1.5}
 #wzLoadNeed{margin:0 0 14px;padding:14px 18px;border-radius:12px;background:#fff6e5;border:1.5px solid #f0c36d;font-size:14px;line-height:1.6;color:#6b4b00}
 #wzLoadNeed b{color:#3d2a00}
-#wzRcNote{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:#111;color:#fff;font-size:13.5px;line-height:1.6}
-#wzRcNote b{color:#ffd54f}
+#wzRcNote{margin:10px 0 0;padding:0 2px;background:none;color:#666;font-size:12.5px;line-height:1.55}
+#wzRcNote b{color:#333}#wzPv{margin:0 0 16px;padding:16px 18px;background:#fff;border:1px solid #dcdcd8;border-radius:12px}
+.wiz.wz-final #wzPv{margin:-16px -16px 16px;border:0;border-bottom:1px solid #dcdcd8;border-radius:0;padding:18px 20px;background:#fff}#wzPv .h{font-size:14px;color:#666;margin-bottom:12px;line-height:1.5}#wzPv .h b{display:block;color:#111;font-size:17px;margin-bottom:2px}#wzPv .ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}#wzPv button{font:inherit;font-size:15px;font-weight:600;text-align:left;border:1px solid #dcdcd8;background:#fff;color:#222;border-radius:8px;padding:10px 12px;cursor:pointer;line-height:1.3}#wzPv button i{font-style:normal;color:#999;margin-right:6px;font-weight:500}#wzPv button:hover{border-color:#111}#wzPv button.miss{border-color:#e6a19c;color:#c5221f;background:#fff7f6}#wzPv button .ok{color:#1d7a3a;margin-left:6px;font-size:12.5px;font-weight:700}@media(max-width:480px){#wzPv .ls{grid-template-columns:1fr 1fr}#wzPv button{font-size:14.5px}}@media(max-width:480px){header{overflow:hidden;gap:8px!important;padding:0 10px!important}header img.a1,header img.td{height:17px!important}header .sep{display:none}header .manual{font-size:12px!important;padding:5px 9px!important;white-space:nowrap}}
 #wzModal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}
 #wzModal .bx{background:#fff;border-radius:16px;max-width:460px;width:100%;padding:26px 24px 20px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 #wzModal h3{margin:0 0 10px;font-size:19px}#wzModal p{margin:0 0 8px;font-size:14.5px;line-height:1.65;color:#333}#wzModal p b{color:#111}
@@ -416,12 +418,11 @@ var TANDA_DOCS = (function () {
 </header>
 <div class="app">
 <aside id="side">
-  <section class="card codecard"><h2>심사 승인 건 — 심사코드 붙여넣기</h2><div class="body">
-    <p class="hint" style="margin:0 0 8px">카톡으로 받은 <b>심사코드 메시지</b>를 길게 눌러 복사한 뒤, 아래 칸을 길게 눌러 붙여넣거나 [붙여넣기]를 누르세요. 고객·차량·계약 조건과 상품이 자동으로 채워집니다.</p>
+  <section class="card codecard"><h2>심사코드</h2><div class="body">
+    <p class="hint" style="margin:0 0 8px">심사 승인 건이면 카톡으로 받은 심사코드 메시지를 붙여넣으세요. 고객·차량·계약 조건이 자동으로 채워집니다. (7일 유효)</p>
     <div class="row codein"><input id="codeIn" type="text" inputmode="text" placeholder="여기에 심사코드 붙여넣기" autocomplete="off" aria-label="심사코드"><button class="btn" id="btnPaste" type="button">붙여넣기</button></div>
     <div class="status" id="stCode"></div>
-    <p class="hint" style="margin:6px 0 0">심사코드는 7일간 유효합니다. 이 작성기로 저장한 계약서 PDF는 기한 없이 ② 업로드로 다시 열 수 있습니다. 심사 건이 아니면 이 칸은 비워 두고 [다음]을 누르세요.</p>
-  </div></section>
+      </div></section>
 
   <section class="card"><h2>① 상품 선택</h2><div class="body">
     <div class="picks" role="radiogroup" aria-label="계약 상품">
@@ -910,7 +911,7 @@ function buildForm() {
   const V = VALS[TYPE];
   if (MODE === 'receipt') {
     const note = document.createElement('section'); note.className = 'card'; note.dataset.wz = 'rpre';
-    note.innerHTML = `<h2>차량 인수증 작성 <span class="tag">인도 시</span></h2><div class="body"><p class="rcpt" style="margin:0">차량을 인도하는 날 인수증과 청구스케쥴표를 함께 작성합니다. 계약서와 같은 상품을 고르고, 계약 당시 작성일·일련번호를 넣으면 같은 계약번호가 인수증에 표시됩니다. 계약서 PDF를 ② 업로드에 올리면 고객·차량 정보를 읽어 채웁니다. <b>종이에 손으로 쓴 계약서</b>는 모든 쪽을 찍어(또는 스캔 PDF) ② 업로드에 올리고 <b>[수기 계약서 읽기]</b>를 누르면 계약번호·고객·차량·계약조건(기간·대여료·보증금·선납금)을 읽어 인수증과 청구스케쥴에 채웁니다.<br><b>차량 인도일은 반드시 입력</b>해야 저장됩니다. 도착 시점의 주행거리·주유(충전)량은 지금 알 수 없으니 비워 두면 고객이 차량을 받으면서 직접 적습니다. 체크 항목과 서명도 출력한 인수증에 고객이 직접 확인하고 작성합니다. 작성 후 차량 키 1개와 함께 인도 후 3영업일 이내 회사에 제출하세요.<br>계약사실확인원(주차등록·하이패스 등록용)과 사고대응가이드(담당자 이름·연락처 자동 기재)도 함께 만들어집니다. 필요 없는 서류는 '출력할 서류'에서 빼세요.</p></div>`;
+    note.innerHTML = `<h2>차량 인수증 작성 <span class="tag">인도 시</span></h2><div class="body"><ul class="rcpt rcpt2"><li><b>차량 인도일</b>을 꼭 입력하세요. 입력해야 저장됩니다.</li><li><b>주행거리 · 주유(충전)량</b>은 비워 두면 고객이 차량을 받으면서 직접 적습니다.</li><li><b>체크 항목과 서명</b>은 고객이 직접 확인하고 작성합니다.</li><li><b>계약사실확인원</b>(주차 · 하이패스 등록용)과 <b>사고대응가이드</b>도 함께 만들어집니다. 필요 없으면 최종 확인의 「출력할 서류」에서 빼세요.</li><li>서명받은 인수증은 <b>차량 키 1개와 함께 인도 후 3영업일 이내</b> 회사에 제출하세요.</li></ul></div>`;
     box.appendChild(note);
     const ra = document.createElement('section'); ra.className = 'card'; ra.dataset.wz = 'rpre';
     ra.innerHTML = `<h2>차량등록증 · 보험가입증명서 <span class="tag">선택</span></h2><div class="body"><p class="hint" style="margin:0 0 8px">있으면 올려 두세요(사진 또는 PDF). 인수증 PDF 맨 뒤에 첨부됩니다. 개인 주민등록번호가 보이면 가린 뒤 올리세요.</p>`
@@ -1796,7 +1797,7 @@ const genSerial = () => { const d = new Date(); return String(Math.floor((d.getH
 const b64u = str => btoa(String.fromCharCode(...new TextEncoder().encode(str)));
 const unb64u = b => new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0)));
 // 심사 보고서 번호·승인 조건·이행 확인은 고객이 받는 PDF에서 보이지 않게 암호화해 따로 저장 (작성기로 다시 열 때만 복원)
-const RV_KEYS = ['rvNo', 'rvValid', 'rvCond', 'rvChk'];
+const RV_KEYS = ['rvNo', 'rvValid', 'rvCond', 'rvChk', 'rvDepR', 'rvDep'];
 const rvStrip = V => { const o = { ...V }; RV_KEYS.forEach(k => delete o[k]); return o; };
 const rvKey = async () => crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', new TextEncoder().encode('TANDA-A1RENTAL-RV-INTERNAL-v1')), 'AES-GCM', false, ['encrypt', 'decrypt']);
 async function rvSeal(V) {
@@ -1906,7 +1907,7 @@ function importReview(o) {
   normSet(set);
   if (!set.staff) for (const k of ['staff', 'staffOrg', 'staffPhone']) VALS[TYPE][k] = '';   // 심사 SA 정보가 없으면 담당자 빈칸
   REVIEWED = { type: TYPE, vals: {}, docs: Array.isArray(o.docs) ? o.docs : [], at: o.at || '' };
-  Object.assign(VALS[TYPE], { rvNo: o.rn || '', rvValid: o.rv || '', rvCond: o.note || '', rvChk: {} });
+  Object.assign(VALS[TYPE], { rvNo: o.rn || '', rvValid: o.rv || '', rvCond: o.note || '', rvChk: {}, rvDepR: typeof o.dr === 'number' ? o.dr : '', rvDep: o.v && o.v.deposit != null ? o.v.deposit : '' });
   if (o.rv && today() > o.rv) (o.warn = o.warn || []).push(`심사 보고서 유효기간 지남(${o.rn || ''} ~${o.rv}) — 재심사 필요`);
   DK.kind = TANDA_DOCS.KN[o.k] ? o.k : null; DK.g = !!o.g; DK.man.clear();
   for (const k of ['price', 'subsidyAmt', 'rent', 'rent1', 'rent2', 'rent3', 'deposit', 'prepay', 'term', 'km']) if (set[k] != null) { const n = Math.round(+String(set[k]).replace(/[^\d.]/g, '')); if (isFinite(n)) set[k] = n; else delete set[k]; }
@@ -2333,11 +2334,12 @@ $('btnPdf').onclick = async () => {
       const no = (() => { try { return book.value('표지', 'F26'); } catch (e) { return ''; } })();
       for (const ac of attPages(no)) { pdf.addPage(); pdf.addImage(ac.toDataURL('image/jpeg', 0.85), 'JPEG', 0, 0, 210, 297, undefined, 'FAST'); nAtt++; }
     }
+    if (window.esAudit) await window.esAudit(pdf, book);
     const V = VALS[TYPE]; const clean = s => String(s || '').replace(/[\\/:*?"<>|]/g, '').trim();
     const rvSealed = await rvSeal(V);
-    const name = `${TYPE === 'cf' ? 'CF' : isUsed() ? '탄다중고' : '탄다'}${MODE === 'receipt' ? '인수증' : '계약서'}_${clean(V.custName) || '고객'}_${clean(V.model)}_${(V.writeDate || today()).replace(/-/g, '').slice(2)}.pdf`;
+    const name = `${TYPE === 'cf' ? 'CF' : isUsed() ? '탄다중고' : '탄다'}${MODE === 'receipt' ? '인수증' : '계약서'}_${clean(V.custName) || '고객'}_${clean(V.model)}_${(V.writeDate || today()).replace(/-/g, '').slice(2)}${window.ESIGN && ESIGN.done ? '_전자서명' : ''}.pdf`;
     try { pdf.setProperties({ title: name.replace(/\.pdf$/, ''), subject: 'TANDA 계약서 작성기', creator: 'A1렌탈 TANDA', keywords: 'TANDA1:' + b64u(JSON.stringify({ t: TYPE, v: rvStrip(VALS[TYPE]) })) + (rvSealed ? ' TANDA1R:' + rvSealed : '') }); } catch (e) {}
-    const blob = pdf.output('blob'); const dl = await downloads();
+    const blob = pdf.output('blob'); window.__lastPdf = { blob, name, at: Date.now() }; const dl = await downloads();
     if (dl === undefined) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); status('stPdf', `${name} 저장을 시작했습니다${nAtt ? ` (첨부 ${nAtt}장 포함)` : ''}.${MODE === 'contract' && dkPending() ? ` 계약 시 제출서류 ${dkPending()}개를 아직 받지 않았습니다(체크리스트 확인).` : ''}${MODE === 'contract' ? '\n▶ 차량인도시 "인수증"버튼을 눌러 계약서류 작성을 완료하세요.' : ''}`, 'ok'); }
     else if (dl) { try { await dl.save({ filename: name, data: blob }); status('stPdf', `${name} 저장했습니다${nAtt ? ` (첨부 ${nAtt}장 포함)` : ''}.${MODE === 'contract' && dkPending() ? ` 계약 시 제출서류 ${dkPending()}개를 아직 받지 않았습니다(체크리스트 확인).` : ''}${miss.length ? ' (빈 칸: ' + miss.join(', ') + ')' : ''}${MODE === 'contract' ? laterNote() : ''}${MODE === 'contract' ? '\n▶ 차량인도시 "인수증"버튼을 눌러 계약서류 작성을 완료하세요.' : ''}`, 'ok'); } catch (e) { if (e && e.code === 'declined') status('stPdf', '저장을 취소했습니다.', ''); else { console.warn('downloads.save 실패 → 공유·열기로 대신', e && (e.code || e.message)); offerFile(blob, name); } } }
     else offerFile(blob, name);
@@ -2404,8 +2406,30 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   { const mb = modeCard.querySelector('.body'), ms = prodCard && prodCard.querySelector('.modeseg'), rg = prodCard && prodCard.querySelector('.rcptguide'); if (ms) mb.appendChild(ms); if (rg) mb.appendChild(rg); prodCard.after(modeCard); }
   // 1단계: 이미 작성한 계약서로 인수증 쓰기 / 인수증 1단계: 계약서 작성으로 돌아가기
   const rcStart = document.createElement('section'); rcStart.className = 'card'; rcStart.id = 'wzRcStart';
-  rcStart.innerHTML = '<h2>차량 인도일 — 인수증 작성</h2><div class="body"><p class="hint" style="margin:0 0 10px">계약서를 이미 작성했으면, 그 계약서(이 작성기로 저장한 PDF 또는 종이 계약서 사진)를 불러와 인수증을 작성합니다.</p><label class="btn ghost" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">📄 계약서 불러와 인수증 작성<input type="file" multiple accept="image/*,.pdf" hidden></label></div>';
+  rcStart.innerHTML = '<h2>차량 인도일 — 인수증 작성</h2><div class="body"><p class="hint" style="margin:0 0 10px">계약서를 이미 작성했으면, 그 계약서(이 작성기로 저장한 PDF 또는 종이 계약서 사진)를 불러와 인수증을 작성합니다.</p><label class="btn ghost" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">계약서 불러와 인수증 작성<input type="file" multiple accept="image/*,.pdf" hidden></label></div>';
   side.appendChild(rcStart);
+  // 1단계 시작하기 메뉴: 계약서 / 인수증 / 추가운전자 (지류·전자는 마지막 전 「서명 방식」 단계에서 고름)
+  const menuHtml = (items, attr) => '<div class="body wzmenu">' + items.map(([k, t, d]) => `<div class="grp" ${attr}="${k}"><button type="button" class="hd"><span><b>${t}</b><small>${d}</small></span><em>›</em></button></div>`).join('') + '<div class="tip wzh" style="color:#b00010;font-weight:700;margin-top:4px"></div></div>';
+  const startCard = document.createElement('section'); startCard.className = 'card'; startCard.id = 'wzStart';
+  startCard.innerHTML = menuHtml([['ct', '계약서', '계약할 때 작성합니다'], ['rc', '인수증', '차량을 인도하는 날 작성합니다'], ['ad', '추가운전자', '계약 후 추가운전자를 등록합니다']], 'data-g');
+  codeCard.after(startCard);
+  startCard.addEventListener('click', e => { const g = e.target.closest('[data-g]'); if (!g) return; const k = g.dataset.g;
+    if (k === 'ad') { if (window.esAddForm) window.esAddForm(); return; }
+    startCard.querySelectorAll('.grp').forEach(x => x.classList.toggle('sel', x === g));
+    const m = k === 'rc' ? 'receipt' : 'contract'; if (MODE !== m) setMode(m); go(1); });
+  // 마지막 전 단계: 서명 방식 (지류 출력 / 전자 서명)
+  window.SIGNWAY = window.ESIGN_OFF ? 'paper' : '';   // 정식판(전자서명 꺼짐)은 지류 출력만
+  const signCard = document.createElement('section'); signCard.className = 'card'; signCard.id = 'wzSign';
+  side.appendChild(signCard);
+  const guarOnly = () => MODE === 'contract' && !!String((VALS[TYPE] || {}).gName || '').trim();
+  function paintSign() {
+    const rc = MODE === 'receipt', g = guarOnly(); if (g && window.SIGNWAY === 'e') window.SIGNWAY = '';
+    signCard.innerHTML = menuHtml([['paper', '지류 출력', `${rc ? '인수증' : '계약서'}를 PDF로 저장해 출력하고, 고객이 종이에 서명합니다`], ['e', '전자 서명', g ? '연대보증인이 있는 계약은 전자 서명을 할 수 없습니다' : `고객이 이 화면이나 휴대폰 링크로 ${rc ? '인수증을 확인하고' : '계약서를 확인 · 동의하고'} 전자서명합니다`]], 'data-sw');
+    signCard.querySelectorAll('[data-sw]').forEach(x => { x.classList.toggle('sel', x.dataset.sw === window.SIGNWAY); if (x.dataset.sw === 'e' && g) x.classList.add('dis'); });
+  }
+  window.wzGoSign = () => { const S = steps(), i = S.findIndex(x => x.sw); if (i >= 0) go(i); };
+  signCard.addEventListener('click', e => { const g = e.target.closest('[data-sw]'); if (!g || g.classList.contains('dis')) return;
+    window.SIGNWAY = g.dataset.sw; paintSign(); try { window.dispatchEvent(new Event('signway')); } catch (x) {} go(steps().length - 1); });
   const backCard = document.createElement('p'); backCard.id = 'wzBackCt'; backCard.className = 'hint'; backCard.style.cssText = 'margin:12px 0 0;text-align:right';
   backCard.innerHTML = '인수증이 아니라 계약서를 새로 작성하려면 <button type="button" style="font:inherit;font-weight:700;border:0;background:none;text-decoration:underline;cursor:pointer;padding:0">계약서 작성으로 전환 ›</button>';
   { const ub = upCard && upCard.querySelector('.body'); if (ub) ub.appendChild(backCard); }
@@ -2421,28 +2445,31 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   wmain.appendChild(body); wmain.appendChild(sideP); side.appendChild(bar); side.appendChild(wmain); side.appendChild(nav);
   let cur = 0, curT = '', sub = 0, pages = [[]], warned = -1, fromFin = false; const seen = new Set();
   const rcNote = document.createElement('div'); rcNote.id = 'wzRcNote'; rcNote.className = 'wzh';
-  rcNote.innerHTML = '📌 <b>저장 후</b> 실제 차량 인도일에 [인수증]을 골라 이 계약서를 불러와 <b>인수증을 작성</b>하고, 서명받은 인수증을 <b>차량 키 1개와 함께 인도 후 3영업일 이내 회사에 제출</b>하세요.';
+  rcNote.innerHTML = '차량 인도일에 <b>인수증</b>을 작성해, 차량 키 1개와 함께 인도 후 3영업일 이내 회사에 제출하세요.';
   const pv = document.createElement('div'); pv.id = 'wzPv'; { const mm = document.querySelector('main'); mm.insertBefore(pv, mm.firstChild); }
   const short = t => String(t || '').replace(/<[^>]+>/g, '').replace(/\s*\(.*\)\s*$/, '').trim();
   function steps() {
     if (MODE === 'receipt') return stepsReceipt();
-    const S = [{ t: '심사코드', els: [codeCard, rcStart].filter(Boolean), d: '심사 승인 건이면 카톡으로 받은 심사코드를 붙여넣으세요 — 고객·차량·계약 조건과 상품이 자동으로 채워집니다. 심사 건이 아니면 비워 두고 [다음]을 누르세요.' },
+    const S = [{ t: '시작하기', els: [startCard], d: '작성할 서류를 고르세요.' },
+      { t: '심사코드', els: [codeCard].filter(Boolean), d: '심사 승인 건이면 카톡으로 받은 심사코드를 붙여넣으세요. 심사 건이 아니면 비워 두고 [다음]을 누르세요.' },
       { t: '서류 업로드', els: [upCard, attCard].filter(Boolean), d: '견적서·신분증·수기 계약서를 올리고 AI로 채우면 뒤 단계 칸과 상품이 미리 채워집니다. 없으면 [다음]으로 넘어가 직접 입력하세요.' },
       { t: '상품 선택', auto: 1, els: [prodCard].filter(Boolean), d: '계약할 상품을 고르세요. 심사코드를 붙여넣었거나 견적서를 올려 AI로 채웠으면 이미 골라져 있습니다.' },
-      { t: '작성할 서류', auto: 1, els: [modeCard], d: '계약할 때는 계약서, 차량을 인도하는 날에는 인수증을 고르세요. 인수증을 고르면 작성한 계약서를 불러오는 단계로 이어집니다.' }];
+      ];
     if (hwCard) S.push({ t: '수기 양식 (선택)', auto: 1, els: [hwCard], d: '종이에 손으로 쓸 빈 양식이 필요할 때만 씁니다. 필요 없으면 [다음]을 누르세요.' });
     const pre = [...form.querySelectorAll(':scope > [data-wz=rpre]')]; if (pre.length) S.push({ t: '인수 준비', els: pre, d: '인수증 작성 안내와 첨부 서류입니다.' });
     form.querySelectorAll(':scope > [data-sec]').forEach(c => { if (/중고차일 때/.test(c.dataset.sec) && !(typeof isUsed === 'function' && isUsed())) return; S.push({ t: short(c.dataset.sec), els: [c], sec: c.dataset.sec, auto: /^(정비서비스|특약)$/.test(short(c.dataset.sec)) ? 1 : 0 }); });
     if (MODE === 'contract' && docCard) S.push({ t: '제출서류', els: [docCard], d: '계약 시 받을 서류를 확인하고, 받은 서류를 체크하세요.' });
+    if (!window.ESIGN_OFF) S.push({ t: '서명 방식', sw: 1, els: [signCard], d: '지류로 출력할지, 고객이 전자 서명할지 고르세요.' });
     S.push({ t: '최종 확인·저장', els: [sheetCard, sticky, stPdf, contact].filter(Boolean), fin: true });
     return S;
   }
   function stepsReceipt() {
-    const S = [
+    const S = [{ t: '시작하기', els: [startCard], d: '작성할 서류를 고르세요.' },
       { t: '계약서 불러오기', els: [upCard].filter(Boolean), load: true, d: '<b>먼저 작성한 계약서를 올려 불러오세요.</b> 이 작성기로 저장한 계약서 PDF는 올리면 바로 반영되고, 종이에 손으로 쓴 계약서는 모든 쪽을 찍어 올린 뒤 [수기 계약서 읽기]를 누르세요. 고객·차량·계약번호·계약 조건이 인수증과 청구스케쥴에 그대로 들어갑니다.' },
       { t: '상품 확인', els: [prodCard].filter(Boolean), d: '불러온 계약서의 상품이 골라져 있습니다. 맞는지 확인하세요.' }];
     const pre = [...form.querySelectorAll(':scope > [data-wz=rpre]')]; if (pre.length) S.push({ t: '인수 준비', els: pre, d: '인수증 작성 안내와 첨부 서류입니다.' });
     form.querySelectorAll(':scope > [data-sec]').forEach(c => S.push({ t: short(c.dataset.sec), els: [c], sec: c.dataset.sec }));
+    if (!window.ESIGN_OFF) S.push({ t: '서명 방식', sw: 1, els: [signCard], d: '지류로 출력할지, 고객이 전자 서명할지 고르세요.' });
     S.push({ t: '최종 확인·저장', els: [sheetCard, sticky, stPdf, contact].filter(Boolean), fin: true });
     return S;
   }
@@ -2497,7 +2524,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     document.body.classList.toggle('wz-final', !!st.fin);
     body.classList.toggle('cols2', st.cols === 1 && window.innerWidth >= 1000);
     if (st.fin) { try { scheduleRender(); } catch (e) {} fromFin = true;
-      pv.innerHTML = `<div class="h"><b>고칠 곳이 있나요?</b>단계를 누르면 그 입력 화면으로 돌아갑니다. 고친 뒤 [최종 확인 ▶▶]을 누르면 여기로 바로 돌아옵니다.</div><div class="ls">${S.slice(0, -1).map((x, i) => `<button type="button" data-i="${i}" class="${missIn(x).length ? 'miss' : ''}">${i + 1}. ${x.t}${i === 0 && codeOk ? '<span class="ok">✓</span>' : ''}</button>`).join('')}</div>`; }
+      pv.innerHTML = `<div class="h"><b>고칠 곳이 있나요?</b>항목을 누르면 그 화면으로 돌아갑니다. 고친 뒤 [최종 확인]을 누르면 여기로 돌아옵니다.</div><div class="ls">${S.slice(0, -1).map((x, i) => x.t === '시작하기' ? '' : `<button type="button" data-i="${i}" class="${missIn(x).length ? 'miss' : ''}"><i>${i + 1}</i>${x.t.replace(/ 등록 신청서$/, ' 신청서')}${x.t === '심사코드' && codeOk ? '<span class="ok">적용됨</span>' : ''}</button>`).join('')}</div>`; }
     $('wzBack').classList.toggle('on', fromFin && !st.fin);
     showLoad();
     { const h = upCard && upCard.querySelector('h2'); if (h) h.textContent = MODE === 'receipt' ? '작성한 계약서 불러오기' : '견적서·서류 업로드 → 자동 작성'; }
@@ -2519,9 +2546,10 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       [60, 400, 1200].forEach(ms => setTimeout(() => { if (body.classList.contains('roomy') && body.scrollHeight > body.clientHeight + 2) body.classList.remove('roomy'); }, ms));
     }
     if (st.sec) { const h = st.els[0].querySelector('h2'); let pe = h.querySelector('.wzpg'); if (pages.length > 1) { if (!pe) { pe = document.createElement('span'); pe.className = 'wzpg'; h.appendChild(pe); } pe.textContent = `${sub + 1} / ${pages.length}쪽`; } else if (pe) pe.remove(); }
+    if (st.sw) paintSign();
     renderSum(S);
     const done = i => seen.has(S[i].t) && i !== cur;
-    bar.innerHTML = `<div class="chips">${S.map((x, i) => `<button type="button" data-i="${i}" class="${i === cur ? 'on' : done(i) ? (missIn(x).length ? 'miss' : 'done') : ''}${isSkip(x) && i !== cur ? ' skip' : ''}" title="${isSkip(x) ? '심사코드로 채워져 건너뜁니다 — 눌러서 확인할 수 있습니다' : ''}">${i + 1}. ${x.t}${isSkip(x) && i !== cur ? '<span class="sk">자동</span>' : ''}${i === 0 && codeOk ? '<span class="ok">✓</span>' : ''}${i === cur && pages.length > 1 ? ` (${sub + 1}/${pages.length})` : ''}</button>`).join('')}</div><div class="prog"><i style="width:${Math.round((cur + (sub + 1) / pages.length) / S.length * 100)}%"></i></div>`;
+    bar.innerHTML = `<div class="chips">${S.map((x, i) => `<button type="button" data-i="${i}" class="${i === cur ? 'on' : done(i) ? (missIn(x).length ? 'miss' : 'done') : ''}${isSkip(x) && i !== cur ? ' skip' : ''}" title="${isSkip(x) ? '심사코드로 채워져 건너뜁니다 — 눌러서 확인할 수 있습니다' : ''}">${i + 1}. ${x.t}${isSkip(x) && i !== cur ? '<span class="sk">자동</span>' : ''}${x.t === '심사코드' && codeOk ? '<span class="ok">✓</span>' : ''}${i === cur && pages.length > 1 ? ` (${sub + 1}/${pages.length})` : ''}</button>`).join('')}</div><div class="prog"><i style="width:${Math.round((cur + (sub + 1) / pages.length) / S.length * 100)}%"></i></div>`;
     $('wzPrev').disabled = cur === 0 && sub === 0; $('wzN').textContent = `${cur + 1} / ${S.length}`;
     const lastSub = sub >= pages.length - 1;
     $('wzNext').style.display = st.fin ? 'none' : ''; $('wzNext').textContent = !lastSub ? '다음 쪽 ▶' : cur === S.length - 2 ? '최종 확인 ▶' : '다음 ▶';
@@ -2534,6 +2562,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   $('wzNext').onclick = () => {
     if (sub < pages.length - 1) { sub++; render(true); return; }
     const S = steps(), miss = missIn(S[cur]);
+    if (S[cur].sw && !window.SIGNWAY) { const tp = signCard.querySelector('.tip'); tp.textContent = '서명 방식을 골라 주세요.'; tp.classList.remove('wzh'); return; }
     if (S[cur].load && !ctLoaded && warned !== cur) { warned = cur; ldNeed.innerHTML = '<b>아직 계약서를 불러오지 않았습니다.</b><br>계약서 PDF 또는 수기 계약서 사진을 올려 불러오세요. 불러오지 않고 직접 입력하려면 [다음]을 한 번 더 누르세요.'; ldNeed.classList.remove('wzh'); return; }
     if (miss.length && warned !== cur) { warned = cur; markNeed(true); renderSum(S); if (window.innerWidth < 900) sideP.classList.add('open'); return; }
     go(nextIdx(S, cur, 1));
@@ -2585,6 +2614,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     if (!ctLoaded && fs.some(x => /^image\//.test(x.type))) { ldNeed.innerHTML = '<b>종이 계약서 사진을 올렸습니다.</b><br>아래 [수기 계약서 읽기]를 눌러 계약서 내용을 불러오세요.'; ldNeed.classList.remove('wzh'); }
   });
   backCard.querySelector('button').onclick = () => { setMode('contract'); go(0); };
+  modeCard.classList.add('wzh');
   const _ir = importReview; importReview = function (o) { const n = _ir.apply(this, arguments); codeOk = { n, p: [o.p, o.rn && o.rn + (o.rv ? ' (유효 ~' + o.rv + ')' : '')].filter(Boolean).join(' · ') }; showCodeOk(); render(true); return n; };
   if (sticky) sticky.parentNode.insertBefore(rcNote, sticky);
   // ===== 저장 후 안내 창 (계약서/인수증) · 파일 보내기 · 서명할 곳 =====
@@ -2601,12 +2631,12 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   document.body.appendChild(modal);
   function openModal(kind) {
     const rc = kind === 'receipt';
-    modal.innerHTML = kind === 'sign' ? `<div class="bx"><h3>✍ 서명·날인할 곳</h3><p class="sm">출력한 서류에서 고객이 서명·체크할 곳입니다(쪽 번호는 출력 순서).</p>${signHtml()}<div class="row"><button type="button" class="btn" data-x>닫기</button></div></div>`
+    modal.innerHTML = kind === 'sign' ? `<div class="bx"><h3>서명·날인할 곳</h3><p class="sm">출력한 서류에서 고객이 서명·체크할 곳입니다(쪽 번호는 출력 순서).</p>${signHtml()}<div class="row"><button type="button" class="btn" data-x>닫기</button></div></div>`
       : `<div class="bx"><h3>${rc ? '인수증을 저장했습니다' : '계약서를 저장했습니다'}</h3>${rc
         ? '<p>출력한 인수증에 고객이 <b>주행거리·주유(충전)량·체크 항목</b>을 직접 적고 서명합니다. 서명받은 인수증을 <b>차량 키 1개와 함께 인도 후 3영업일 이내 회사에 제출</b>하세요.</p>'
         : '<p>계약서 작성 후 <b>실제 차량 인도일</b>에 이 작성기에서 <b>[인수증]</b>을 골라, 저장한 계약서를 불러와 <b>인수증을 작성</b>하세요.</p><p>고객 서명을 받은 인수증을 <b>차량 키 1개와 함께 인도 후 3영업일 이내 회사에 제출</b>해야 계약서류 작성이 끝납니다.</p>'}
-        <details class="sgd"><summary>✍ 서명·날인할 곳 보기</summary>${signHtml()}</details>
-        <div class="row">${LAST ? '<button type="button" class="btn ghost" data-share>📤 파일 보내기 (카톡 등)</button>' : ''}<button type="button" class="btn" data-x>확인</button></div><p class="sm" data-st></p></div>`;
+        <details class="sgd"><summary>서명·날인할 곳 보기</summary>${signHtml()}</details>
+        <div class="row">${LAST ? '<button type="button" class="btn ghost" data-share>파일 보내기 (카톡 등)</button>' : ''}<button type="button" class="btn" data-x>확인</button></div><p class="sm" data-st></p></div>`;
     modal.classList.remove('wzh');
   }
   modal.addEventListener('click', async e => {
@@ -2629,7 +2659,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     if (MODE === 'contract') { let n = 0; try { n = dkPending(); } catch (e) {} if (n) out.push({ c: 'warn', t: `아직 받지 않은 제출서류 ${n}개`, go: S.findIndex(x => x.t === '제출서류') }); }
     if (MODE === 'receipt') { let m = []; try { m = rcMissing(); } catch (e) {} if (m.length) out.push({ c: 'warn', t: '승인 조건 이행 미확인: ' + m.join(', '), go: S.findIndex(x => x.t === '인수 준비') }); }
     const btn = (k, l) => { const i = stepOfKey(S, k); return i >= 0 ? `<button type="button" data-i="${i}">${esc(l)}</button>` : `<span>${esc(l)}</span>`; };
-    chk.innerHTML = `<div class="hd">저장 전 점검 <button type="button" class="sgb" data-sign>✍ 서명·날인할 곳</button></div>` + (out.length ? out.map(o => `<div class="it ${o.c}"><div>${o.c === 'err' ? '⚠' : '•'} ${esc(o.t)}</div>${o.ks && o.ks.length ? `<div class="ks">${o.ks.map(k => btn(k, labelOf(k))).join('')}</div>` : ''}${o.go >= 0 ? `<div class="ks"><button type="button" data-i="${o.go}">확인하러 가기</button></div>` : ''}</div>`).join('') : '<div class="it ok">✓ 필수 칸·심사 값·제출서류 모두 확인됐습니다.</div>');
+    chk.innerHTML = `<div class="hd">저장 전 점검 <button type="button" class="sgb" data-sign>서명·날인할 곳</button></div>` + (out.length ? out.map(o => `<div class="it ${o.c}"><div>${o.c === 'err' ? '⚠' : '•'} ${esc(o.t)}</div>${o.ks && o.ks.length ? `<div class="ks">${o.ks.map(k => btn(k, labelOf(k))).join('')}</div>` : ''}${o.go >= 0 ? `<div class="ks"><button type="button" data-i="${o.go}">확인하러 가기</button></div>` : ''}</div>`).join('') : '<div class="it ok">✓ 필수 칸·심사 값·제출서류 모두 확인됐습니다.</div>');
     chk.classList.remove('wzh');
   }
   chk.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) return go(+b.dataset.i); if (e.target.closest('[data-sign]')) openModal('sign'); });
@@ -2684,7 +2714,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     if (MODE !== 'receipt' || !st.sec || !/차량 인수/.test(st.sec)) return;
     const card = st.els[0], bd = card.querySelector('.body'); if (!bd || bd.querySelector('#wzReg')) return;
     const r = document.createElement('div'); r.id = 'wzReg';
-    r.innerHTML = '<label class="btn ghost">📷 자동차등록증 사진으로 차량번호·차대번호 채우기<input type="file" accept="image/*,application/pdf" hidden></label><span class="st"></span>';
+    r.innerHTML = '<label class="btn ghost">자동차등록증 사진으로 차량번호·차대번호 채우기<input type="file" accept="image/*,application/pdf" hidden></label><span class="st"></span>';
     bd.insertBefore(r, bd.firstChild);
     r.querySelector('input').addEventListener('change', async e => {
       const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return;
@@ -2828,10 +2858,9 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     return JSON.parse(new TextDecoder().decode(d));
   }
   // 1) 영업사원: [작성 내용 복사]
-  const box = document.createElement('div'); box.id = 'wcBox'; box.style.cssText = 'margin:8px 14px 0;padding:10px 12px;border:1px dashed #bbb;border-radius:10px;font-size:13px;line-height:1.5;color:#333';
-  box.innerHTML = '<button type="button" class="btn ghost" id="btnWCopy" style="width:100%">작성 내용 복사 (본사 출력 요청용)</button>'
-    + '<div style="margin-top:6px;color:#555">PDF 저장이 안 되는 화면이면 이 버튼을 누르고, 복사된 내용을 <b>카톡으로 본사에 보내세요</b>. 본사가 그대로 PDF로 만들어 드립니다. (첨부 사진은 함께 가지 않으니 따로 보내 주세요)</div>'
-    + '<textarea id="wcText" readonly style="display:none;width:100%;margin-top:6px;height:90px;font-size:12px"></textarea><div class="status" id="stW"></div>';
+  const box = document.createElement('div'); box.id = 'wcBox'; box.style.cssText = 'margin:10px 14px 0;font-size:13px;line-height:1.5;color:#333';
+  box.innerHTML = '<details><summary style="cursor:pointer;color:#666;font-size:12.5px">PDF 저장이 안 될 때 ›</summary><div style="margin:6px 0;color:#555">아래 버튼을 눌러 복사된 내용을 <b>카톡으로 본사에 보내세요</b>. 본사가 그대로 PDF로 만들어 드립니다. (첨부 사진은 따로 보내 주세요)</div><button type="button" class="btn ghost" id="btnWCopy" style="width:100%">작성 내용 복사 (본사 출력 요청용)</button>'
+    + '<textarea id="wcText" readonly style="display:none;width:100%;margin-top:6px;height:90px;font-size:12px"></textarea><div class="status" id="stW"></div></details>';
   const st = $('stPdf'); st.parentNode.insertBefore(box, st.nextSibling);
   const GH = 'https://utopia7211-tanda.github.io/tanda-contract/';
   const gl = document.createElement('a'); gl.id = 'btnGh'; gl.className = 'btn'; gl.target = '_blank'; gl.rel = 'noopener'; gl.href = GH;
@@ -2864,7 +2893,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     const V = VALS[TYPE] || {};
     try {
       const code = await packW({ t: TYPE, m: MODE, v: V, at: new Date().toISOString() });
-      const txt = `[TANDA ${MODE === 'receipt' ? '인수증' : '계약서'} 작성 내용] 고객 ${V.custName || '-'} · ${V.model || '-'} · 담당 ${V.staff || '-'}\n본사: 계약서 작성기 1단계 심사코드 칸에 이 메시지를 붙여넣으면 PDF로 출력됩니다.\n<<${PFX}${code}>>`;
+      const txt = `[TANDA ${MODE === 'receipt' ? '인수증' : '계약서'} 작성 내용] 고객 ${V.custName || '-'} · ${V.model || '-'} · 담당 ${V.staff || '-'}\n본사: 계약서 작성기 [계약서] › 심사코드 칸에 이 메시지를 붙여넣으면 PDF로 출력됩니다.\n<<${PFX}${code}>>`;
       let ok = false; try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {}
       const ta = $('wcText'); ta.value = txt;
       if (ok) { ta.style.display = 'none'; status('stW', '복사했습니다. 카톡 본사 대화방에 붙여넣어 보내세요.', 'ok'); }
@@ -2887,6 +2916,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     } catch (e) { status('stCode', '작성 내용 코드를 읽지 못했습니다. 카톡 메시지 전체를 길게 눌러 복사한 뒤 다시 붙여넣으세요.', 'err'); }
     return true;
   }
+  window.__packW = packW; window.__unpackW = unpackW; window.__tryW = tryW; window.__PFXW = PFX;
   const ci = $('codeIn');
   ci.addEventListener('input', e => { if (/TANDA1W:/.test(ci.value)) { e.stopImmediatePropagation(); tryW(ci.value); } }, true);
   ci.addEventListener('keydown', e => { if (e.key === 'Enter' && /TANDA1W:/.test(ci.value)) { e.preventDefault(); e.stopImmediatePropagation(); tryW(ci.value); } }, true);
@@ -2909,6 +2939,1359 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       setTimeout(() => { const b = $('btnPdf'); if (b) b.click(); }, 1500);
     })();
   }
+}
+</script>
+<script>
+// ===== 전자서명 계약 (비공개 시험판 2026.12.04) — 보증금 10% 이상 고객 · 같은 기기에서 고객이 직접 서명 · 본인서명사실확인서로 보완 =====
+{
+  const ES = window.ESIGN = { st: {}, dev: {}, who: 'c', prev: null, on: false, done: false, sig: {}, img: {}, at: {}, checks: new Set(), ink: {}, snap: '', ts: '', hash: '', mode: '' };
+  const MIN_RATIO = 0.1, OFF = !!window.ESIGN_OFF;   // OFF: 정식판 — 전자서명 끔(지류 출력만)
+  const ROLE = { c: '계약자(임차인)', g: '연대보증인', h: '예금주', d: '추가운전자', s: '인도자(담당 영업사원)', p: '자필 확인 문구' };
+  // 서명 위치 (원본 이미지 좌표) — [역할, 성명 x(없으면 null), 글자 줄 y, '(서명)' 글자 x, 글자 폭]
+  const P = (a, b) => ({ [`gen_${a}.webp`]: b, [`cf_${a}.webp`]: b });
+  const SPOTS = Object.assign({},
+    { 'gen_p04.webp': [['c', 609, 511, 876, 38], ['g', 617, 563, 883, 24]] },
+    { 'cf_p04.webp': [['c', 373, 1408, 1005, 30], ['g', 373, 1462, 1005, 30]] },
+    { 'gen_p08.webp': [['c', 611, 1604, 836, 32], ['g', 617, 1648, 842, 20]] },
+    { 'cf_p08.webp': [['c', 557, 1569, 844, 20], ['g', 557, 1606, 844, 20]] },
+    P('p09', [['c', 555, 542, 849, 19], ['g', 555, 580, 849, 19]]),
+    P('p10', [['c', 637, 1258, 955, 76], ['g', 637, 1303, 955, 76]]),
+    P('p11', [['c', 555, 1559, 849, 19], ['g', 555, 1597, 849, 19]]),
+    P('p12', [['c', 555, 1472, 849, 19], ['g', 555, 1511, 849, 19]]),
+    P('p13', [['c', null, 1432, 1038, 100, { sig: [990, 1412, 1160, 1460] }], ['H', null, 1477, 1038, 100, { sig: [990, 1462, 1160, 1506] }]]),
+    P('p14', [['h', 445, 1084, 868, 0, { sig: [860, 1066, 1052, 1124], name: [445, 1066, 772, 1124] }]]),
+    P('p16', [['c', 562, 997, 880, 39], ['g', 562, 1043, 880, 39]]),
+    P('p18', [['c', 562, 806, 880, 39], ['g', 562, 852, 880, 39]]),
+    P('drv', [['c', null, 886, 878, 23]]),
+    { 'cf_p21.webp': [['c', 334, 1334, 802, 21], ['g', 335, 1387, 802, 21]] },
+    { 'used_notice.webp': [['c', null, 1219, 769, 87]] },
+    { 'empf.webp': [['c', null, 1110, 807, 81]], 'emerg.webp': [['c', null, 1410, 807, 81]], 'emerg1.webp': [['c', null, 1253, 807, 81]],
+      'adddrv.webp': [['c', null, 1235, 807, 81], ['d', null, 1300, 807, 81]] },
+    P('p19', [['s', 308, 1564, 557, 22], ['c', 800, 1564, 984, 86], ['p', null, 0, 0, 0, { sig: [345, 1434, 1160, 1494] }]]),
+    P('p20', [['s', 250, 1639, 576, 26], ['c', 800, 1639, 1025, 103]]));
+  const V = () => VALS[TYPE] || {};
+  const sq = s => String(s || '').replace(/\s/g, '');
+  const ratio = () => {   // 보증금 ÷ 매입가 (심사코드에 담긴 심사 기준 비율 · 보증금을 바꿨으면 그만큼 비례)
+    const v = V(), r = v.rvDepR; if (typeof r !== 'number' || !(r >= 0)) return null;
+    const d0 = num(v.rvDep || 0), d = num(v.deposit || 0); return d0 > 0 ? r * d / d0 : r; };
+  const holderDiff = () => { const h = sq(V().holder), c = sq(V().custName); return !!(h && c && h !== c && !c.includes(h) && !h.includes(c)); };
+  const RCPT = () => MODE === 'receipt' && ES.kind !== 'add';
+  const ADDK = () => ES.kind === 'add';
+  const addIdx = () => LAYOUT[TYPE].pages.findIndex(p => p.sheet === ADD_SHEET);
+  // 순서대로 서명 (임차인 → 연대보증인 → 추가운전자) — 고객 링크로 열었을 때만
+  const chainOrder = () => { const v = VALS[TYPE] || {}; if (ES.kind === 'add') return ['c', 'd']; return ['c', ...(filledV(v.adName) && printSel(ADD_SHEET) ? ['d'] : [])]; };
+  const isChain = () => !!ES.cust && !RCPT() && chainOrder().length > 1;
+  const isLast = () => !isChain() || chainOrder().indexOf(ES.who) === chainOrder().length - 1;
+
+  // ---------- 링크 짧게: 서명 획 압축(단순화 + 차분 부호화) · 서류 선택은 이름 목록 · base64url ----------
+  const B64A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  function rdp(P, eps) { if (P.length < 3) return P; const [x1, y1] = P[0], [x2, y2] = P[P.length - 1], dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1; let mi = 0, md = 0;
+    for (let i = 1; i < P.length - 1; i++) { const d = Math.abs(dy * P[i][0] - dx * P[i][1] + x2 * y1 - y2 * x1) / L; if (d > md) { md = d; mi = i; } }
+    if (md <= eps) return [P[0], P[P.length - 1]]; return rdp(P.slice(0, mi + 1), eps).slice(0, -1).concat(rdp(P.slice(mi), eps)); }
+  function encSt(st) { if (!st || !Array.isArray(st.s)) return st; const c1 = d => B64A[d + 32], c2 = n => { n = Math.max(0, Math.min(4095, n)); return B64A[n >> 6] + B64A[n & 63]; };
+    return { w: st.w, h: st.h, e: st.s.map(a => { const P = []; for (let i = 0; i + 1 < a.length; i += 2) P.push([a[i], a[i + 1]]); if (!P.length) return ''; const q = rdp(P, 1.2);
+      let out = c2(q[0][0]) + c2(q[0][1]), lx = q[0][0], ly = q[0][1];
+      for (let k = 1; k < q.length; k++) { const [x, y] = q[k]; let dx = x - lx, dy = y - ly; while (Math.abs(dx) > 31 || Math.abs(dy) > 31) { const sx = Math.max(-31, Math.min(31, dx)), sy = Math.max(-31, Math.min(31, dy)); out += c1(sx) + c1(sy); lx += sx; ly += sy; dx = x - lx; dy = y - ly; } out += c1(dx) + c1(dy); lx = x; ly = y; }
+      return out; }).filter(Boolean).join('.') }; }
+  function decSt(x) { if (!x || Array.isArray(x.s) || typeof x.e !== 'string') return x; const v = (t, i) => B64A.indexOf(t[i]);
+    const z = x.q || 1; return { w: x.w, h: x.h, s: x.e.split('.').filter(Boolean).map(t => { let X = v(t, 0) * 64 + v(t, 1), Y = v(t, 2) * 64 + v(t, 3); const a = [X * z, Y * z]; for (let i = 4; i + 1 < t.length; i += 2) { X += v(t, i) - 32; Y += v(t, i + 1) - 32; a.push(X * z, Y * z); } return a; }) }; }
+  async function linkPack(o) { const c = JSON.parse(JSON.stringify(o));
+    if (c.sel && typeof c.sel === 'object') { const ks = Object.keys(c.sel); c.sel = ks.length + ':' + ks.map(k => c.sel[k] ? 1 : 0).join(''); }
+    if (c.v) { let d = {}; try { d = defaults(c.t) || {}; } catch (e) {} for (const k of Object.keys(c.v)) { const x = c.v[k], y = d[k]; if ((x === '' || x == null) && (y === '' || y == null)) delete c.v[k]; } }
+    const sq = (pv) => { if (!pv) return; for (const w of Object.keys(pv)) if (pv[w] && pv[w].st) pv[w].st = encSt(pv[w].st); if (pv.h && pv.c && pv.h.st && pv.c.st && JSON.stringify(pv.h.st) === JSON.stringify(pv.c.st)) pv.h.st = 'c'; };
+    const bits = a => { if (!Array.isArray(a) || !a.length || a.some(x => !Number.isInteger(x) || x < 0)) return a; const n = Math.max(...a) + 1, b = new Uint8Array(Math.ceil(n / 6)); a.forEach(i => b[i / 6 | 0] |= 1 << (i % 6)); return '~' + [...b].map(x => B64A[x]).join(''); };
+    if (c.ch) { sq(c.ch.prev); c.ch.c = bits(c.ch.c); } sq(c.ps);
+    return String(await window.__packW(c)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  const linkNorm = r => { let s = String(r || '').replace(/[\s]/g, '').replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return s; };
+  // 압축 해제 예비: 일부 앱 안 브라우저(카톡 등)에 DecompressionStream이 없을 때 — tiny-inflate (MIT, Devon Govett)
+  const TINF = (function () {
+var TINF_OK = 0;
+var TINF_DATA_ERROR = -3;
+
+function Tree() {
+  this.table = new Uint16Array(16);   /* table of code length counts */
+  this.trans = new Uint16Array(288);  /* code -> symbol translation table */
+}
+
+function Data(source, dest) {
+  this.source = source;
+  this.sourceIndex = 0;
+  this.tag = 0;
+  this.bitcount = 0;
+  
+  this.dest = dest;
+  this.destLen = 0;
+  
+  this.ltree = new Tree();  /* dynamic length/symbol tree */
+  this.dtree = new Tree();  /* dynamic distance tree */
+}
+
+/* --------------------------------------------------- *
+ * -- uninitialized global data (static structures) -- *
+ * --------------------------------------------------- */
+
+var sltree = new Tree();
+var sdtree = new Tree();
+
+/* extra bits and base tables for length codes */
+var length_bits = new Uint8Array(30);
+var length_base = new Uint16Array(30);
+
+/* extra bits and base tables for distance codes */
+var dist_bits = new Uint8Array(30);
+var dist_base = new Uint16Array(30);
+
+/* special ordering of code length codes */
+var clcidx = new Uint8Array([
+  16, 17, 18, 0, 8, 7, 9, 6,
+  10, 5, 11, 4, 12, 3, 13, 2,
+  14, 1, 15
+]);
+
+/* used by tinf_decode_trees, avoids allocations every call */
+var code_tree = new Tree();
+var lengths = new Uint8Array(288 + 32);
+
+/* ----------------------- *
+ * -- utility functions -- *
+ * ----------------------- */
+
+/* build extra bits and base tables */
+function tinf_build_bits_base(bits, base, delta, first) {
+  var i, sum;
+
+  /* build bits table */
+  for (i = 0; i < delta; ++i) bits[i] = 0;
+  for (i = 0; i < 30 - delta; ++i) bits[i + delta] = i / delta | 0;
+
+  /* build base table */
+  for (sum = first, i = 0; i < 30; ++i) {
+    base[i] = sum;
+    sum += 1 << bits[i];
+  }
+}
+
+/* build the fixed huffman trees */
+function tinf_build_fixed_trees(lt, dt) {
+  var i;
+
+  /* build fixed length tree */
+  for (i = 0; i < 7; ++i) lt.table[i] = 0;
+
+  lt.table[7] = 24;
+  lt.table[8] = 152;
+  lt.table[9] = 112;
+
+  for (i = 0; i < 24; ++i) lt.trans[i] = 256 + i;
+  for (i = 0; i < 144; ++i) lt.trans[24 + i] = i;
+  for (i = 0; i < 8; ++i) lt.trans[24 + 144 + i] = 280 + i;
+  for (i = 0; i < 112; ++i) lt.trans[24 + 144 + 8 + i] = 144 + i;
+
+  /* build fixed distance tree */
+  for (i = 0; i < 5; ++i) dt.table[i] = 0;
+
+  dt.table[5] = 32;
+
+  for (i = 0; i < 32; ++i) dt.trans[i] = i;
+}
+
+/* given an array of code lengths, build a tree */
+var offs = new Uint16Array(16);
+
+function tinf_build_tree(t, lengths, off, num) {
+  var i, sum;
+
+  /* clear code length count table */
+  for (i = 0; i < 16; ++i) t.table[i] = 0;
+
+  /* scan symbol lengths, and sum code length counts */
+  for (i = 0; i < num; ++i) t.table[lengths[off + i]]++;
+
+  t.table[0] = 0;
+
+  /* compute offset table for distribution sort */
+  for (sum = 0, i = 0; i < 16; ++i) {
+    offs[i] = sum;
+    sum += t.table[i];
+  }
+
+  /* create code->symbol translation table (symbols sorted by code) */
+  for (i = 0; i < num; ++i) {
+    if (lengths[off + i]) t.trans[offs[lengths[off + i]]++] = i;
+  }
+}
+
+/* ---------------------- *
+ * -- decode functions -- *
+ * ---------------------- */
+
+/* get one bit from source stream */
+function tinf_getbit(d) {
+  /* check if tag is empty */
+  if (!d.bitcount--) {
+    /* load next tag */
+    d.tag = d.source[d.sourceIndex++];
+    d.bitcount = 7;
+  }
+
+  /* shift bit out of tag */
+  var bit = d.tag & 1;
+  d.tag >>>= 1;
+
+  return bit;
+}
+
+/* read a num bit value from a stream and add base */
+function tinf_read_bits(d, num, base) {
+  if (!num)
+    return base;
+
+  while (d.bitcount < 24) {
+    d.tag |= d.source[d.sourceIndex++] << d.bitcount;
+    d.bitcount += 8;
+  }
+
+  var val = d.tag & (0xffff >>> (16 - num));
+  d.tag >>>= num;
+  d.bitcount -= num;
+  return val + base;
+}
+
+/* given a data stream and a tree, decode a symbol */
+function tinf_decode_symbol(d, t) {
+  while (d.bitcount < 24) {
+    d.tag |= d.source[d.sourceIndex++] << d.bitcount;
+    d.bitcount += 8;
+  }
+  
+  var sum = 0, cur = 0, len = 0;
+  var tag = d.tag;
+
+  /* get more bits while code value is above sum */
+  do {
+    cur = 2 * cur + (tag & 1);
+    tag >>>= 1;
+    ++len;
+
+    sum += t.table[len];
+    cur -= t.table[len];
+  } while (cur >= 0);
+  
+  d.tag = tag;
+  d.bitcount -= len;
+
+  return t.trans[sum + cur];
+}
+
+/* given a data stream, decode dynamic trees from it */
+function tinf_decode_trees(d, lt, dt) {
+  var hlit, hdist, hclen;
+  var i, num, length;
+
+  /* get 5 bits HLIT (257-286) */
+  hlit = tinf_read_bits(d, 5, 257);
+
+  /* get 5 bits HDIST (1-32) */
+  hdist = tinf_read_bits(d, 5, 1);
+
+  /* get 4 bits HCLEN (4-19) */
+  hclen = tinf_read_bits(d, 4, 4);
+
+  for (i = 0; i < 19; ++i) lengths[i] = 0;
+
+  /* read code lengths for code length alphabet */
+  for (i = 0; i < hclen; ++i) {
+    /* get 3 bits code length (0-7) */
+    var clen = tinf_read_bits(d, 3, 0);
+    lengths[clcidx[i]] = clen;
+  }
+
+  /* build code length tree */
+  tinf_build_tree(code_tree, lengths, 0, 19);
+
+  /* decode code lengths for the dynamic trees */
+  for (num = 0; num < hlit + hdist;) {
+    var sym = tinf_decode_symbol(d, code_tree);
+
+    switch (sym) {
+      case 16:
+        /* copy previous code length 3-6 times (read 2 bits) */
+        var prev = lengths[num - 1];
+        for (length = tinf_read_bits(d, 2, 3); length; --length) {
+          lengths[num++] = prev;
+        }
+        break;
+      case 17:
+        /* repeat code length 0 for 3-10 times (read 3 bits) */
+        for (length = tinf_read_bits(d, 3, 3); length; --length) {
+          lengths[num++] = 0;
+        }
+        break;
+      case 18:
+        /* repeat code length 0 for 11-138 times (read 7 bits) */
+        for (length = tinf_read_bits(d, 7, 11); length; --length) {
+          lengths[num++] = 0;
+        }
+        break;
+      default:
+        /* values 0-15 represent the actual code lengths */
+        lengths[num++] = sym;
+        break;
+    }
+  }
+
+  /* build dynamic trees */
+  tinf_build_tree(lt, lengths, 0, hlit);
+  tinf_build_tree(dt, lengths, hlit, hdist);
+}
+
+/* ----------------------------- *
+ * -- block inflate functions -- *
+ * ----------------------------- */
+
+/* given a stream and two trees, inflate a block of data */
+function tinf_inflate_block_data(d, lt, dt) {
+  while (1) {
+    var sym = tinf_decode_symbol(d, lt);
+
+    /* check for end of block */
+    if (sym === 256) {
+      return TINF_OK;
+    }
+
+    if (sym < 256) {
+      d.dest[d.destLen++] = sym;
+    } else {
+      var length, dist, offs;
+      var i;
+
+      sym -= 257;
+
+      /* possibly get more bits from length code */
+      length = tinf_read_bits(d, length_bits[sym], length_base[sym]);
+
+      dist = tinf_decode_symbol(d, dt);
+
+      /* possibly get more bits from distance code */
+      offs = d.destLen - tinf_read_bits(d, dist_bits[dist], dist_base[dist]);
+
+      /* copy match */
+      for (i = offs; i < offs + length; ++i) {
+        d.dest[d.destLen++] = d.dest[i];
+      }
+    }
+  }
+}
+
+/* inflate an uncompressed block of data */
+function tinf_inflate_uncompressed_block(d) {
+  var length, invlength;
+  var i;
+  
+  /* unread from bitbuffer */
+  while (d.bitcount > 8) {
+    d.sourceIndex--;
+    d.bitcount -= 8;
+  }
+
+  /* get length */
+  length = d.source[d.sourceIndex + 1];
+  length = 256 * length + d.source[d.sourceIndex];
+
+  /* get one's complement of length */
+  invlength = d.source[d.sourceIndex + 3];
+  invlength = 256 * invlength + d.source[d.sourceIndex + 2];
+
+  /* check length */
+  if (length !== (~invlength & 0x0000ffff))
+    return TINF_DATA_ERROR;
+
+  d.sourceIndex += 4;
+
+  /* copy block */
+  for (i = length; i; --i)
+    d.dest[d.destLen++] = d.source[d.sourceIndex++];
+
+  /* make sure we start next block on a byte boundary */
+  d.bitcount = 0;
+
+  return TINF_OK;
+}
+
+/* inflate stream from source to dest */
+function tinf_uncompress(source, dest) {
+  var d = new Data(source, dest);
+  var bfinal, btype, res;
+
+  do {
+    /* read final block flag */
+    bfinal = tinf_getbit(d);
+
+    /* read block type (2 bits) */
+    btype = tinf_read_bits(d, 2, 0);
+
+    /* decompress block */
+    switch (btype) {
+      case 0:
+        /* decompress uncompressed block */
+        res = tinf_inflate_uncompressed_block(d);
+        break;
+      case 1:
+        /* decompress block with fixed huffman trees */
+        res = tinf_inflate_block_data(d, sltree, sdtree);
+        break;
+      case 2:
+        /* decompress block with dynamic huffman trees */
+        tinf_decode_trees(d, d.ltree, d.dtree);
+        res = tinf_inflate_block_data(d, d.ltree, d.dtree);
+        break;
+      default:
+        res = TINF_DATA_ERROR;
+    }
+
+    if (res !== TINF_OK)
+      throw new Error('Data error');
+
+  } while (!bfinal);
+
+  if (d.destLen < d.dest.length) {
+    if (typeof d.dest.slice === 'function')
+      return d.dest.slice(0, d.destLen);
+    else
+      return d.dest.subarray(0, d.destLen);
+  }
+  
+  return d.dest;
+}
+
+/* -------------------- *
+ * -- initialization -- *
+ * -------------------- */
+
+/* build fixed huffman trees */
+tinf_build_fixed_trees(sltree, sdtree);
+
+/* build extra bits and base tables */
+tinf_build_bits_base(length_bits, length_base, 4, 3);
+tinf_build_bits_base(dist_bits, dist_base, 2, 1);
+
+/* fix a special case */
+length_bits[28] = 0;
+length_base[28] = 258;
+
+return tinf_uncompress;
+
+  })();
+  ES.lastErr = '';
+  async function rawUnpack(s) {
+    try { return await window.__unpackW(s); } catch (e1) {
+      ES.lastErr = String((e1 && (e1.name || e1.message)) || e1).slice(0, 40);
+      const all = Uint8Array.from(atob(s), c => c.charCodeAt(0));
+      const key = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', new TextEncoder().encode('TANDA-A1RENTAL-WORK-v1')), 'AES-GCM', false, ['decrypt']);
+      let d = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.slice(1, 13) }, key, all.slice(13)));
+      if (all[0] === 1) d = TINF(d, new Uint8Array(Math.max(65536, d.length * 60)));   // deflate-raw
+      const o = JSON.parse(new TextDecoder().decode(d)); ES.lastErr = ''; return o;
+    }
+  }
+  const linkDiag = raw => `<p style="font-size:12px;color:#999;margin-top:18px">확인용: ${String(raw || '').length}자 · DS ${typeof DecompressionStream === 'function' ? 'O' : 'X'} · ${esc2(ES.lastErr || '-')}</p>`;
+  async function linkUnpack(s) { const o = await rawUnpack(s); if (!o) return o;
+    if (typeof o.sel === 'string') { const m = o.sel.match(/^(\d+):([01]*)$/), ks = Object.keys((SHEET_SEL || {})[o.t] || {}); if (m && +m[1] === ks.length) { const obj = {}; ks.forEach((k, i) => obj[k] = m[2][i] === '1'); o.sel = obj; } else delete o.sel; }
+    const ex = (pv) => { if (!pv) return; for (const w of Object.keys(pv)) if (pv[w] && pv[w].st && pv[w].st !== 'c') pv[w].st = decSt(pv[w].st); for (const w of Object.keys(pv)) if (pv[w] && pv[w].st === 'c') pv[w].st = pv.c && pv.c.st; };
+    const unbits = s => { if (typeof s !== 'string' || s[0] !== '~') return s; const out = []; for (let j = 1; j < s.length; j++) { const x = B64A.indexOf(s[j]); for (let k = 0; k < 6; k++) if (x & (1 << k)) out.push((j - 1) * 6 + k); } return out; };
+    if (o.ch) { ex(o.ch.prev); o.ch.c = unbits(o.ch.c); } ex(o.ps); return o; }
+  function strokesImg(st) { return new Promise(res => { const c = document.createElement('canvas'), z = 2; c.width = st.w * z; c.height = st.h * z; const x = c.getContext('2d');
+    x.scale(z, z); x.strokeStyle = x.fillStyle = '#0b1f66'; x.lineWidth = 3.2; x.lineCap = 'round'; x.lineJoin = 'round';
+    for (const a of st.s) { if (a.length <= 2) { x.beginPath(); x.arc(a[0], a[1], 1.6, 0, 7); x.fill(); continue; } x.beginPath(); x.moveTo(a[0], a[1]); for (let i = 2; i < a.length; i += 2) x.lineTo(a[i], a[i + 1]); x.stroke(); }
+    const url = c.toDataURL('image/png'), im = new Image(); im.onload = () => res({ url, im }); im.src = url; }); }
+  function signers() {
+    const v = V(), r = { c: v.custName || '계약자' };
+    if (ADDK()) { r.d = v.adName || '추가운전자'; return r; }
+    if (RCPT()) { r.s = v.staff || '인도자'; return r; }
+    // 연대보증인은 종이 「연대보증 약정서」에 직접 서명 (민법 제428조의2: 보증은 전자적 형태로는 효력 없음) — 전자서명 대상에서 제외
+    if (holderDiff()) r.h = v.holder;
+    if (filledV(v.adName) && printSel(ADD_SHEET)) r.d = v.adName;
+    return r;
+  }
+  function mine() { const all = signers(); if (RCPT() && ES.pendingPs && !isChain()) { const r = { ...all }; delete r.s; return r; } if (!isChain()) return all; if (ES.who === 'c') { const r = { c: all.c }; if (all.h) r.h = all.h; return r; } return { [ES.who]: all[ES.who] }; }
+  const roleOf = w => w === 'H' ? (signers().h ? 'h' : null) : (w === 'h' && !signers().h) ? 'c' : w;
+  const nameOf = w => { const v = V(); return w === 'c' || w === 'p' ? v.custName : w === 'g' ? v.gName : w === 'h' ? (v.holder || v.custName) : w === 's' ? String(v.staff || '').replace(/\s+\S+$/, '') : v.adName; };
+  const people = () => Object.entries(signers()).filter(([w]) => w !== 'p');
+  const pagesNow = () => { const L = LAYOUT[TYPE]; if (ADDK()) return [addIdx()]; return pageOrder(L).filter(i => printSel(L.pages[i].sheet) && !(RCPT() && L.pages[i].sheet === GUIDE_SHEET)); };
+  function tf(pg) { const f = pg.extra ? null : pageFit(pg); return { X: x => f ? f.tx + f.sx * x : x, Y: y => f ? f.ty + f.sy * y : y, S: f ? f.sx : 1, f }; }
+
+  // ---------- 서명·체크를 페이지에 그리기 ----------
+  function drawSigs(canvas, type, pi, k) {
+    const L = LAYOUT[type], pg = L.pages[pi], ctx = canvas.getContext('2d'), sp = SPOTS[pg.img] || [], who = signers(), T = tf(pg);
+    if (pg.sheet === GUIDE_SHEET) return;
+    if (pg.extra === 'adddrv' && ES.ad && ES.ad.size) { ctx.save(); ctx.strokeStyle = '#0b1f66'; ctx.lineWidth = 2.6 * k; ctx.lineCap = 'round';
+      [829, 882, 935, 988, 1041].forEach((y, i) => { if (!ES.ad.has(i)) return; ctx.beginPath(); ctx.moveTo(1130 * k, (y - 1) * k); ctx.lineTo(1134.5 * k, (y + 5) * k); ctx.lineTo(1143 * k, (y - 9) * k); ctx.stroke(); }); ctx.restore(); }
+    if (pg.extra === 'used' && ES.used && ES.used.size) { ctx.save(); ctx.strokeStyle = '#0b1f66'; ctx.lineWidth = 2.6 * k; ctx.lineCap = 'round';
+      [622, 685, 748, 811, 897].forEach((y, i) => { if (!ES.used.has(i)) return; ctx.beginPath(); ctx.moveTo(1129 * k, (y - 1) * k); ctx.lineTo(1133.5 * k, (y + 5) * k); ctx.lineTo(1142 * k, (y - 9) * k); ctx.stroke(); }); ctx.restore(); }
+    if (RCPT() && pg.sheet === '인수증' && ES.sig && ES.sig.c) {
+      for (const s of sp) if (s[0] === 'p' && s[5] && s[5].sig) { const [x0, y0, x1, y1] = s[5].sig; ctx.save(); ctx.fillStyle = '#0b1f66'; ctx.font = `700 ${16 * T.S * k}px ${FONT}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.fillText('위 내용을 충분히 숙지함 (전자서명으로 확인)', T.X((x0 + x1) / 2) * k, T.Y((y0 + y1) / 2) * k, T.S * (x1 - x0) * k); ctx.restore(); }
+      const isd = Object.entries(ES.iss || {}).filter(([, t]) => String(t || '').trim());
+      if (isd.length) { ctx.save(); ctx.fillStyle = '#b00020'; ctx.font = `600 ${11.5 * T.S * k}px ${FONT}`; ctx.textBaseline = 'middle';
+        for (const [i, t] of isd) { const cb = L.checkboxes[+i]; if (!cb || cb.page !== pi) continue; const b = cb.box || cb.rect; const nums = allPh().map((q, ix) => q.item === +i ? ix + 1 : 0).filter(Boolean); ctx.fillText('이상 있음: ' + String(t).trim() + (nums.length ? ` (사진 ${nums.join(', ')})` : ''), T.X(850) * k, T.Y((b[1] + b[3]) / 2) * k, T.S * 300 * k); }
+        ctx.restore(); }
+    }
+    for (const s of sp) {
+      const w = roleOf(s[0]); if (!w || !who[w]) continue;
+      const box = s[5] ? s[5].sig : [s[3] - 150, s[2] - 26, s[3] + s[4] + 22, s[2] + 42];
+      const nm = String(nameOf(w) || '');
+      if (s[1] != null && nm) {   // 성명 칸 (손으로 쓰던 곳)
+        ctx.save(); ctx.fillStyle = '#111'; ctx.font = `700 ${15 * T.S * k}px ${FONT}`; ctx.textBaseline = 'middle';
+        const nb = s[5] ? s[5].name : null;
+        if (nb) { ctx.textAlign = 'center'; ctx.fillText(nm, T.X((nb[0] + nb[2]) / 2) * k, T.Y((nb[1] + nb[3]) / 2) * k); }
+        else ctx.fillText(nm, T.X(s[1] + 52) * k, T.Y(s[2] + 8) * k);
+        ctx.restore();
+      }
+      const im = ES.img[w]; if (!im) { if (ES.on && !ES.done) { ctx.save(); ctx.setLineDash([6 * k, 4 * k]); ctx.strokeStyle = '#d93025'; ctx.lineWidth = 2 * k; ctx.strokeRect(T.X(box[0]) * k, T.Y(box[1]) * k, (box[2] - box[0]) * T.S * k, (box[3] - box[1]) * T.S * k); ctx.restore(); } continue; }
+      const bw = (box[2] - box[0]) * T.S * k, bh = (box[3] - box[1]) * T.S * k, sc = Math.min(bw / im.width, bh / im.height);
+      const dw = im.width * sc, dh = im.height * sc;
+      ctx.drawImage(im, T.X(box[0]) * k + (bw - dw) / 2, T.Y(box[1]) * k + (bh - dh) / 2, dw, dh);
+    }
+    const ink = ES.ink[pi]; if (ink && ink.length) { ctx.save(); ctx.strokeStyle = '#0b1f66'; ctx.lineWidth = 2.6 * T.S * k; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (const st of ink) { ctx.beginPath(); st.forEach((q, j) => j ? ctx.lineTo(T.X(q[0]) * k, T.Y(q[1]) * k) : ctx.moveTo(T.X(q[0]) * k, T.Y(q[1]) * k)); if (st.length === 1) ctx.lineTo(T.X(st[0][0] + 1) * k, T.Y(st[0][1]) * k); ctx.stroke(); } ctx.restore(); }
+    if (/_p20\.webp$/.test(pg.img || '') && dmgPh().length) {   // 별첨 손상 내역 표 (사진 내용)
+      const rows = [1081, 1128, 1176, 1224, 1271, 1319, 1366], PH = dmgPh(), n = PH.length; ctx.save(); ctx.fillStyle = '#111'; ctx.textBaseline = 'middle';
+      for (let i = 0; i < Math.min(n, 6); i++) { const p = PH[i], y = (rows[i] + rows[i + 1]) / 2, more = i === 5 && n > 6;
+        ctx.font = `700 ${14 * T.S * k}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(p.part || '', T.X(160) * k, T.Y(y) * k);
+        ctx.font = `400 ${13 * T.S * k}px ${FONT}`; ctx.textAlign = 'left'; ctx.fillText(([p.dmg, p.memo].filter(Boolean).join(' · ') + (more ? ` 외 ${n - 6}건` : '')).slice(0, 44), T.X(238) * k, T.Y(y) * k);
+        ctx.textAlign = 'center'; ctx.fillText(more ? `사진 ${i + 1}~${n}` : `사진 ${i + 1}`, T.X(1014) * k, T.Y(y) * k); }
+      ctx.restore(); }
+    if (ES.done && /_p20\.webp$/.test(pg.img || '')) {   // 별첨 확인일시
+      const m = ES.ts.match(/(\d+)-(\d+)-(\d+) (\d+):(\d+)/); if (m) { ctx.save(); ctx.fillStyle = '#111'; ctx.font = `700 ${15 * T.S * k}px ${FONT}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        [[m[1], 546], [+m[2], 611], [+m[3], 676], [+m[4], 742], [m[5], 808]].forEach(([t, x]) => ctx.fillText(String(t), T.X(x) * k, T.Y(1580) * k)); ctx.restore(); } }
+    if (ES.done) {   // 쪽마다 전자서명 표시
+      const dpi = pg.w / 8.27; ctx.save(); ctx.font = `400 ${6.5 / 72 * dpi * k}px ${FONT}`; ctx.fillStyle = '#7a7a7a'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(`전자서명 ${ES.ts} · ${people().map(x => x[1]).join(', ')} · 확인번호 ${ES.hash.slice(0, 12)}`, 0.45 * dpi * k, (pg.h - 0.2 * dpi) * k); ctx.restore();
+    }
+  }
+  const _cur = current; current = function () { const r = _cur.apply(this, arguments); if (ES.on) ES.checks.forEach(i => r.checks.add(i)); return r; };
+  const _rp = renderPage; renderPage = async function (type, pi, canvas, k) { await _rp.apply(this, arguments); if (ES.on && type === TYPE) drawSigs(canvas, type, pi, k); };
+
+  // ---------- 동의 체크 그룹 ----------
+  const CONSENT = /동의|미동의|비동의|동의하지|문자|전화|이메일|^예$|아니오|이상없음|손상 없음/;
+  function groups(pi, base) {
+    const L = LAYOUT[TYPE], cs = [];
+    L.checkboxes.forEach((c, i) => { if (c.page === pi && (c.box || c.rect) && CONSENT.test(c.caption || '') && !base.has(i)) cs.push({ i, c, b: c.box || squareFrom(c.rect, L.pages[pi]) }); });
+    const gs = [];
+    const CHAN = /^(문자·알림톡|전화|이메일)$/;
+    for (const x of cs) { const ch = CHAN.test(x.c.caption || ''), g = gs.find(g => !!g.chan === ch && Math.abs(g.y - x.b[1]) < 9); if (g) g.m.push(x); else gs.push({ y: x.b[1], m: [x], chan: ch }); }
+    gs.forEach(g => { g.multi = !g.m.some(x => /동의|^예$|아니오/.test(x.c.caption)); g.insp = g.multi && g.m.length === 1 && /이상없음/.test(g.m[0].c.caption || ''); g.ok = g.insp ? (ES.checks.has(g.m[0].i) || !!String((ES.iss || {})[g.m[0].i] || '').trim()) : (g.multi || g.m.some(x => ES.checks.has(x.i))); g.no = g.m.some(x => ES.checks.has(x.i) && /미동의|비동의|하지 않음|아니오/.test(x.c.caption)); });
+    return gs;
+  }
+
+  // ---------- 화면 ----------
+  const css = document.createElement('style');
+  css.textContent = '#esBox .esH{display:flex;align-items:center;gap:8px;font-size:15px}#esBox .esH span{color:#666;font-size:13px}#esBox .esH .lnk{margin-left:auto}#esBox .lnk{border:0;background:none;color:#1d4ed8;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:2px 4px}#esBox .esS{margin-top:6px;font-size:12.5px;color:#555;line-height:1.55}#esBox .esB{display:flex;flex-direction:column;gap:10px;margin-top:10px}#esBox .esB .btn{width:100%;min-height:58px;font-size:17.5px;font-weight:800;border-radius:12px}#esBox .esL{display:flex;gap:12px;margin-top:4px}body.wz-final .sticky .btn{min-height:58px;font-size:17.5px;font-weight:800;border-radius:12px}' + '#esBox{margin:8px 14px 0;padding:12px 14px;border:1px solid #dcdcd8;border-radius:12px;font-size:13px;line-height:1.5;background:#fff}#esBox.off{border-color:#ccc;background:#f6f6f6;color:#666}#esBox .btn{width:100%}' +
+    '#esOv{position:fixed;inset:0;z-index:10001;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch;font-size:15px;color:#111}#esOv[hidden]{display:none}#esOv .in{max-width:760px;margin:0 auto;padding:16px 14px 110px}' +
+    '#esOv h2{font-size:20px;margin:6px 0 8px}#esOv p{margin:6px 0;line-height:1.6;color:#333}#esOv .sg{display:flex;align-items:center;gap:10px;border:1px solid #ddd;border-radius:10px;padding:10px 12px;margin:8px 0}#esOv .sg img{height:44px;max-width:150px;margin-left:auto}' +
+    '#esOv .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}#esOv .bar .btn{flex:1;max-width:360px}' +
+    '#esOv canvas.pg{width:100%;height:auto;border:1px solid #ccc;border-radius:6px;touch-action:manipulation}#esOv .tip{font-size:13px;color:#b00010;min-height:20px}#esOv .pad{width:100%;height:220px;border:2px dashed #999;border-radius:10px;touch-action:none;background:#fff}' +
+    '#esOv .x{position:absolute;top:10px;right:12px;border:0;background:#eee;border-radius:999px;padding:6px 12px;font-size:14px}#esOv label.ag{display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-weight:600}#esOv label.ag input{width:22px;height:22px;flex:none}';
+  css.textContent += '#esOv .adf label{display:block;font-size:14px;color:#333;margin:6px 0}#esOv .adf input{width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:1px solid #ccc;border-radius:8px;margin-top:4px}';
+  css.textContent += '#esOv .iph{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 6px}#esOv .iph span{position:relative}#esOv .iph img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #ddd}#esOv .iph button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#111;color:#fff;font-size:14px;line-height:22px;padding:0}#esOv .iph label{padding:8px 12px;font-size:14px}#esOv .pf textarea{width:100%;box-sizing:border-box;font:inherit;padding:6px;border:1px solid #ccc;border-radius:6px}';
+  css.textContent += '#esOv textarea.issx{width:100%;box-sizing:border-box;min-height:64px;margin:8px 0 4px;padding:10px;border:1.5px solid #e0a3ad;border-radius:10px;font:15px/1.5 inherit;font-family:inherit}';
+  css.textContent += '#esOv .ci .tx .otx{font-size:14.5px;line-height:1.6;color:#344054}';
+  css.textContent += '#esOv .ci .tx .sum{margin:6px 0 10px;padding:10px 12px;border-radius:10px;background:#eef4ff;border:1px solid #c9daff;font-size:15.5px;line-height:1.6;font-weight:600;white-space:normal}#esOv .ci .tx .sum em{display:block;font-style:normal;font-size:12.5px;color:#1d4ed8;font-weight:700;margin-bottom:2px}#esOv .ci .tx .orig{font-size:12.5px;color:#888;margin:0 0 2px}';
+  css.textContent += '#esOv .ci .tx mark{background:#fff1b8;color:inherit;font-weight:700;padding:0 2px;border-radius:3px}#esOv .kvs.lg{white-space:pre-wrap;font-size:14.5px;color:#344054;line-height:1.6;padding:4px 12px 10px}';
+  css.textContent += '#esOv details.more{margin:8px 0 2px;border:1px solid #e3e6ea;border-radius:10px;background:#f8f9fb}#esOv details.more summary{list-style:none;padding:10px 12px;font-size:14px;color:#1d4ed8;font-weight:600}#esOv details.more summary::-webkit-details-marker{display:none}#esOv details.more summary i{font-style:normal}#esOv details.more .c,#esOv details.more[open] .o{display:none}#esOv details.more[open] .c{display:inline}#esOv details.more .kvs{padding:0 12px 8px;margin:0}';
+  css.textContent += '#esOv label.allag{display:flex;gap:12px;align-items:flex-start;margin:16px 0 6px;padding:14px;border:2px solid #111;border-radius:12px;background:#fff;cursor:pointer}#esOv label.allag.on{border-color:#1d7a3a;background:#e8f3ec}#esOv label.allag input{width:26px;height:26px;flex:none;margin:0;accent-color:#1d7a3a}#esOv label.allag b{display:block;font-size:17px}#esOv label.allag small{display:block;font-size:13px;color:#555;line-height:1.5;margin-top:3px}#esOv .ob.ch{border-top:1px dashed #ddd}#esOv .ob button:disabled{opacity:.4}';
+  css.textContent += '#esOv .chips2{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 -2px;scrollbar-width:none}#esOv .chips2 button{flex:none;border:1px solid #ccc;background:#fff;color:#333;border-radius:999px;padding:6px 11px;font-size:12.5px}#esOv .chips2 button.on{background:#111;color:#fff;border-color:#111}#esOv .chips2 button.ok{background:#e8f3ec;border-color:#9cc7a8}' +
+    '#esOv .sh{font-size:15px;margin:16px 0 4px;color:#111}#esOv .kv>div{display:flex;justify-content:space-between;gap:14px;padding:10px 2px;border-bottom:1px solid #eee;font-size:15.5px}#esOv .kv span{color:#666;flex:none;max-width:45%}#esOv .kv b{text-align:right;word-break:keep-all;overflow-wrap:anywhere}' +
+    '#esOv .ci{border:1.5px solid #cfd8cf;border-radius:12px;margin:10px 0;overflow:hidden;background:#fff}#esOv .ci.need{border-color:#d93025}#esOv .ci .tx{padding:12px 14px 4px;font-size:16px;line-height:1.65;white-space:pre-wrap}#esOv .ci .tx b{display:block;margin-bottom:4px}' +
+    '#esOv .ob{display:flex;gap:6px;padding:8px 10px 10px;flex-wrap:wrap;align-items:center}#esOv .ob span{font-size:13px;color:#666;margin-right:auto}#esOv .ob button{min-height:46px;min-width:84px;padding:8px 14px;border-radius:10px;font-size:15.5px;font-weight:700;border:1.5px solid #bbb;background:#fff;color:#333}#esOv .ob button.yes{border-color:#1d7a3a;background:#e8f3ec;color:#1d7a3a}#esOv .ob button.no{border-color:#b00010;background:#fdecea;color:#b00010}' +
+    '#esOv .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#esOv .g3 label{font-size:13px;color:#555}#esOv .g3 input,#esOv .pf select,#esOv .pf input{width:100%;box-sizing:border-box;font-size:16px;padding:9px;border:1.5px solid #ccc;border-radius:8px;margin-top:3px}' +
+    '#esOv .dc{border:1px solid #ddd;border-radius:12px;padding:12px 14px;margin:10px 0}#esOv .dc p{font-size:14px;margin:4px 0 6px}#esOv details summary{cursor:pointer;color:#1d4ed8;font-size:14px;padding:6px 0}' +
+    '#esOv .ph{display:flex;gap:10px;border:1px solid #ddd;border-radius:12px;padding:10px;margin:8px 0}#esOv .ph img{width:38%;max-width:180px;object-fit:cover;border-radius:8px}#esOv .pf{flex:1;display:flex;flex-direction:column;gap:6px}#esOv .pf label{font-size:13px;color:#555}@media(max-width:480px){#esOv .g3{grid-template-columns:1fr}}';
+  document.head.appendChild(css);
+  const box = document.createElement('div'); box.id = 'esBox';
+  const st = $('stPdf'); { const sk0 = document.querySelector('.sticky'); if (sk0) sk0.parentNode.insertBefore(box, sk0); else st.parentNode.insertBefore(box, st.nextSibling); }
+  { const rn = $('wzRcNote'), wc = $('wcBox'); if (rn && wc) wc.after(rn); }
+  { const sk = document.querySelector('.sticky'); const sync = () => { if (sk) box.classList.toggle('wzh', sk.classList.contains('wzh')); }; if (sk) { new MutationObserver(sync).observe(sk, { attributes: true, attributeFilter: ['class'] }); sync(); } }
+  const ov = document.createElement('div'); ov.id = 'esOv'; ov.hidden = true; document.body.appendChild(ov);
+  const pct = r => (Math.round(r * 1000) / 10) + '%';
+  const money = x => x ? num(x).toLocaleString('ko-KR') + '원' : '-';
+  const guarPaper = () => !ES.cust && !ADDK() && !RCPT() && filledV((V() || {}).gName);
+  function paintBox() {
+    if (ES.mode && ES.mode !== MODE && (ES.on || ES.done)) reset();
+    box.style.display = '';
+    const ok = true;
+    box.classList.toggle('off', !ok); { const sk = document.querySelector('.sticky'); if (sk) box.classList.toggle('wzh', sk.classList.contains('wzh')); }
+    let h; const SW = (OFF || guarPaper()) ? 'paper' : (window.SIGNWAY || ''), doc = RCPT() ? '인수증' : '계약서';
+    const head = (t, chg = true) => `<div class="esH"><span>서명 방식</span><b>${t}</b>${chg ? '<button type="button" class="lnk" id="esChg">바꾸기</button>' : ''}</div>`;
+    const pdfBtn = $('btnPdf'); if (pdfBtn) pdfBtn.style.display = (SW === 'e' && !ES.done) ? 'none' : '';
+    if (ES.done) h = head('전자 서명 완료', false) + `<div class="esS">${esc2(people().map(x => x[1]).join(', '))} · ${ES.ts}<br>[PDF 저장]을 누르면 서명된 ${doc}가 저장됩니다.</div><div class="esL"><button type="button" class="lnk" id="esAgain">다시 서명받기</button><button type="button" class="lnk" id="esCancel">전자서명 취소</button></div>`;
+    else if (SW === 'paper') h = head('지류 출력', !OFF && !guarPaper()) + `<div class="esS">${guarPaper() ? '연대보증인이 있어 지류로만 작성합니다. 임차인과 연대보증인이 출력한 계약서에 직접 서명하고, 연대보증인의 본인서명사실확인서를 함께 받아 주세요.' : `[${RCPT() ? '인수증 PDF 저장' : 'PDF 저장'}] 후 출력해 고객이 종이에 서명합니다.`}</div>`;
+    else if (SW === 'e') h = head('전자 서명') + `<div class="esB"><button type="button" class="btn" id="esLink">고객 휴대폰으로 링크 보내기</button><button type="button" class="btn ghost" id="esGo">이 화면에서 서명받기</button></div><div class="esS">${RCPT() ? '인도자 서명을 먼저 한 뒤 고객이 인수증을 확인하고 서명합니다.' : '고객이 서류별로 확인 · 동의하고 서명합니다. 서명 후 본인서명사실확인서를 받아 보완합니다.'} 서명이 끝나면 PDF가 저장됩니다.</div>`;
+    else h = `<div class="esH"><span>서명 방식을 고르세요</span></div><div class="esB"><button type="button" class="btn ghost" id="esPickP">지류 출력</button><button type="button" class="btn ghost" id="esPickE">전자 서명</button></div>`;
+    if (false) h += `<div style="margin-top:8px;padding:8px 10px;background:#fff4e5;border-radius:8px;font-size:13px"><b>연대보증인은 전자서명이 안 됩니다.</b> 출력한 「연대보증 약정서」에 연대보증인이 직접 서명하고, 본인서명사실확인서와 함께 우편으로 받아 주세요. (보증은 서면 서명이 있어야 효력이 생깁니다 · 민법 제428조의2)</div>`;
+    if (box._h === h) return; box._h = h; box.innerHTML = h;
+    const g = $('esGo'); if (g) g.onclick = start;
+    const lk = $('esLink'); if (lk) lk.onclick = () => makeLink();
+    const ad = $('esAdd'); if (ad) ad.onclick = scrAddForm;
+    const cg = $('esChg'); if (cg) cg.onclick = () => { if (window.wzGoSign) window.wzGoSign(); };
+    const pp = $('esPickP'), pe = $('esPickE'); if (pp) pp.onclick = () => { window.SIGNWAY = 'paper'; box._h = ''; paintBox(); }; if (pe) pe.onclick = () => { window.SIGNWAY = 'e'; box._h = ''; paintBox(); };
+    const a = $('esAgain'); if (a) a.onclick = () => { reset(); start(); };
+    const c = $('esCancel'); if (c) c.onclick = () => { reset(); paintBox(); status('stPdf', '전자서명을 취소했습니다. 종이 서명용으로 저장됩니다.', ''); };
+  }
+  const esc2 = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function reset() { try { SEEN.clear(); ZOOM = false; PEN = false; } catch (e) {} Object.assign(ES, { iss: {}, lic: [], on: false, done: false, sig: {}, img: {}, at: {}, ink: {}, photos: [], st: {}, dev: {}, prev: null, snap: '', ts: '', hash: '', mode: '' }); if (!ES.cust) ES.who = 'c'; try { ES.used.clear(); ES.gu.clear(); ES.ad.clear(); } catch (e) {} ES.checks.clear(); try { scheduleRender(); } catch (e) {} }
+  const _sf = syncForm; syncForm = function () { const r = _sf.apply(this, arguments); try { if (ES.done && ES.snap !== JSON.stringify(VALS[TYPE])) { reset(); status('stPdf', '계약 내용이 바뀌어 전자서명이 취소됐습니다. 다시 서명받으세요.', 'err'); } paintBox(); } catch (e) {} return r; };
+  const _rs = $('btnReset').onclick; $('btnReset').onclick = function () { reset(); return _rs && _rs.apply(this, arguments); };
+
+  window.addEventListener('signway', () => { box._h = ''; try { paintBox(); } catch (e) {} });
+  function bar(html) { return `<div class="bar">${html}</div>`; }
+  function close() { ov.hidden = true; ov.innerHTML = ''; document.body.style.overflow = ''; }
+  function start() {
+    if (OFF) return;
+    if (guarPaper()) { status('stPdf', '연대보증인이 있는 계약은 전자서명을 할 수 없습니다. 지류로 출력해 서명받으세요.', 'err'); return; }
+    if (!ADDK() && blockIfMissing()) return;
+    reset(); SEEN.clear(); ZOOM = false; PEN = false; ES.on = true; ES.mode = MODE;
+    if (ES.pendingCh) { const p = ES.pendingCh; ES.who = p.who; ES.prev = p.prev; p.c.forEach(i => ES.checks.add(i)); p.u.forEach(i => ES.used.add(i)); if (p.who !== 'd') (p.a || []).forEach(i => ES.ad.add(i)); for (const [w, x] of Object.entries(p.imgs)) { ES.sig[w] = x.url; ES.img[w] = x.im; ES.at[w] = p.prev[w].at; ES.st[w] = p.prev[w].st; ES.dev[w] = p.prev[w].dev; } }
+    if (ES.pendingPs) { const p = ES.pendingPs; for (const [w, x] of Object.entries(p.imgs)) { ES.sig[w] = x.url; ES.img[w] = x.im; ES.at[w] = p.prev[w].at; ES.st[w] = p.prev[w].st; ES.dev[w] = p.prev[w].dev; } }
+    document.body.style.overflow = 'hidden'; ov.hidden = false; scrStart();
+  }
+  const DOC = () => ADDK() ? '추가운전자 등록 신청서' : RCPT() ? '인수증' : '계약서';
+  const TITLE = { '표지': '표지 · 계약 정보', [CGUIDE_SHEET]: '서명 전에 꼭 읽어 주세요', '계약서': '자동차 임대차 계약서', '약관': '자동차 장기대여 약관', '확인서': '계약 주요 내용 확인서', [DRV_SHEET]: '운전자격 확인서',
+    '발주서': '자동차 매매(발주) 계약서', '원상회복': '반납 시 원상회복 · 감가기준 확인서', '친환경특약': '친환경차 특약', '자동결제신청': '효성CMS 자동결제 신청서', '결제약관': '자동결제 약관',
+    '신용정보동의': '개인(신용)정보 수집 · 이용 · 조회 · 제공 동의서', '개인정보동의': '개인정보 수집 · 이용 · 제공 동의서', [EMG_SHEET]: '비상연락처 등록 · 동의서', [EMPF_SHEET]: '임직원 특별 상품 특약',
+    [ADD_SHEET]: '추가운전자 등록 신청서', [USED_SHEET]: '중고차량 상태 고지 및 확인서', '연장신청서': '연장 신청서', '청구스케쥴': '청구 스케줄', '위약금': '중도해지 위약금표',
+    '인수증': '차량 인수증', '인수증별첨': '차량 외부상태 확인서 (별첨)', [CERT_SHEET]: '계약사실확인원' };
+  let STEPS = [], base = new Set(), cur = 0, ZOOM = false, PEN = false, SEEN = new Set();
+  const CONS_SHEETS = { '계약서': '계약서 동의 항목', '확인서': '계약 주요 내용 확인', '신용정보동의': '개인(신용)정보 동의', '개인정보동의': '개인(신용)정보 동의', '인수증': '차량 인수 확인' };
+  const DOCDESC = { [GUAR_SHEET]: '연대보증인이 종이에 직접 서명하는 서류입니다(전자서명 불가). 임차인은 내용만 확인하면 됩니다.', [DRV_SHEET]: '임차인이 차량을 운전할 자격(운전면허 등)을 갖췄음을 확인하는 서류입니다.', '발주서': '회사가 고객님의 차량을 구매(발주)할 때 쓰는 매매계약서입니다. 차량 · 옵션 · 가격을 확인해 주세요.',
+    '원상회복': '차량을 반납할 때 차량 상태에 따라 원상회복 비용과 감가를 정산하는 기준입니다.', '친환경특약': '전기 · 수소차 보조금과 관련된 특약입니다.', '자동결제신청': '매월 대여료를 효성CMS로 자동출금하기 위한 신청서입니다. 은행 · 계좌번호 · 예금주를 확인해 주세요.',
+    '결제약관': '자동결제(출금이체) 이용 약관입니다.', [EMG_SHEET]: '연락이 닿지 않을 때 연락할 비상연락처를 등록하고 동의하는 서류입니다.', [EMPF_SHEET]: '임직원 특별 상품 조건(12개월 의무 사용 등)에 대한 특약입니다.',
+    [ADD_SHEET]: '추가운전자를 등록하는 신청서입니다.', [USED_SHEET]: '중고차량의 상태(사고 · 수리 이력 등)를 알려 드리고 확인받는 서류입니다. 꼭 읽어 주세요.', '연장신청서': 'Change Free 기간 연장 신청서입니다.',
+    '청구스케쥴': '회차별 대여료 청구 일정입니다. 첫 회 청구일과 금액을 확인해 주세요.', '위약금': '계약기간 중에 해지할 때 내는 중도해지 위약금 기준표입니다.', [CERT_SHEET]: '계약 사실을 확인하는 서류입니다.' };
+  const USED_ITEMS = ['위 차량은 주식회사 에이원렌탈이 보유한 중고차량으로, 신차가 아님을 확인합니다.', '최초등록일 · 주행거리를 고지받았으며, 차량의 외관 · 실내 · 주요 기능 상태를 직접 확인하였습니다.',
+    '차량은 현 상태 그대로 인도되며, 이후 사용기간 동안 발생하는 소모품 · 정비비용은 임차인이 부담합니다. (정비 조건: 자가정비)',
+    '인도 시 차량인수증 · 외부상태 확인서에 기록된 기존 흠집 · 마모는 반납 시 원상회복(감가) 청구 대상에서 제외됩니다. 타이어 · 브레이크패드 · 배터리 등 소모품의 남은 수명은 연식 · 주행거리에 따라 신차와 다를 수 있습니다.',
+    '본 계약은 반납형으로, 계약 종료 시 차량을 임대인이 지정한 장소로 반납합니다.'];
+  ES.used = ES.used || new Set(); ES.gu = ES.gu || new Set(); ES.ad = ES.ad || new Set();
+  const GUAR_ITEMS = () => { const v = V(); return [
+    `본인은 임차인 ${v.custName || ''}님의 자동차 장기대여 계약(${carName(v) || '대여 차량'}${v.term ? ` · ${v.term}개월` : ''}${v.rent ? ` · 월 대여료 ${num(v.rent).toLocaleString('ko-KR')}원` : ''})에 연대보증인으로 서명합니다.`,
+    '임차인이 대여료 · 연체료 · 중도해지 위약금 · 사고 및 차량 손해배상금 등 계약상 금전 채무를 이행하지 않으면, 본인이 임차인과 함께 갚아야 할 책임(연대보증)이 있습니다.',
+    '회사는 임차인에게 먼저 청구하거나 강제집행하지 않고도 본인에게 바로 청구할 수 있습니다.',
+    '보증 책임은 계약기간은 물론 계약이 끝난 뒤 차량 반납 · 정산이 마무리될 때까지 이어지며, 범위는 계약서의 연대보증 조항에 따릅니다.',
+    '서명이 본인의 것임을 확인하기 위해 본인서명사실확인서(주민센터 발급)를 제출합니다.']; };
+  const AD_ITEMS = ['추가운전자는 임대인의 운전자격 확인(여객자동차 운수사업법 제34조의2)과 보험 등록을 마친 날부터 운전할 수 있으며, 등록 전에는 운전할 수 없습니다.',
+    '추가운전자는 계약서 5항 보험 조건의 운전가능연령을 충족해야 합니다. 충족하지 않으면 운전가능연령 변경이 필요하며, 이에 따라 대여료가 달라질 수 있습니다.',
+    '법인사업자 또는 임직원 전용 자동차보험에 가입한 계약은 추가운전자를 등록할 수 없습니다.',
+    '추가운전자의 운전으로 발생한 사고 · 과태료 · 손해 및 계약상 의무는 임차인이 함께 책임집니다.',
+    '추가운전자는 위 개인정보(성명 · 생년월일 · 운전면허번호 · 연락처 · 주소)를 운전자격 확인 · 보험 등록 · 계약 관리 목적으로 임대인이 수집 · 이용하고, 보험사에 제공하는 데 동의합니다. 보유기간: 계약 종료 후 관계 법령에서 정한 기간.'];
+  const PARTS = [...Array(18).keys()].map(i => String(i + 1)).concat('ABCDEFGHIJKLMNOPQ'.split(''));
+  const DMG = ['스크래치', '찍힘', '도장 불량', '파손', '오염 · 얼룩', '부품 · 지급품 누락', '작동 이상', '기타'];
+  ES.photos = ES.photos || [];
+  function mkSteps() {
+    if (ADDK()) { const ai = addIdx(); STEPS = [{ k: 'adinfo', title: '추가운전자 등록 정보', pis: [ai] }, { k: 'adchk', title: '확인 및 동의', pis: [ai] }]; return; }
+    const L = LAYOUT[TYPE], pis = pagesNow(), by = {};
+    pis.forEach(pi => (by[L.pages[pi].sheet] = by[L.pages[pi].sheet] || []).push(pi));
+    STEPS = []; const used = new Set(['표지', CGUIDE_SHEET, '계약서', '인수증']);
+    if (RCPT()) STEPS.push({ k: 'rinfo', title: '차량 · 인수 정보', pis: by['인수증'] || [] });
+    else { const ct = by['계약서'] || [];
+      STEPS.push({ k: 'cust', title: '계약자 정보', pis: ct }, { k: 'car', title: '대여 차량', pis: ct }, { k: 'cond', title: '대여 조건', pis: ct }, { k: 'pay', title: '대여료 결제', pis: by['자동결제신청'] || ct }, { k: 'ins', title: '보험', pis: ct }, { k: 'mnt', title: '정비 · 차량 관리', pis: ct });
+      if (by[USED_SHEET]) { STEPS.push({ k: 'used', title: '중고차량 상태 확인', pis: by[USED_SHEET] }); used.add(USED_SHEET); } }
+    const cs = {};
+    for (const pi of pis) { const sh = L.pages[pi].sheet, t = CONS_SHEETS[sh]; if (!t || !groups(pi, base).length) continue;
+      if (sh === '계약서') { for (const [pt, tt] of [['bb', '블랙박스 동의'], ['fms', 'FMS 특약 동의']]) { const kk = t + pt; if (!cs[kk]) { cs[kk] = { k: 'cons', title: tt, part: pt, pis: [] }; STEPS.push(cs[kk]); } cs[kk].pis.push(pi); } used.add(sh); continue; }
+      if (!cs[t]) { cs[t] = { k: 'cons', title: t, pis: [] }; STEPS.push(cs[t]); } cs[t].pis.push(pi); used.add(sh); }
+    if (!RCPT() && by['약관']) { STEPS.push({ k: 'terms', title: '자동차 장기대여 약관', pis: by['약관'] }); used.add('약관'); }
+    if (RCPT() && by['인수증별첨']) { STEPS.push({ k: 'damage', title: '외관 손상 확인', pis: by['인수증별첨'] }); used.add('인수증별첨'); }
+    const rest = Object.keys(by).filter(sh => !used.has(sh));
+    if (rest.length) STEPS.push({ k: 'docs', title: '그 밖의 서류', pis: rest.flatMap(sh => by[sh]), docs: rest.map(sh => ({ sh, title: TITLE[sh] || sh, pis: by[sh] })) });
+    if (!RCPT() && signers().g && !(isChain() && ES.who !== 'g')) { const ci = STEPS.findIndex(st => st.k === 'cond'); STEPS.splice(ci + 1, 0, { k: 'guar', title: '연대보증 내용 확인', pis: by['계약서'] || [] }); }
+    if (!RCPT() && !ADDK()) { const v0 = V(), ci0 = STEPS.findIndex(st => st.k === 'cust'); if (ci0 >= 0) { const ins = []; if (filledV(v0.gName)) ins.push({ k: 'gcust', title: '연대보증인 정보', pis: STEPS[ci0].pis }); if (filledV(v0.adName)) ins.push({ k: 'dcust', title: '추가운전자 정보', pis: STEPS[ci0].pis }); STEPS.splice(ci0 + 1, 0, ...ins); } }
+    if (!RCPT() && signers().d && !(isChain() && ES.who !== 'd')) { const di = STEPS.findIndex(st => st.k === 'docs'); STEPS.splice(di < 0 ? STEPS.length : di, 0, { k: 'adchk', title: '추가운전자 등록 확인', pis: by[ADD_SHEET] || [] }); }
+    if (isChain() && ES.who !== 'c') {   // 연대보증인 · 추가운전자는 자기와 관련된 것만
+      const keep = ES.who === 'g' ? ['cust', 'gcust', 'car', 'cond', 'guar', 'terms'] : ['cust', 'dcust', 'car', 'ins', 'adchk', 'docs'];
+      STEPS = STEPS.filter(st => keep.includes(st.k) || (st.k === 'cons' && stepGroups(st).length));
+      STEPS.forEach(st => { if (st.k === 'docs') { st.docs = st.docs.filter(d => d.sh === ADD_SHEET); st.pis = st.docs.flatMap(d => d.pis); } });
+      STEPS = STEPS.filter(st => st.k !== 'docs' || st.docs.length);
+    }
+    STEPS = STEPS.filter(st => !st.part || stepGroups(st).length);
+  }
+  const gRole = g => { if (g.chan) return 'c'; try { const it = itemText(g, current().book), t = it ? (it.title || '') + ' ' + (it.only || '') : ''; return /\(연대보증인\)/.test(t) ? 'g' : /\(추가운전자\)/.test(t) ? 'd' : 'c'; } catch (e) { return 'c'; } };
+  const isOpt = (g, book) => { if (g.multi) return true; const it = itemText(g, book); return !!(it && /선택/.test([it.title, it.only, it.text].filter(Boolean).join(' ').slice(0, 80))); };
+  const rowOf = g => { const c = g.m[0].c; return c.anchor ? c.anchor[2] : -1; };
+  const chanPair = (g, gs) => gs.find(h => !h.chan && h.pi === g.pi && rowOf(h) === rowOf(g) - 1);
+  const POS = x => !/미동의|비동의|하지 않음|아니오/.test(x.c.caption || '') && /동의|^예$|이상없음|손상 없음/.test(x.c.caption || '');
+  function chanMiss(st) { const gs = stepGroups(st); return gs.some(g => g.chan && (p => p && p.m.some(x => POS(x) && ES.checks.has(x.i)))(chanPair(g, gs)) && !g.m.some(x => ES.checks.has(x.i))); }
+  function reqNo(st) { const book = current().book; for (const g of stepGroups(st)) if (g.no && !isOpt(g, book)) { const it = itemText(g, book); return ((it && (it.title || it.only || it.text)) || '동의 항목').split('\n')[0].slice(0, 40); } return ''; }
+  const isFmsG = g => { try { const it = itemText(g, current().book), t = it ? [it.title, it.only, it.text].filter(Boolean).join(' ') : ''; return /^\s*(\[[^\]]*\]\s*)?제\s*\d+\s*조/.test(t) || (/FMS|단말기|운행통제/i.test(t) && !/블랙박스/.test(t.slice(0, 40))); } catch (e) { return false; } };
+  const stepGroups = st => st.k === 'cons' ? st.pis.flatMap(pi => groups(pi, base).map(g => ({ ...g, pi }))).filter(g => { if (st.part && (st.part === 'fms') !== isFmsG(g)) return false; const r = gRole(g); return isChain() ? r === ES.who : r === 'c' || !!signers()[r]; }) : [];
+  const kv = rows => `<div class="kv">${rows.filter(r => r && r[1] != null && String(r[1]).trim() !== '').map(([a, b]) => `<div><span>${esc2(a)}</span><b>${esc2(b)}</b></div>`).join('')}</div>`;
+  const sec = (t, rows) => rows.some(r => r && r[1] != null && String(r[1]).trim() !== '') ? `<h3 class="sh">${esc2(t)}</h3>${kv(rows)}` : '';
+  const won = x => (x === '' || x == null) ? '' : num(x).toLocaleString('ko-KR') + '원';
+  // 0) 시작
+  function scrStart() {
+    const v = V(); base = _cur().checks; mkSteps();
+    ov.innerHTML = `<div class="in">${ES.cust ? '' : '<button class="x" id="esX">닫기</button>'}<h2>전자서명 ${DOC()}</h2>${ES.cust && ES.remote ? `<p style="background:#f3f6ff;border-radius:8px;padding:8px 10px">담당 영업사원 <b>${esc2(ES.remote.staff || '')}</b>${ES.remote.phone ? ` · ${esc2(ES.remote.phone)}` : ''} 님이 보낸 ${DOC()}입니다. 궁금한 점은 담당자에게 전화해 주세요.</p>` : ''}
+      ${isChain() && ES.who !== 'c' ? `<p><b>${esc2(nameOf(ES.who) || '')}</b>님, <b>${esc2(v.custName || '')}</b>님(임차인)의 장기렌트 계약 · ${esc2(carName(v) || '')}에 <b>${ROLE[ES.who]}</b>${ES.who === 'g' ? '으로' : '로'} 서명해 주세요. 임차인은 이미 확인 · 서명을 마쳤습니다.</p>` : `<p>${esc2(v.custName || '')} 고객님 · ${esc2(carName(v) || '')}${RCPT() && v.plate ? ' · ' + esc2(v.plate) : ''}</p>`}
+      ${isChain() ? `<p style="font-size:13.5px;color:#555">서명 순서: ${chainOrder().map(w => `${w === ES.who ? '<b>' : ''}${ROLE[w]} ${esc2(nameOf(w) || '')}${ES.sig[w] && w !== ES.who ? ' ✓' : ''}${w === ES.who ? '</b>' : ''}`).join(' → ')}</p>` : ''}
+      <p>${DOC()} 내용을 항목별로 <b>${STEPS.length}단계</b>로 나누어 보여 드립니다. 단계마다 내용을 읽고 확인 · 동의한 뒤 다음으로 넘어갑니다. 마지막에 <b>서명</b>하면 <b>완성된 ${DOC()} PDF</b>가 저장됩니다.</p>
+      <ol style="margin:8px 0 0;padding-left:22px;line-height:1.9;color:#333">${STEPS.map(st => `<li>${esc2(st.title)}${stepGroups(st).length ? ` <span style="color:#d93025;font-size:13px">· 동의 ${stepGroups(st).length}건</span>` : ''}</li>`).join('')}<li><b>서명</b></li><li><b>서명 완료 · PDF 저장</b></li></ol>
+      <div class="tip" id="esTip"></div></div>` + bar(`<button type="button" class="btn" id="esNext">시작하기 ▶</button>`);
+    if ($('esX')) $('esX').onclick = () => { reset(); ES.kind = ''; close(); paintBox(); };
+    $('esNext').onclick = () => scrStep(0);
+  }
+  function snippet(pi, g, cvs) {   // 동의 항목이 있는 줄을 잘라 보여 주기
+    const L = LAYOUT[TYPE], pg = L.pages[pi], T = tf(pg), src = cvs[pi]; if (!src) return null;
+    const k = src.width / pg.w, y0 = Math.max(0, T.Y(g.y - 70) * k), y1 = Math.min(src.height, T.Y(g.y + 34) * k), x0 = T.X(40) * k, x1 = T.X(pg.w - 40) * k;
+    const c = document.createElement('canvas'); c.width = x1 - x0; c.height = y1 - y0; c.getContext('2d').drawImage(src, x0, y0, x1 - x0, y1 - y0, 0, 0, x1 - x0, y1 - y0); c.style.cssText = 'width:100%;height:auto;display:block;border-bottom:1px solid #eee'; return c;
+  }
+  const CAPS = /^(□\s*)?(동의|미동의|비동의|동의함|동의하지\s*않음|예|아니오|이상없음\s*확인|손상\s*없음|문자·알림톡|전화|이메일)$/;
+  const ROLEW = /^(임차인|연대보증인|추가운전자|임차인\(계약자\)|계약자)$/;
+  function itemText(g, book) {   // 동의 항목 글 (서류 원문 그대로 · 엑셀 칸 기준)
+    const L = LAYOUT[TYPE], c0 = g.m[0].c, sh = L.pages[c0.page].sheet, r = (c0.anchor ? c0.anchor[2] : -2) + 1; if (r < 1) return null;
+    const cols = 'ABCDEFGHIJKLMNOP'.split('');
+    const rowTx = rr => cols.map(c => { let v = ''; try { v = book.value(sh, c + rr); } catch (e) {} return v == null ? '' : String(v).trim(); })
+      .filter(v => v && !v.startsWith('▶') && !CAPS.test(v) && !/^[\d,.\s%]*$/.test(v));
+    let cur = rowTx(r), role = cur.find(v => ROLEW.test(v)) || ''; cur = cur.filter(v => v !== role);
+    let up = r - 1, guard = 0; while (!cur.some(v => v.length > 6) && up > 0 && guard++ < 3) { const t = rowTx(up--).filter(v => !ROLEW.test(v)); if (t.length) cur = t.concat(cur); }
+    if (!cur.length) return null;
+    let tag = ''; for (let rr = r; rr >= Math.max(1, r - 2) && !tag; rr--) for (const c of cols) { let v = ''; try { v = String(book.value(sh, c + rr) ?? ''); } catch (e) {} const m = v.match(/^▶\s*\[(필수|선택)\]/); if (m) { tag = m[1]; break; } }
+    const short = cur.find(v => v.length <= 12 && !/[?.]$/.test(v)), long = cur.filter(v => v !== short).join('\n');
+    return { title: [tag && `[${tag}]`, long ? short : '', role && `(${role})`].filter(Boolean).join(' ') || (long ? '' : short), text: long || (role ? short : ''), only: !long && !role ? short : '' };
+  }
+  function chips(n) {
+    return `<div class="chips2">${STEPS.map((st, i) => `<button type="button" data-st="${i}" class="${i === n ? 'on' : SEEN.has(i) ? 'ok' : ''}">${i + 1}. ${esc2(st.title)}</button>`).join('')}<button type="button" data-st="sign" class="${n === 'sign' ? 'on' : ''}">서명</button></div>`;
+  }
+  function wireChips(n) {
+    ov.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { const t = b.dataset.st;
+      if (t === 'sign') { if (STEPS.every((_, i) => SEEN.has(i))) scrSign(); else $('esTip').textContent = '모든 단계를 확인해야 서명할 수 있습니다.'; return; }
+      const i = +t; if (i <= (typeof n === 'number' ? n : STEPS.length) || [...Array(i).keys()].every(j => SEEN.has(j))) scrStep(i); else $('esTip').textContent = '앞 단계를 먼저 확인해 주세요.'; });
+    const on = ov.querySelector('.chips2 .on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+  }
+  const kOf = pg => Math.min(1.2, Math.max(0.6, (ov.clientWidth - 28) * (window.devicePixelRatio || 1) / pg.w * (ZOOM ? 2 : 1)));
+  async function pageCanvas(pi, k) { const pg = LAYOUT[TYPE].pages[pi], cv = document.createElement('canvas'), { book, checks } = current(); await renderPage(TYPE, pi, cv, k || kOf(pg), book, checks); return cv; }
+  async function showPages(el, pis, pen) {   // 서류 원문 (쪽 이미지) · pen: 손으로 표시
+    el.innerHTML = ''; const L = LAYOUT[TYPE];
+    for (const pi of pis) {
+      const pg = L.pages[pi], w = document.createElement('div'); w.style.cssText = 'overflow:auto;margin:6px 0'; const cv = await pageCanvas(pi); cv.className = 'pg'; if (ZOOM) cv.style.width = '200%'; w.appendChild(cv); el.appendChild(w);
+      if (!pen) continue;
+      const toBase = e => { const r = cv.getBoundingClientRect(), T = tf(pg), k = cv.width / pg.w, px = (e.clientX - r.left) / r.width * cv.width / k, py = (e.clientY - r.top) / r.height * cv.height / k; return [T.f ? (px - T.f.tx) / T.f.sx : px, T.f ? (py - T.f.ty) / T.f.sy : py]; };
+      cv.style.touchAction = 'none'; let s2 = null;
+      cv.onpointerdown = e => { s2 = [toBase(e)]; (ES.ink[pi] = ES.ink[pi] || []).push(s2); cv.setPointerCapture(e.pointerId); e.preventDefault(); };
+      cv.onpointermove = e => { if (!s2) return; const q = toBase(e), p0 = s2[s2.length - 1]; s2.push(q); const c2 = cv.getContext('2d'), T = tf(pg), k = cv.width / pg.w; c2.save(); c2.strokeStyle = '#0b1f66'; c2.lineWidth = 2.6 * T.S * k; c2.lineCap = 'round'; c2.beginPath(); c2.moveTo(T.X(p0[0]) * k, T.Y(p0[1]) * k); c2.lineTo(T.X(q[0]) * k, T.Y(q[1]) * k); c2.stroke(); c2.restore(); e.preventDefault(); };
+      cv.onpointerup = cv.onpointercancel = () => { s2 = null; };
+    }
+  }
+  // 동의 항목 (글자로 크게)
+  const OPEN = new Set();
+  // 한눈에 보기: 특약 · 계약 주요 내용 한 줄 요약 (원문은 아래에 그대로 · PDF에는 원문만)
+  const g1 = (t, re, d) => { const m = String(t).match(re); return m ? m[1] : d; };
+  const SUMM = [
+    [/^\s*제\s*1\s*조\s*\(정보수집\)/, t => 'FMS 단말기를 달아 차량 위치 · 운행 정보를 수집하며, 반납과 정산이 모두 끝날 때까지 보관합니다.'],
+    [/^\s*제\s*2\s*조\s*\(운행통제/, t => `대여료를 ${g1(t, /\[?(\d+)일\]?\s*이상 연체하거나/, '2')}일 연체하면 미리 알린 뒤 정차 중 시동이 제한되고, ${g1(t, /\[?(\d+)일\]?\s*이상 연체한 경우/, '5')}일 연체하면 계약이 자동 해지되어 차량을 강제로 회수합니다. 회수 비용은 고객 부담입니다.`],
+    [/^\s*제\s*3\s*조\s*\(면책\)/, t => '정당한 운행 통제 · 차량 회수로 생긴 손해는 회사가 책임지지 않으며, 대여료 감면 · 반환이나 민사 · 형사상 책임을 물을 수 없습니다.'],
+    [/^\s*제\s*4\s*조\s*\(관리책임/, t => '운행이 통제된 동안에도 차량 관리 책임은 고객에게 있고, 그 기간의 과태료 · 파손 · 도난 · 배터리 방전 비용은 고객 부담입니다.'],
+    [/^\s*제\s*5\s*조\s*\(단말기/, t => 'FMS 단말기를 떼거나 전원 · 통신을 끊으면 운행 통제 · 계약 해지될 수 있고, 재설치 · 수리비는 고객 부담입니다.'],
+    [/^차량계약$/, t => '출고 전에 세금 · 차량 가격이 바뀌면 월 대여료가 달라질 수 있고, 원하지 않으면 계약을 철회할 수 있습니다.'],
+    [/^중도해지수수료$/, t => `계약기간 중 차량을 반납하면 남은 대여료에 수수료율(${g1(t, /수수료율:\s*([\d.]+%)/, '')})을 곱한 중도해지수수료를 냅니다.`],
+    [/^초과운행부담금$/, t => { const a = g1(t, /이하\s*1km\s*당\s*([\d,]+원)/, ''), b = g1(t, /초과\s*1km\s*당\s*([\d,]+원)/, ''); return `약정 주행거리를 넘겨 달리면 넘은 거리만큼 1km당 ${a && b ? `${a}(1만km 이하) · ${b}(1만km 초과)` : '정해진 요금'}을 냅니다.`; }],
+    [/^보험조건/, t => '계약서에 정한 운전자가 아닌 사람이 운전하다 사고가 나면 보험 처리가 되지 않고, 사고 비용 전액을 고객이 냅니다.'],
+    [/^사고처리$/, t => '사고가 나면 회사 양식의 사고경위서를 내야 하고, 회사에 불리한 합의를 상대방과 마음대로 하면 안 됩니다. 어기면 생긴 손해를 배상합니다.'],
+    [/^반환지연$/, t => '계약이 끝난 뒤 늦게 반납하면 위약금과 별도로 늦은 기간의 대여료를 내고, 그동안 난 사고는 고객이 책임집니다.'],
+    [/^계약해지$/, t => `고객 잘못으로 수리비가 차량 장부가액의 ${g1(t, /장부가액의\s*([\d.]+%)/, '80%')}를 넘거나, 과실 50% 이상 사고와 단독 사고가 합쳐 3회 이상이면 계약이 해지되고 차량을 돌려받습니다.`],
+    [/^차량반환$/, t => '계약이 끝나면 처음 받은 상태(판금 · 도장이 필요 없는 상태, 차 키 전부)로 회사가 정한 곳에 반납합니다.'],
+    [/^대여료\s*연체$/, t => `대여료 · 보증금을 ${g1(t, /(\d+)일\s*연체\s*시\s*시동/, '2')}일 연체하면 시동이 제한되고, ${g1(t, /(\d+)일\s*연체\s*시\s*계약/, '5')}일 연체하면 계약이 자동 해지됩니다. 이로 인한 손해는 고객 책임입니다.`],
+    [/^미납\s*통행료/, t => `미납 통행료 · 과태료 · 주차료 등이 회사로 오면 건당 ${g1(t, /건당\s*([\d,]+원)/, '')} 처리수수료를 청구하며, 늦게 내서 독촉 · 압류 등이 생기면 비용을 더 청구할 수 있습니다.`],
+  ];
+  function summOf(title, text) { const tt = String(title || String(text || '').trim().split('\n')[0]).trim(), tx = String(text || '').trim();
+    for (const [re, f] of SUMM) if (re.test(re.source.startsWith('^\\s*제') ? tx : tt)) return f(tx); return ''; }
+  // 블랙박스 동의: 제목 + 첫 문장만 보이고 나머지는 펼쳐 보기
+  const BBH = { '①': '블랙박스 장착 안내 · 사고 영상 제공', '②': '블랙박스 영상정보 수집 · 이용', '③': '위치정보 수집 · 이용 (블랙박스 · 내비게이션)' };
+  function BBOX(t) { const m = String(t).match(/^\s*([①②③])\s*([\s\S]*)$/); if (!m || !/블랙박스/.test(t.slice(0, 40))) return null;
+    const body = m[2], i = body.search(/(다\.)(\s|$)/), lead = i < 0 ? body : body.slice(0, i + 2), rest = i < 0 ? '' : body.slice(i + 2).trim();
+    return { h: BBH[m[1]] || '블랙박스', lead, rest }; }
+  // 약관·특약 글: 원문은 그대로 두고 읽기 쉽게만 (①②③ 줄 나눔 · 핵심 숫자와 책임 문구 강조)
+  function fmtLegal(t) {
+    let h = esc2(String(t)).replace(/^\s*(제\s*\d+\s*조\s*\([^)]*\))\s*/, '<b>$1</b>').replace(/\s+(?=[②③④⑤⑥])/g, '\n').replace(/\s+(?=- )/g, '\n');
+    // (강조 표시 없음)
+    return h; }
+  async function consList(el, st) {
+    const gs = stepGroups(st), book = current().book; el.innerHTML = ''; if (!gs.length) return;
+    const cvs = {};
+    const multi = gs.filter(g => g.multi && g.m.length === 1 && /이상없음/.test(g.m[0].c.caption || ''));
+    if (multi.length > 1) { const all = document.createElement('button'); all.type = 'button'; all.className = 'btn ghost'; all.style.cssText = 'margin:6px 0;width:100%';
+      all.textContent = '✓ 점검 항목 모두 이상없음'; all.onclick = () => { multi.forEach(g => { if (ES.iss && Object.prototype.hasOwnProperty.call(ES.iss, g.m[0].i)) return; ES.checks.add(g.m[0].i); }); consList(el, st); }; el.appendChild(all); }
+    // 개인(신용)정보 동의서: 같은 질문이 반복되지 않게 '사항(①②③…)'별로 묶어 내용과 함께 한 번만 묻기
+    const PRIV = new Set(['신용정보동의', '개인정보동의']), secOf = {}, secs = [];
+    const cell = (sh, c, r) => { try { const v = book.value(sh, c + r); return v == null ? '' : String(v).trim(); } catch (e) { return ''; } };
+    for (const g of gs) {
+      const sh = LAYOUT[TYPE].pages[g.pi].sheet; if (!PRIV.has(sh) || g.m.length !== 2) continue;
+      const c0 = g.m[0].c, r = (c0.anchor ? c0.anchor[2] : -2) + 1; if (r < 1) continue;
+      let hr = 0, sub = 0; for (let rr = r - 1; rr > 0 && !hr; rr--) { const t = cell(sh, 'B', rr); if (/^[①②③④⑤⑥]/.test(t)) hr = rr; else if (!sub && /^\(\d\)/.test(t)) sub = rr; }
+      if (!hr) continue;
+      const role = (cell(sh, 'H', r) || '').replace(/\s/g, ''), key = `${sh}|${sub || hr}|${role}`;
+      if (!secOf[key]) { const top = sub || hr, lines = [];
+        for (let rr = top + 1; rr < r; rr++) { const B = cell(sh, 'B', rr), C = cell(sh, 'C', rr), D = cell(sh, 'D', rr), E = cell(sh, 'E', rr), Gc = cell(sh, 'G', rr), H = cell(sh, 'H', rr);
+          if (/\?$/.test(C) || (!B && !C && !D)) continue; if (/^[①②③④⑤⑥]|^\(\d\)/.test(B)) continue;
+          if (/^▌/.test(B)) { lines.push(['', B.replace(/^▌\s*/, '')]); continue; }
+          if (B === '제공받는 자' && D) continue;
+          if (D && H && !C) lines.push([B, `${D} · 제공 항목: ${H}`]); else if (B) lines.push([B, [C, E, Gc].filter(Boolean).join(' / ')]); else if (C) lines.push(['', [C, E, Gc].filter(Boolean).join(' / ')]); }
+        secOf[key] = { sh, title: (sub ? cell(sh, 'B', hr).replace(/^[①②③④⑤⑥]\s*/, '') + ' — ' + cell(sh, 'B', sub) : cell(sh, 'B', hr).replace(/^[①②③④⑤⑥]\s*/, '')), role, lines, qs: [], gs: [], opt: /선택/.test(cell(sh, 'B', hr)) };
+        secs.push(secOf[key]); }
+      secOf[key].gs.push(g); secOf[key].qs.push(cell(sh, 'C', r) || cell(sh, 'B', r)); g._sec = secOf[key];
+    }
+    for (const g of gs) if (g.chan) { const p = chanPair(g, gs); if (p && p._sec) { p._sec.chan = g; g._sec = p._sec; } }
+    const pickChan = (g, on) => { g.m.forEach(x => on ? ES.checks.add(x.i) : ES.checks.delete(x.i)); };
+    if (secs.length) {
+      let curSh = '';
+      for (const sc of secs) {
+        if (sc.sh !== curSh) { curSh = sc.sh; const h = document.createElement('h3'); h.className = 'sh'; h.textContent = TITLE[sc.sh] || sc.sh; el.appendChild(h); }
+        const ans = sc.gs.every(g => g.m.some(x => ES.checks.has(x.i))) ? (sc.gs.some(g => g.no) ? 'no' : 'yes') : '';
+        const card = document.createElement('div'); card.className = 'ci' + (ans ? '' : ' need');
+        if (sc.opt) { const t2 = document.createElement('div'); t2.className = 'opt'; t2.textContent = '선택 항목 · 동의하지 않아도 계약할 수 있습니다'; card.appendChild(t2); }
+        const d = document.createElement('div'); d.className = 'tx';
+        d.innerHTML = `<b>${esc2(sc.title.replace(/\[(필수|선택)\]\s*/, ''))}${sc.role && sc.role !== '임차인' ? ` (${esc2(sc.role)})` : ''}</b>` + (sc.lines.length ? `<details class="more"${OPEN.has(sc.sh + sc.title + sc.role) ? ' open' : ''}><summary><i class="o">자세한 내용 보기 ▾</i><i class="c">내용 접기 ▴</i></summary><div class="kvs">${sc.lines.map(([k, v]) => k ? `<div><span>${esc2(k)}</span><p>${esc2(v)}</p></div>` : `<div class="kh">${esc2(v)}</div>`).join('')}</div></details>` : '')
+          + `<div class="q">${esc2([...new Set(sc.qs)].map(q => q.replace(/^위\s*/, '').replace(/\s*\(수신 채널 선택\)/, '').replace(/\s*에?\s*동의하십니까\??\s*$/, '')).join(', '))}에 동의하십니까?</div>`;
+        card.appendChild(d);
+        { const dt = d.querySelector('details'), key = sc.sh + sc.title + sc.role; if (dt) dt.ontoggle = () => { dt.open ? OPEN.add(key) : OPEN.delete(key); }; }
+        const row = document.createElement('div'); row.className = 'ob';
+        for (const [lab, neg] of [['동의함', false], ['동의하지 않음', true]]) {
+          const b = document.createElement('button'); b.type = 'button'; const on = ans === (neg ? 'no' : 'yes'); b.textContent = (on ? '✓ ' : '') + lab; b.className = on ? (neg ? 'no' : 'yes') : '';
+          b.onclick = () => { for (const g of sc.gs) { g.m.forEach(y => ES.checks.delete(y.i)); const x = g.m.find(y => /미동의|비동의|하지 않음/.test(y.c.caption || '') === neg); if (x) ES.checks.add(x.i); }
+            if (sc.chan) { const p = chanPair(sc.chan, gs); if (neg) pickChan(sc.chan, false); else if (p && sc.gs.includes(p) && !sc.chan.m.some(x => ES.checks.has(x.i))) pickChan(sc.chan, true); }
+            consList(el, st); };
+          row.appendChild(b); }
+        card.appendChild(row);
+        if (sc.chan) { const p = chanPair(sc.chan, gs), agreed = p && p.m.some(x => POS(x) && ES.checks.has(x.i));
+          const cr = document.createElement('div'); cr.className = 'ob ch'; const lb = document.createElement('span'); lb.textContent = '광고 수신 채널'; cr.appendChild(lb);
+          sc.chan.m.forEach(x => { const on = ES.checks.has(x.i), b = document.createElement('button'); b.type = 'button'; b.disabled = !agreed; b.textContent = (on ? '✓ ' : '') + x.c.caption; b.className = on ? 'yes' : '';
+            b.onclick = () => { on ? ES.checks.delete(x.i) : ES.checks.add(x.i); consList(el, st); }; cr.appendChild(b); });
+          card.appendChild(cr);
+          if (agreed && !sc.chan.m.some(x => ES.checks.has(x.i))) { const w3 = document.createElement('div'); w3.className = 'warn'; w3.textContent = '광고를 받을 채널을 하나 이상 골라 주세요.'; card.appendChild(w3); card.classList.add('need'); } }
+        if (ans === 'no' && !sc.opt) { const w2 = document.createElement('div'); w2.className = 'warn'; w2.textContent = '필수 항목입니다. 동의하지 않으면 계약할 수 없습니다.'; card.appendChild(w2); card.classList.add('need'); }
+        el.appendChild(card);
+      }
+    }
+    for (const [j, g] of gs.entries()) {
+      if (g._sec) continue;
+      const card = document.createElement('div'); card.className = 'ci' + (g.ok ? '' : ' need');
+      const it = itemText(g, book);
+      if (it) { const d = document.createElement('div'); d.className = 'tx'; const ttl = it.title || it.only; if (ttl) { const b2 = document.createElement('b'); b2.textContent = ttl; d.appendChild(b2); } if (it.text) { const bb = BBOX(it.text);
+          if (bb) { const t3 = document.createElement('b'); t3.textContent = bb.h; d.insertBefore(t3, d.firstChild); const sp = document.createElement('div'); sp.innerHTML = fmtLegal(bb.lead); d.appendChild(sp);
+            if (bb.rest) { const key = 'bb' + bb.h, dt = document.createElement('details'); dt.className = 'more'; dt.open = OPEN.has(key); dt.innerHTML = `<summary><i class="o">자세한 내용 보기 ▾</i><i class="c">내용 접기 ▴</i></summary><div class="kvs lg">${fmtLegal(bb.rest)}</div>`; dt.ontoggle = () => { dt.open ? OPEN.add(key) : OPEN.delete(key); }; d.appendChild(dt); } }
+          else { const sm = summOf(it.title || it.only, it.text); let otx = it.text; const hm = sm && String(otx).match(/^\s*(제\s*\d+\s*조\s*\([^)]*\))\s*/);
+            if (hm) { const t4 = document.createElement('b'); t4.textContent = 'FMS ' + hm[1].replace(/^제\s*\d+\s*조\s*\(\s*/, '').replace(/\s*\)\s*$/, ''); d.appendChild(t4); otx = String(otx).slice(hm[0].length); }
+            if (sm) { const sd = document.createElement('div'); sd.className = 'sum'; sd.innerHTML = fmtLegal(sm); d.appendChild(sd);
+              const key = 'or' + it.text.slice(0, 40), dt = document.createElement('details'); dt.className = 'more'; dt.open = OPEN.has(key);
+              dt.innerHTML = `<summary><i class="o">자세한 내용 보기 ▾</i><i class="c">내용 접기 ▴</i></summary><div class="kvs lg">${fmtLegal(otx)}</div>`; dt.ontoggle = () => { dt.open ? OPEN.add(key) : OPEN.delete(key); }; d.appendChild(dt); }
+            else { const sp = document.createElement('div'); if (sm) sp.className = 'otx'; sp.innerHTML = fmtLegal(otx); d.appendChild(sp); } } }
+        card.appendChild(d); }
+      else { if (!cvs[g.pi]) cvs[g.pi] = await pageCanvas(g.pi, 1); const sn = snippet(g.pi, g, cvs); if (sn) card.appendChild(sn); }
+      const row = document.createElement('div'); row.className = 'ob';
+      const lb = document.createElement('span'); lb.textContent = `${j + 1}. ${g.multi ? (/이상없음/.test(g.m[0].c.caption || '') ? '이상이 없으면 체크' : '해당되면 선택') : '동의 여부'}`; row.appendChild(lb);
+      const itx = it ? [it.title, it.only, it.text].filter(Boolean).join(' ') : '', fms = /FMS|단말기|운행통제/i.test(itx) || (LAYOUT[TYPE].pages[g.pi].sheet === '계약서' && /^\s*(\[[^\]]*\]\s*)?제\s*\d+\s*조/.test(itx));   // FMS 특약은 필수 · 미동의 버튼 없음
+      if (g.insp) { ES.iss = ES.iss || {}; const i0 = g.m[0].i, okOn = ES.checks.has(i0), bad = Object.prototype.hasOwnProperty.call(ES.iss, i0);
+        lb.textContent = `${j + 1}. 점검 결과`;
+        const b1 = document.createElement('button'); b1.type = 'button'; b1.textContent = (okOn ? '✓ ' : '') + '이상 없음'; b1.className = okOn ? 'yes' : ''; b1.onclick = () => { ES.checks.add(i0); delete ES.iss[i0]; consList(el, st); };
+        const b2 = document.createElement('button'); b2.type = 'button'; b2.textContent = (bad ? '✓ ' : '') + '이상 있음'; b2.className = bad ? 'no' : ''; b2.onclick = () => { ES.checks.delete(i0); if (!bad) ES.iss[i0] = ''; consList(el, st); };
+        b1.onclick = () => { ES.checks.add(i0); delete ES.iss[i0]; ES.photos = (ES.photos || []).filter(p => p.item !== i0); consList(el, st); };
+        row.appendChild(b1); row.appendChild(b2); card.appendChild(row);
+        if (bad) { const ta = document.createElement('textarea'); ta.className = 'issx'; ta.placeholder = '어떤 이상이 있는지 적어 주세요 (예: 뒷좌석 시트 얼룩, 충전케이블 없음)'; ta.value = ES.iss[i0] || ''; ta.oninput = () => { ES.iss[i0] = ta.value; card.classList.toggle('need', !ta.value.trim()); }; card.appendChild(ta); if (!ta.value.trim()) card.classList.add('need');
+          const lbl = String((it && (it.title || it.only || it.text)) || '').split('\n')[0].trim().slice(0, 40), mine2 = (ES.photos || []).filter(p => p.item === i0);
+          const pw = document.createElement('div'); pw.className = 'iph';
+          pw.innerHTML = mine2.map(p => `<span><img src="${p.url}" alt=""><button type="button" data-x="${ES.photos.indexOf(p)}" aria-label="사진 삭제">×</button></span>`).join('') + `<label class="btn ghost">사진 ${mine2.length ? '더 ' : ''}올리기<input type="file" accept="image/*" capture="environment" multiple hidden></label>`;
+          pw.querySelectorAll('[data-x]').forEach(x => x.onclick = () => { ES.photos.splice(+x.dataset.x, 1); consList(el, st); });
+          pw.querySelector('input').onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return; await addPhotos(fs, { item: i0, label: lbl }); consList(el, st); };
+          card.appendChild(pw); }
+        el.appendChild(card); continue; }
+      g.m.filter(x => !(fms && /미동의|비동의|하지 않음/.test(x.c.caption || ''))).forEach(x => { const on = ES.checks.has(x.i), neg = /미동의|비동의|하지 않음|아니오/.test(x.c.caption || ''), b = document.createElement('button'); b.type = 'button';
+        b.textContent = (on ? '✓ ' : '') + (x.c.caption || '선택'); b.className = on ? (neg ? 'no' : 'yes') : '';
+        b.onclick = () => { if (g.multi) { on ? ES.checks.delete(x.i) : ES.checks.add(x.i); } else { g.m.forEach(y => ES.checks.delete(y.i)); ES.checks.add(x.i); } consList(el, st); };
+        row.appendChild(b); });
+      card.appendChild(row);
+      if (g.no && !isOpt(g, book)) { const w2 = document.createElement('div'); w2.className = 'warn'; w2.textContent = RCPT() ? '필수 확인 항목입니다. 「아니오」이면 인수를 진행할 수 없으니 담당자에게 알려 주세요.' : '필수 항목입니다. 동의하지 않으면 계약할 수 없습니다.'; card.appendChild(w2); card.classList.add('need'); }
+      else if (!g.multi && isOpt(g, book)) { const t2 = document.createElement('div'); t2.className = 'opt'; t2.textContent = '선택 항목 · 동의하지 않아도 계약할 수 있습니다'; card.insertBefore(t2, card.firstChild); }
+      el.appendChild(card);
+    }
+    // 하단: 전체 동의 (선택 항목 포함 · 한 번에)
+    const tgt = gs.filter(g => g.chan || g.m.some(POS));
+    if (tgt.length > 1) {
+      const allOn = tgt.every(g => g.insp && ES.iss && Object.prototype.hasOwnProperty.call(ES.iss, g.m[0].i) ? true : g.chan ? g.m.every(x => ES.checks.has(x.i)) : g.m.some(x => POS(x) && ES.checks.has(x.i)) && !g.no);
+      const w = document.createElement('label'); w.className = 'allag' + (allOn ? ' on' : '');
+      w.innerHTML = `<input type="checkbox"${allOn ? ' checked' : ''}><span><b>${RCPT() ? '위 항목을 모두 확인했습니다' : '위 동의 항목에 모두 동의합니다'}</b><small>${RCPT() ? '모든 항목이 「예 · 이상없음」으로 선택됩니다.' : '선택 항목과 광고 수신 채널까지 모두 「동의」로 선택됩니다. 원하지 않는 선택 항목은 위에서 다시 바꿀 수 있습니다.'}</small></span>`;
+      w.querySelector('input').onchange = e => { const on = e.target.checked;
+        for (const g of tgt) { if (g.chan) { pickChan(g, on); continue; }
+          if (on) { const x = g.m.find(POS); if (g.insp && ES.iss && Object.prototype.hasOwnProperty.call(ES.iss, x.i)) continue; if (!g.multi) g.m.forEach(y => ES.checks.delete(y.i)); ES.checks.add(x.i); }
+          else g.m.forEach(y => ES.checks.delete(y.i)); }
+        consList(el, st); };
+      el.appendChild(w);
+    }
+  }
+  // 약관: 2단 원문을 단(열)별로 잘라 휴대폰 폭에 맞게
+  async function termsView(el, pis) {
+    el.innerHTML = ''; const L = LAYOUT[TYPE];
+    for (const pi of pis) { const im = await loadImg(L.pages[pi].img); const W = im.width, H = im.height, s = W / 2481;
+      for (const [x0, x1] of [[60, 1250], [1230, 2420]]) { const top = 215 * s, bot = 3425 * s, c = document.createElement('canvas'); c.width = (x1 - x0) * s; c.height = bot - top;
+        c.getContext('2d').drawImage(im, x0 * s, top, (x1 - x0) * s, bot - top, 0, 0, c.width, c.height); c.className = 'pg'; c.style.marginBottom = '8px'; el.appendChild(c); } }
+  }
+  // 손상 사진
+  const AD_F = [['adName', '성명', 'text', '홍길순'], ['adBirth', '생년월일', 'text', '1990-01-31'], ['adRel', '임차인과의 관계', 'text', '배우자 · 자녀 · 직원 등'], ['adPhone', '휴대폰', 'tel', '010-0000-0000'], ['adLicense', '운전면허번호', 'text', '11-22-333333-44'], ['adFrom', '등록 희망일', 'date', ''], ['adAddr', '주소', 'text', '']];
+  const AD_REQ = ['adName', 'adBirth', 'adRel', 'adPhone', 'adLicense'];
+  const adEdit = () => ADDK() && (!isChain() || ES.who === 'c');
+  const needLic = () => false &&  !RCPT() && (!isChain() || ES.who === 'd');
+  const dmgPh = () => (ES.photos || []).filter(p => p.item == null), allPh = () => [...dmgPh(), ...(ES.photos || []).filter(p => p.item != null)];
+  async function addPhotos(files, extra) {
+    for (const f of files) { try {
+      const url = URL.createObjectURL(f), im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+      const sc = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      const d = c.toDataURL('image/jpeg', 0.82), i2 = new Image(); await new Promise(r => { i2.onload = r; i2.src = d; });
+      ES.photos.push({ url: d, img: i2, part: '', dmg: '', memo: '', at: new Date().toISOString(), ...(extra || {}) });
+    } catch (e) { console.warn(e); } }
+  }
+  function noDmgIdx(st) { const L = LAYOUT[TYPE]; return L.checkboxes.findIndex(c => st.pis.includes(c.page) && /손상\s*없음/.test(c.caption || '')); }
+  function photoList(el, st, redraw) {
+    let no = 0; el.innerHTML = ES.photos.map((p, i) => p.item != null ? '' : `<div class="ph"><img src="${p.url}" alt=""><div class="pf"><b>사진 ${++no}</b>
+      <label>부위 번호<select data-p="${i}" data-f="part"><option value="">선택</option>${PARTS.map(x => `<option${p.part === x ? ' selected' : ''}>${x}</option>`).join('')}<option${p.part === '실내' ? ' selected' : ''}>실내</option><option${p.part === '기타' ? ' selected' : ''}>기타</option></select></label>
+      <label>손상 내용<select data-p="${i}" data-f="dmg"><option value="">선택</option>${DMG.map(x => `<option${p.dmg === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+      <label style="grid-column:1/-1">설명<textarea data-p="${i}" data-f="memo" rows="2" placeholder="예: 앞범퍼 왼쪽 5cm 긁힘 / 뒷좌석 바닥 얼룩">${esc2(p.memo)}</textarea></label>
+      <button type="button" class="btn ghost" data-del="${i}" style="padding:4px 10px;font-size:13px">삭제</button></div></div>`).join('');
+    el.querySelectorAll('[data-p]').forEach(x => x.onchange = x.oninput = () => { ES.photos[+x.dataset.p][x.dataset.f] = x.value; });
+    el.querySelectorAll('[data-del]').forEach(x => x.onclick = () => { ES.photos.splice(+x.dataset.del, 1); photoList(el, st, redraw); redraw(); });
+  }
+  async function scrStep(n) {
+    cur = n; const st = STEPS[n], last = n === STEPS.length - 1, v = V(), cf = TYPE === 'cf';
+    let body = '', seenTx = '위 내용을 확인했고, 사실과 같습니다.';
+    if (st.k === 'cust') { body = sec('계약자', [['성명(상호)', v.custName], ['생년월일', v.custBirth], ['사업자번호', v.bizNo], ['대표자', v.ceo], ['휴대폰', v.phone], ['주소', v.addr], ['운전면허번호', v.license]])
+      + sec('비상연락인', [['성명', v.ec1Name], ['관계', v.ec1Rel], ['휴대폰', v.ec1Phone]]); seenTx = '계약자 정보가 맞습니다.'; }
+    if (st.k === 'gcust') { body = sec('연대보증인', [['성명', v.gName], ['생년월일', v.gBirth], ['관계', v.gRel], ['휴대폰', v.gPhone], ['주소', v.gAddr], ['운전면허번호', v.gLicense]]); seenTx = '연대보증인 정보가 맞습니다.'; }
+    if (st.k === 'dcust') { body = sec('추가운전자', [['성명', v.adName], ['생년월일', v.adBirth], ['관계', v.adRel], ['휴대폰', v.adPhone], ['운전면허번호', v.adLicense]]); seenTx = '추가운전자 정보가 맞습니다.'; }
+    if (st.k === 'car') { body = sec(isUsed() ? '대여 차량 (중고차)' : '대여 차량', [['구분', v.carNew], ['차종', carName(v)], ['계약대수', num(v.qty || 1) > 1 ? `${num(v.qty)}대` : ''], ['색상', [v.extColor, v.intColor].filter(Boolean).join(' / ')], ['옵션', v.options], ['차량가격(옵션·VAT 포함)', won(v.price)], ['보조금', v.subsidy === '적용' ? won(v.subsidyAmt) : '']])
+      + (isUsed() ? sec('중고차 정보', [['차량번호', v.plate], ['차대번호', v.vin], ['최초등록일', v.firstReg], ['계약 시 주행거리', filledV(v.usedKm) ? `${num(v.usedKm).toLocaleString('ko-KR')}km` : ''], ['사고 이력', v.accident], ['만기 처리', v.usedBuy]]) : ''); seenTx = '대여 차량 정보가 맞습니다.'; }
+    if (st.k === 'cond') body = sec('대여 조건', cf ? [['상품', `Change Free ${v.cfTerm || ''}`], ['1기 월 대여료(VAT 포함)', won(v.rent1)], ['2기 월 대여료', won(v.rent2)], ['3기 월 대여료', won(v.rent3)]]
+        : [['계약기간', v.term ? `${v.term}개월` : ''], ['월 대여료(VAT 포함)', won(v.rent)]])
+      + sec('보증금 · 선납금', [['보증금', won(v.deposit) + (v.depMode === '2회 분납' ? ' (2회 분납)' : '')], ...(v.depMode === '2회 분납' ? [['1회차 납부', [filledV(v.dep1) ? won(v.dep1) : '', v.dep1Date || v.dep1When || ''].filter(Boolean).join(' · ')], ['2회차 납부', '잔액 · 2회차 대여료와 함께']] : []), ['선납금', num(v.prepay || 0) ? won(v.prepay) : '없음'], ['연 약정주행거리', v.km ? `${num(v.km).toLocaleString('ko-KR')}km` : '']])
+      + sec('기간', [['인도일', v.delivery || '차량 인도일(인수증 기준)'], ['만료일', v.expiry || '인도일부터 계약기간 종료 전날']]);
+    if (st.k === 'pay') body = sec('대여료 결제', [['결제 방법', '매월 차량 인도일과 같은 날 CMS 자동출금'], ['은행', v.bank], ['계좌번호', v.account], ['예금주', v.holder], ['세금계산서', v.invoice], ['이메일', v.email]]);
+    if (st.k === 'ins') body = sec('보험', [['운전 가능 연령', v.insAge], ['대물배상', v.insPD], ['자기신체사고', v.insPI], ['무보험차상해', v.insUM], ['긴급출동', v.insER], ['자차 면책금(사고 건당 고객 부담)', v.deduct], ['임직원 한정 운전', v.insEmp]])
+      ; if (st.k === 'ins') seenTx = '보험 조건과 사고 시 자기부담금을 확인했습니다.';
+    if (st.k === 'mnt') { body = sec('정비', [['정비 상품', v.product], ['정비 조건', isUsed() ? '자가정비 (소모품 · 정비비용 임차인 부담)' : '']]) + sec('차량 관리', [['위치 관리(GPS)', v.loc], ['주운전자', v.mainDriver], ['운전자 범위', v.insEmp ? `임직원 한정: ${v.insEmp}` : '']]); seenTx = '정비 · 차량 관리 조건을 확인했습니다.'; }
+    if (st.k === 'rinfo') { body = sec('차량', [['고객', v.custName], ['차종', carName(v)], ['차량번호', v.plate], ['차대번호', v.vin], ['색상', [v.extColor, v.intColor].filter(Boolean).join(' / ')], ['인도 장소', v.place]])
+      + `<h3 class="sh">인수 정보 <span style="font-weight:400;font-size:13px;color:#666">(계기판을 보고 적어 주세요)</span></h3><div class="g3">
+        <label>주행거리 (km)<input id="esOdo" inputmode="numeric" value="${esc2(v.odo || '')}"></label><label>주유·충전량 (%)<input id="esChg" inputmode="numeric" value="${esc2(v.charge || '')}"></label><label>인도 시각<input id="esTime" type="time" value="${esc2(v.dTime || '')}"></label></div>`; seenTx = '차량 정보와 인수 정보가 맞습니다.'; }
+    if (st.k === 'cons') seenTx = '위 항목을 모두 읽고 동의 여부를 직접 골랐습니다.';
+    const itemsHtml = (arr, set, key) => arr.map((t, i) => `<div class="ci${set.has(i) ? '' : ' need'}"><div class="tx">${i + 1}. ${esc2(t)}</div><div class="ob"><span>${i + 1}. 확인 여부</span><button type="button" data-${key}="${i}" class="${set.has(i) ? 'yes' : ''}">${set.has(i) ? '✓ 확인' : '확인'}</button></div></div>`).join('');
+    if (st.k === 'guar') { body = `<p style="background:#fdecea;border-radius:8px;padding:10px 12px;color:#7a0010"><b>연대보증은 임차인이 갚지 못한 돈을 대신 갚아야 하는 무거운 책임입니다.</b> 아래 내용을 하나씩 읽고 [확인]을 눌러 주세요.</p>` + itemsHtml(GUAR_ITEMS(), ES.gu, 'gu') + sec('연대보증인', [['성명', v.gName], ['관계', v.gRel], ['휴대폰', v.gPhone]]); seenTx = '연대보증의 내용과 책임을 이해했습니다.'; }
+    if (st.k === 'adinfo') { body = sec('계약 정보', [['임차인(고객명)', v.custName], ['연락처', v.phone], ['차량번호', v.plate], ['차종', carName(v)], ['계약기간', v.delivery && v.expiry ? `${v.delivery} ~ ${v.expiry}` : v.term ? `${v.term}개월` : '']])
+      + (adEdit() ? `<h3 class="sh">추가운전자 정보 입력</h3><p style="font-size:14px;color:#444">등록할 추가운전자의 정보를 직접 입력해 주세요. 추가운전자의 <b>운전면허증 사본</b>은 담당 영업사원에게 따로 보내 주세요.</p><div class="g2 adf">${AD_F.map(([k, l, t, ph]) => `<label>${l}${AD_REQ.includes(k) ? ' <b style="color:#c5221f">*</b>' : ''}<input data-adk="${k}" type="${t || 'text'}" ${t === 'tel' ? 'inputmode="tel"' : ''} placeholder="${ph || ''}" value="${esc2(v[k] || '')}"></label>`).join('')}</div>`
+        : sec('추가운전자', [['성명', v.adName], ['생년월일', v.adBirth], ['임차인과의 관계', v.adRel], ['휴대폰', v.adPhone], ['운전면허번호', v.adLicense], ['등록 희망일', v.adFrom], ['주소', v.adAddr]]))
+      + '<p style="font-size:13.5px;color:#555">운전자 범위는 계약서 5항 보험 조건에 따릅니다.</p>'; seenTx = adEdit() ? '입력한 추가운전자 정보가 맞습니다.' : '등록 정보가 맞습니다.'; }
+    if (st.k === 'adchk') { body = '<p>아래 내용을 하나씩 읽고 [확인]을 눌러 주세요.</p>' + itemsHtml(AD_ITEMS, ES.ad, 'ad')
+      + (needLic() ? `<h3 class="sh">추가운전자 운전면허증 사진</h3><p style="font-size:14px;color:#444">운전면허증 <b>앞면</b>을 찍어 올려 주세요. <b>주민등록번호 뒷자리는 손가락이나 종이로 가리고</b> 찍어 주세요. 사진은 회사 서버에 저장되지 않고 이 신청서 PDF 안에만 들어갑니다.</p><div class="iph" id="esLic"></div>` : ''); seenTx = '추가운전자 등록 조건과 개인정보 수집 · 이용 · 제공에 동의합니다.'; }
+    if (st.k === 'used') { body = `<p>중고차량은 신차와 조건이 다릅니다. 아래 5가지를 하나씩 읽고 <b>[확인]</b>을 눌러 주세요.</p>` + USED_ITEMS.map((t, i) => `<div class="ci${ES.used.has(i) ? '' : ' need'}"><div class="tx">${i + 1}. ${esc2(t)}</div><div class="ob"><span>${i + 1}. 확인 여부</span><button type="button" data-u="${i}" class="${ES.used.has(i) ? 'yes' : ''}">${ES.used.has(i) ? '✓ 확인' : '확인'}</button></div></div>`).join(''); seenTx = '중고차량 상태와 조건을 모두 확인했습니다.'; }
+    if (st.k === 'terms') { body = '<p>약관 원문입니다. 화면을 내려 끝까지 읽어 주세요. 손가락 두 개로 벌리면 크게 볼 수 있습니다.</p><div id="esTerms"></div>'; seenTx = '자동차 장기대여 약관을 모두 읽고 이해했습니다.'; }
+    if (st.k === 'docs') body = st.docs.map((d, i) => `<div class="dc"><b>${esc2(d.title)}</b><p>${esc2(DOCDESC[d.sh] || '')}</p><details data-doc="${i}"><summary>원문 보기 (${d.pis.length}쪽)</summary><div></div></details><label class="ag" style="margin:6px 0 0"><input type="checkbox" data-dck="${i}" ${SEEN.has(n + ':' + i) ? 'checked' : ''}> <span>확인했습니다</span></label></div>`).join('');
+    if (st.k === 'damage') { body = `<p>차량 바깥을 한 바퀴 둘러보고 <b>흠집 · 찍힘 · 파손이 있으면 사진을 찍어 올려</b> 주세요. 부위 번호는 아래 그림의 번호입니다. 점검 항목에 없는 이상(실내 오염 · 냄새 · 부품 누락 등)도 사진을 올리고 부위를 「실내」나 「기타」로 고른 뒤 <b>설명</b>을 적어 주세요. 손상이 없으면 맨 아래 「외관 손상 없음」을 체크합니다.</p>
+      <div id="esDia"></div><label class="btn" style="display:block;text-align:center;margin:10px 0">손상 · 기타 이상 사진 추가<input type="file" id="esPhIn" accept="image/*" capture="environment" multiple hidden></label>
+      <div id="esPh"></div><label class="ag" id="esNoL"><input type="checkbox" id="esNoDmg"> <span>인도받는 차량에 외관 손상이 없습니다.</span></label>`; seenTx = '외관 상태를 직접 확인했고, 표시 · 사진 내용이 인도 시점의 상태입니다.'; }
+    const hasOrig = st.pis.length && !['terms', 'docs', 'damage'].includes(st.k);
+    ov.innerHTML = `<div class="in">${chips(n)}<h2 style="margin-top:4px">${n + 1}/${STEPS.length} · ${esc2(st.title)}</h2>${body}<div id="esCons"></div>
+      ${hasOrig || st.k === 'damage' ? `<details id="esOrig"><summary>서류 원문 보기${st.k === 'damage' ? ' · 그림에 직접 표시' : ''}</summary><p style="font-size:13px">${st.k === 'damage' ? '<button type="button" class="btn ghost" id="esPen" style="padding:4px 10px;font-size:13px">손으로 표시</button> <button type="button" class="btn ghost" id="esUndo" style="padding:4px 10px;font-size:13px">되돌리기</button> ' : ''}<button type="button" class="btn ghost" id="esZoom" style="padding:4px 10px;font-size:13px">${ZOOM ? '화면 맞춤' : '크게 보기'}</button></p><div id="esPgs"></div></details>` : ''}
+      ${st.k === 'docs' ? '' : `<label class="ag" id="esSeenL"><input type="checkbox" id="esSeen" ${SEEN.has(n) ? 'checked' : ''}> <span>${esc2(seenTx)}</span></label>`}
+      <div class="tip" id="esTip"></div></div>`
+      + bar(`<button type="button" class="btn ghost" id="esPrev">◀ 이전</button><button type="button" class="btn" id="esNext">${last ? '서명하러 가기 ▶' : '다음 ▶'}</button>`);
+    ov.scrollTop = 0; wireChips(n);
+    const orig = $('esOrig'); if (orig) orig.ontoggle = () => { if (orig.open && !$('esPgs').childElementCount) showPages($('esPgs'), st.pis, PEN); };
+    if ($('esZoom')) $('esZoom').onclick = async () => { ZOOM = !ZOOM; $('esZoom').textContent = ZOOM ? '화면 맞춤' : '크게 보기'; await showPages($('esPgs'), st.pis, PEN); };
+    if (st.k === 'cons') await consList($('esCons'), st);
+    for (const [key, set] of [['gu', ES.gu], ['ad', ES.ad]]) ov.querySelectorAll(`[data-${key}]`).forEach(b => b.onclick = () => { const i = +b.dataset[key]; set.has(i) ? set.delete(i) : set.add(i); const y = ov.scrollTop; scrStep(n).then(() => { ov.scrollTop = y; }); });
+    if (st.k === 'used') ov.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { const i = +b.dataset.u; ES.used.has(i) ? ES.used.delete(i) : ES.used.add(i); const y = ov.scrollTop; scrStep(n).then(() => { ov.scrollTop = y; }); });
+    if (st.k === 'terms') await termsView($('esTerms'), st.pis);
+    if (st.k === 'docs') ov.querySelectorAll('[data-doc]').forEach(dt => dt.ontoggle = () => { const box2 = dt.querySelector('div'); if (dt.open && !box2.childElementCount) showPages(box2, st.docs[+dt.dataset.doc].pis); });
+    if (st.k === 'adinfo' && adEdit()) ov.querySelectorAll('[data-adk]').forEach(i => i.oninput = i.onchange = () => { VALS[TYPE][i.dataset.adk] = i.value.trim(); });
+    if (st.k === 'adchk' && needLic()) {
+      const draw = () => { const el = $('esLic'); ES.lic = ES.lic || [];
+        el.innerHTML = ES.lic.map((p, i) => `<span><img src="${p.url}" alt=""><button type="button" data-lx="${i}" aria-label="사진 삭제">×</button></span>`).join('') + `<label class="btn${ES.lic.length ? ' ghost' : ''}">면허증 사진 ${ES.lic.length ? '다시 · 더 ' : ''}올리기<input type="file" accept="image/*" capture="environment" multiple hidden></label>`;
+        el.querySelectorAll('[data-lx]').forEach(x => x.onclick = () => { ES.lic.splice(+x.dataset.lx, 1); draw(); });
+        el.querySelector('input').onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return; const n0 = ES.photos.length; await addPhotos(fs); ES.lic.push(...ES.photos.splice(n0)); draw(); }; };
+      draw();
+    }
+    if (st.k === 'damage') {
+      const nd = noDmgIdx(st), L = LAYOUT[TYPE], pi0 = st.pis[0];
+      const dia = async () => { const pg = L.pages[pi0], cv = await pageCanvas(pi0, 1), T = tf(pg), k = cv.width / pg.w, y0 = T.Y(400) * k, y1 = T.Y(965) * k, x0 = T.X(80) * k, x1 = T.X(1160) * k;
+        const c = document.createElement('canvas'); c.width = x1 - x0; c.height = y1 - y0; c.getContext('2d').drawImage(cv, x0, y0, x1 - x0, y1 - y0, 0, 0, c.width, c.height); c.className = 'pg'; $('esDia').innerHTML = ''; $('esDia').appendChild(c); };
+      const sync = () => { const has = dmgPh().length > 0; if (has && nd >= 0) ES.checks.delete(nd); $('esNoDmg').checked = nd >= 0 && ES.checks.has(nd); $('esNoDmg').disabled = has; $('esNoL').style.opacity = has ? 0.5 : 1; };
+      const redraw = () => { sync(); if (orig && orig.open) showPages($('esPgs'), st.pis, PEN); };
+      await dia(); photoList($('esPh'), st, redraw); sync();
+      $('esPhIn').onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return; $('esTip').textContent = '사진을 불러오는 중…'; await addPhotos(fs); $('esTip').textContent = ''; photoList($('esPh'), st, redraw); redraw(); };
+      $('esNoDmg').onchange = e => { if (nd < 0) return; e.target.checked ? ES.checks.add(nd) : ES.checks.delete(nd); };
+      $('esPen').onclick = () => { PEN = !PEN; $('esPen').textContent = PEN ? '표시 끝내기' : '손으로 표시'; showPages($('esPgs'), st.pis, PEN); };
+      $('esUndo').onclick = () => { for (const pi of [...st.pis].reverse()) if (ES.ink[pi] && ES.ink[pi].length) { ES.ink[pi].pop(); break; } showPages($('esPgs'), st.pis, PEN); };
+    }
+    $('esPrev').onclick = () => n ? scrStep(n - 1) : scrStart();
+    $('esNext').onclick = () => {
+      const tip = t => { $('esTip').textContent = t; $('esTip').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+      if (st.k === 'rinfo') { const o = $('esOdo').value.replace(/[^\d]/g, ''), c = $('esChg').value.replace(/[^\d]/g, ''), t = $('esTime').value; Object.assign(VALS[TYPE], { odo: o, charge: c, dTime: t }); try { syncForm(); } catch (e) {}
+        if (!o || !c || !t) return tip('주행거리 · 주유(충전)량 · 인도 시각을 모두 적어 주세요.'); }
+      if (st.k === 'guar' && ES.gu.size < GUAR_ITEMS().length) return tip(`확인하지 않은 항목이 ${GUAR_ITEMS().length - ES.gu.size}개 있습니다.`);
+      if (st.k === 'adinfo' && adEdit()) { const v3 = V(), miss = AD_F.filter(([k]) => AD_REQ.includes(k) && !filledV(v3[k])).map(x => x[1]); if (miss.length) return tip(`추가운전자 ${miss.join(', ')}을(를) 입력해 주세요.`); if (String(v3.adPhone || '').replace(/\D/g, '').length < 10) return tip('추가운전자 휴대폰 번호를 확인해 주세요.'); try { syncForm(); } catch (e) {} }
+      if (st.k === 'adchk' && ES.ad.size < AD_ITEMS.length) return tip(`확인하지 않은 항목이 ${AD_ITEMS.length - ES.ad.size}개 있습니다.`);
+      if (st.k === 'adchk' && needLic() && !(ES.lic || []).length) return tip('추가운전자 운전면허증 사진을 올려 주세요.');
+      if (st.k === 'used' && ES.used.size < USED_ITEMS.length) return tip(`확인하지 않은 항목이 ${USED_ITEMS.length - ES.used.size}개 있습니다.`);
+      const req = reqNo(st); if (req) return tip(`「${req}」은(는) 필수 항목입니다. 동의하지 않으면 ${RCPT() ? '인수를 진행할 수 없습니다. 담당자에게 알려 주세요' : '계약할 수 없습니다'}.`);
+      if (chanMiss(st)) return tip('광고성 정보 수신에 동의하셨다면 받을 채널(문자·알림톡 / 전화 / 이메일)을 하나 이상 골라 주세요.');
+      const left = stepGroups(st).filter(g => !g.ok).length; if (left) return tip(`동의 여부를 고르지 않은 항목이 ${left}개 있습니다. 빨간 테두리 항목을 골라 주세요.`);
+      if (st.k === 'damage') { const nd = noDmgIdx(st); if (!dmgPh().length && !(nd >= 0 && ES.checks.has(nd))) return tip('손상 부위 사진을 올리거나 「외관 손상 없음」을 체크해 주세요.');
+        const dl = dmgPh(), bad = dl.findIndex(p => !p.part || !p.dmg); if (bad >= 0) return tip(`사진 ${bad + 1}의 부위 번호와 손상 내용을 골라 주세요.`); const nm2 = dl.findIndex(p => (p.part === '기타' || p.part === '실내' || p.dmg === '기타') && !String(p.memo || '').trim()); if (nm2 >= 0) return tip(`사진 ${nm2 + 1}에 어떤 이상인지 설명을 적어 주세요.`); }
+      if (st.k === 'docs') { const un = st.docs.findIndex((_, i) => !ov.querySelector(`[data-dck="${i}"]`).checked); st.docs.forEach((_, i) => { if (ov.querySelector(`[data-dck="${i}"]`).checked) SEEN.add(n + ':' + i); });
+        if (un >= 0) return tip(`「${st.docs[un].title}」의 확인 체크를 해 주세요.`); }
+      else if (!$('esSeen').checked) return tip('확인 체크를 해 주세요.');
+      SEEN.add(n); PEN = false; last ? scrSign() : scrStep(n + 1);
+    };
+  }
+  // 2) 서명
+  function scrSign() {
+    const who = mine();
+    ov.innerHTML = `<div class="in"><h2>서명</h2>
+      <p>모든 서류를 확인했습니다. 이제 서명해 주세요. 서명은 ${DOC()}의 서명란에 자동으로 들어갑니다.</p>
+      <p style="background:#fff7e0;border-radius:8px;padding:8px 10px">서명은 흘려 쓰지 말고 <b>이름을 정자로 또박또박</b> 써 주세요.${RCPT() ? '' : ' 나중에 제출하는 <b>본인서명사실확인서</b>의 서명과 같아야 합니다.'}</p>
+      ${Object.entries(who).map(([w, nm]) => `<div class="sg"><div><b>${ROLE[w]}</b><br><span style="color:#555">${esc2(w === 'p' ? '「위 내용을 충분히 숙지함」 자필' : nm)}</span></div>${ES.sig[w] ? `<img src="${ES.sig[w]}" alt="">` : ''}<button type="button" class="btn${ES.sig[w] ? ' ghost' : ''}" data-w="${w}" style="margin-left:${ES.sig[w] ? '0' : 'auto'}">${ES.sig[w] ? '다시 쓰기' : (w === 'p' ? '쓰기' : '서명하기')}</button></div>`).join('')}
+      <div class="tip" id="esTip"></div></div>` + bar(`<button type="button" class="btn ghost" id="esPrev">◀ 서류 다시 보기</button><button type="button" class="btn" id="esNext">완성된 ${DOC()} 보기 ▶</button>`);
+    ov.scrollTop = 0;
+    ov.querySelectorAll('[data-w]').forEach(b => b.onclick = () => scrPad(b.dataset.w));
+    $('esPrev').onclick = () => scrStep(STEPS.length - 1);
+    $('esNext').onclick = () => { const miss = Object.keys(who).filter(w => !ES.sig[w]); if (miss.length) { $('esTip').textContent = `${miss.map(w => ROLE[w]).join(', ')} 서명을 받아 주세요.`; return; } scrFinal(); };
+  }
+  function scrPad(w, done) {
+    ov.innerHTML = (w === 'p' ? `<div class="in"><h2>자필 확인 문구</h2><p>인수증 내용을 확인했다는 뜻으로 아래 칸에 <b>「위 내용을 충분히 숙지함」</b>을 그대로 써 주세요.</p>`
+      : `<div class="in"><h2>${ROLE[w]} 서명</h2><p><b>${esc2(nameOf(w) || '')}</b> 님, 아래 칸에 <b>이름을 정자로</b> 써 주세요.</p>`) + `<canvas class="pad" id="esPad"></canvas><div class="tip" id="esTip"></div></div>`
+      + bar(`<button type="button" class="btn ghost" id="esClr">지우기</button><button type="button" class="btn ghost" id="esBack">취소</button><button type="button" class="btn" id="esOk">서명 확인</button>`);
+    const cv = $('esPad'), dpr = Math.max(2, window.devicePixelRatio || 1); cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr;
+    const ctx = cv.getContext('2d'); ctx.lineWidth = 3.2 * dpr; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#0b1f66';
+    let down = false, ink = 0, last = null, strokes = [], cur2 = null; const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr]; };
+    cv.addEventListener('pointerdown', e => { down = true; last = pt(e); cur2 = [last]; strokes.push(cur2); cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(last[0], last[1], ctx.lineWidth / 2, 0, 7); ctx.fillStyle = ctx.strokeStyle; ctx.fill(); ink++; e.preventDefault(); });
+    cv.addEventListener('pointermove', e => { if (!down) return; const p = pt(e); if (cur2) cur2.push(p); ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last = p; ink++; e.preventDefault(); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => cv.addEventListener(t, () => { down = false; }));
+    $('esClr').onclick = () => { ctx.clearRect(0, 0, cv.width, cv.height); ink = 0; strokes = []; };
+    $('esBack').onclick = () => done ? done(true) : scrSign();
+    $('esOk').onclick = () => {
+      if (ink < 25) { $('esTip').textContent = '서명이 너무 짧습니다. 이름을 정자로 써 주세요.'; return; }
+      const d = ctx.getImageData(0, 0, cv.width, cv.height).data; let x0 = cv.width, y0 = cv.height, x1 = 0, y1 = 0;
+      for (let y = 0; y < cv.height; y += 2) for (let x = 0; x < cv.width; x += 2) if (d[(y * cv.width + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      const pad = 8 * dpr, cw = Math.min(cv.width, x1 + pad) - Math.max(0, x0 - pad), ch = Math.min(cv.height, y1 + pad) - Math.max(0, y0 - pad);
+      const o = document.createElement('canvas'); o.width = cw; o.height = ch; o.getContext('2d').drawImage(cv, Math.max(0, x0 - pad), Math.max(0, y0 - pad), cw, ch, 0, 0, cw, ch);
+      const ox = Math.max(0, x0 - pad), oy = Math.max(0, y0 - pad);
+      ES.st[w] = { w: Math.round(cw / dpr), h: Math.round(ch / dpr), s: strokes.map(st => { const out = []; let lx = -9, ly = -9; st.forEach(([x, y], j) => { const a = Math.round((x - ox) / dpr), b = Math.round((y - oy) / dpr); if (j === 0 || j === st.length - 1 || Math.abs(a - lx) + Math.abs(b - ly) >= 2) { out.push(a, b); lx = a; ly = b; } }); return out; }) };
+      const url = o.toDataURL('image/png'); const im = new Image(); im.onload = () => { ES.sig[w] = url; ES.img[w] = im; ES.at[w] = new Date().toISOString(); done ? done(false) : scrSign(); }; im.src = url;
+    };
+  }
+  // 3) 서명 완료 · 저장 (완성본은 PDF로)
+  function noList() { const out = []; STEPS.forEach((st, n) => stepGroups(st).forEach(g => { if (g.no) out.push(`${n + 1}단계 ${st.title}`); })); return [...new Set(out)]; }
+  async function scrFinal() {
+    const no = noList(), who = signers(), gs = STEPS.flatMap(stepGroups), nNo = gs.filter(g => g.no).length, nYes = gs.filter(g => !g.multi && g.ok && !g.no).length;
+    const nxt = isLast() ? null : chainOrder()[chainOrder().indexOf(ES.who) + 1], me = Object.values(mine()).join(', ');
+    ov.innerHTML = `<div class="in"><h2>${nxt ? '서명 완료 · 다음 서명자에게' : '서명 완료 · 저장'}</h2>
+      ${nxt ? `<p>확인과 서명을 마쳤습니다. 이 계약은 <b>${ROLE[nxt]} ${esc2(nameOf(nxt) || '')}</b>님의 서명이 더 필요합니다. 아래 동의 체크 후 [서명 완료 · 다음 서명자에게]를 누르면 보낼 링크가 만들어집니다.</p>` : ''}
+      <p ${nxt ? 'hidden' : ''}>모든 단계를 확인하고 서명했습니다. 아래 내용을 확인한 뒤 <b>[서명 완료 · PDF 저장]</b>을 누르면 서명이 들어간 <b>완성된 ${DOC()} PDF</b>가 저장됩니다. 저장된 PDF를 열어 전체 내용을 다시 볼 수 있습니다.</p>
+      ${kv([['서명자', people().map(x => `${ROLE[x[0]]} ${x[1]}`).join(', ')], ['동의 선택', gs.length ? `동의 ${nYes}건${nNo ? ` · 동의하지 않음 ${nNo}건` : ''}` : ''], ['손상 부위 사진', RCPT() ? `${ES.photos.length}장` : ''], ['확인한 단계', `${STEPS.length}단계 모두`]])}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">${Object.entries(who).map(([w]) => ES.sig[w] ? `<div style="border:1px solid #ddd;border-radius:8px;padding:6px 10px;text-align:center"><img src="${ES.sig[w]}" alt="" style="height:44px;max-width:140px;display:block;margin:0 auto"><small style="color:#666">${ROLE[w]}</small></div>` : '').join('')}</div>
+      ${no.length ? `<p style="background:#fdecea;border-radius:8px;padding:8px 10px;color:#b00010">'동의하지 않음'을 고른 항목이 있습니다: ${esc2(no.join(', '))}<br>필수 항목에 동의하지 않으면 계약 진행이 어려울 수 있습니다. 담당자에게 확인해 주세요.</p>` : ''}
+      <label class="ag"><input type="checkbox" id="esAg"> <span>${RCPT() ? `${esc2(V().custName || '고객')}은(는) 위 차량을 인도받으며 인수증의 모든 항목을 직접 확인했고, 체크 · 표시 · 사진으로 남긴 내용이 인도 시점의 차량 상태임을 확인합니다. 서명은 본인이 직접 했습니다.` : (isChain() && ES.who !== 'c' ? `${esc2(me)}은(는) ${ROLE[ES.who]}${ES.who === 'g' ? '으로서' : '로서'} 위 계약의 내용을 확인했고, ${ES.who === 'g' ? '연대보증' : '추가운전자 등록'}에 동의하며 전자서명합니다. 서명은 본인이 직접 했습니다.` : `${esc2(isChain() ? me : people().map(x => x[1]).join(', '))}은(는) 계약서 · 약관 · 확인서의 내용을 모두 읽고 이해했으며, 전자서명으로 계약을 체결하는 데 동의합니다. 서명은 본인이 직접 했습니다.`)}</span></label>
+      ${RCPT() ? '' : `<p style="font-size:13.5px;color:#555">전자서명 계약은 계약 후 <b>본인서명사실확인서</b>(주민센터 발급${who.g ? ', 계약자 · 연대보증인 각 1부' : ''})를 제출해 보완합니다.</p>`}
+      <details id="esPrevw"><summary>완성본 미리보기 (선택)</summary><div id="esAll"></div></details><div class="tip" id="esTip"></div></div>`
+      + bar(`<button type="button" class="btn ghost" id="esPrev">◀ 서명 다시</button><button type="button" class="btn" id="esFin">${nxt ? '서명 완료 · 다음 서명자에게' : '서명 완료 · PDF 저장'}</button>`);
+    ov.scrollTop = 0;
+    const pv = $('esPrevw'); pv.ontoggle = () => { if (pv.open && !$('esAll').childElementCount) showPages($('esAll'), STEPS.flatMap(st => st.pis).concat(pagesNow()).filter((x, i, a) => a.indexOf(x) === i).sort((a, b) => pagesNow().indexOf(a) - pagesNow().indexOf(b))); };
+    $('esPrev').onclick = scrSign;
+    $('esFin').onclick = async () => {
+      if (!$('esAg').checked) { $('esTip').textContent = '동의 체크를 해 주세요.'; return; }
+      if (nxt) return handoff(nxt);
+      const t = new Date(), p2 = n => String(n).padStart(2, '0');
+      ES.ts = `${t.getFullYear()}-${p2(t.getMonth() + 1)}-${p2(t.getDate())} ${p2(t.getHours())}:${p2(t.getMinutes())}`;
+      ES.snap = JSON.stringify(VALS[TYPE]);
+      const raw = JSON.stringify({ u: [...ES.used], t: TYPE, v: VALS[TYPE], c: [...ES.checks].sort((a, b) => a - b), s: ES.sig, at: ES.at, ink: ES.ink, ph: ES.photos.map(p => [p.url, p.part, p.dmg, p.memo, p.at, p.item, p.label]), iss: ES.iss, dev: ES.dev, ts: ES.ts });
+      ES.hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw))), x => x.toString(16).padStart(2, '0')).join('');
+      ES.done = true; close(); paintBox(); try { scheduleRender(); } catch (e) {}
+      if (ES.cust) { window.__lastPdf = null; setTimeout(scrSaved, 350); }
+      status('stPdf', `전자서명을 마쳤습니다. 서명된 ${DOC()}를 저장합니다…`, 'ok');
+      setTimeout(() => { if (ADDK()) return esAddPdf(); const b = $('btnPdf'); if (b && b.offsetParent !== null) b.click(); else { const g = $('btnPdfGo'); if (g && g.offsetParent !== null) g.click(); else if (b) b.click(); } }, 300);
+    };
+  }
+  // ---------- PDF 마지막 쪽: 전자서명 기록 ----------
+  window.esAudit = async function (pdf, book) {
+    if (!ES.done) return;
+    for (let i = 0; i < (ES.lic || []).length; i++) {   // 추가운전자 운전면허증 사본
+      const W = 1241, H = 1754, k = 2, c = document.createElement('canvas'); c.width = W * k; c.height = H * k; const x = c.getContext('2d'), v0 = V(), p = ES.lic[i];
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#111'; x.font = `800 ${26 * k}px ${FONT}`; x.fillText(`추가운전자 운전면허증 사본${ES.lic.length > 1 ? ` (${i + 1}/${ES.lic.length})` : ''}`, 84 * k, 110 * k);
+      x.font = `400 ${14 * k}px ${FONT}`; x.fillStyle = '#555'; x.fillText(`추가운전자 ${v0.adName || ''} · 임차인 ${v0.custName || ''} · ${carName(v0) || ''}${v0.plate ? ' · ' + v0.plate : ''} — 추가운전자 등록 신청서 첨부`, 84 * k, 142 * k);
+      const bw = W - 168, bh = 1200, sc = Math.min(bw / p.img.width, bh / p.img.height), dw = p.img.width * sc, dh = p.img.height * sc;
+      x.drawImage(p.img, (84 + (bw - dw) / 2) * k, (190 + (bh - dh) / 2) * k, dw * k, dh * k); x.strokeStyle = '#ccc'; x.lineWidth = k; x.strokeRect(84 * k, 190 * k, bw * k, bh * k);
+      x.font = `400 ${12.5 * k}px ${FONT}`; x.fillStyle = '#666'; x.fillText(`등록 ${new Date(p.at).toLocaleString('ko-KR')} · 운전자격은 임대인이 운전자격확인시스템으로 별도 확인합니다.`, 84 * k, (190 + bh + 30) * k);
+      pdf.addPage('a4', 'portrait'); pdf.addImage(c.toDataURL('image/jpeg', 0.85), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+    }
+    const PHS = allPh();
+    for (let i = 0; i < PHS.length; i += 2) {   // 손상 · 이상 사진 (2장씩)
+      const W = 1241, H = 1754, k = 2, c = document.createElement('canvas'); c.width = W * k; c.height = H * k; const x = c.getContext('2d'), v0 = V();
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#111'; x.font = `800 ${26 * k}px ${FONT}`; x.fillText(`손상 · 이상 사진 (${i / 2 + 1}/${Math.ceil(PHS.length / 2)})`, 84 * k, 110 * k);
+      x.font = `400 ${14 * k}px ${FONT}`; x.fillStyle = '#555'; x.fillText(`${v0.custName || ''} · ${carName(v0) || ''} · ${v0.plate || ''} — 인수증 점검 항목 · 차량 외부상태 확인서(별첨)의 사진`, 84 * k, 142 * k);
+      for (let j = 0; j < 2 && i + j < PHS.length; j++) { const p = PHS[i + j], top = 180 + j * 780, bw = W - 168, bh = 680, sc = Math.min(bw / p.img.width, bh / p.img.height), dw = p.img.width * sc, dh = p.img.height * sc;
+        x.drawImage(p.img, (84 + (bw - dw) / 2) * k, (top + (bh - dh) / 2) * k, dw * k, dh * k); x.strokeStyle = '#ccc'; x.lineWidth = k; x.strokeRect(84 * k, top * k, bw * k, bh * k);
+        x.fillStyle = '#111'; x.font = `700 ${15 * k}px ${FONT}`; x.fillText((p.item != null ? `사진 ${i + j + 1} · 점검 항목 「${p.label || ''}」 · 이상 있음: ${String((ES.iss || {})[p.item] || '').trim()}` : `사진 ${i + j + 1} · 부위 ${p.part} · ${p.dmg}${p.memo ? ' · ' + String(p.memo).replace(/\s+/g, ' ') : ''}`).slice(0, 70), 84 * k, (top + bh + 30) * k);
+        x.font = `400 ${12.5 * k}px ${FONT}`; x.fillStyle = '#666'; x.fillText(`등록 ${new Date(p.at).toLocaleString('ko-KR')}`, 84 * k, (top + bh + 54) * k); }
+      pdf.addPage('a4', 'portrait'); pdf.addImage(c.toDataURL('image/jpeg', 0.85), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+    }
+    const W = 1241, H = 1754, k = 2, c = document.createElement('canvas'); c.width = W * k; c.height = H * k;
+    const ctx = c.getContext('2d'), S = v => v * k, v = V(), who = signers();
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    const a1 = await loadImg('logo_a1.png').catch(() => null); if (a1) ctx.drawImage(a1, S(84), S(70), S(a1.width * 34 / a1.height), S(34));
+    ctx.fillStyle = '#e60012'; ctx.fillRect(S(84), S(128), S(W - 168), S(3));
+    const f = (w, sz) => { ctx.font = `${w} ${S(sz)}px ${FONT}`; };
+    let y = 190; f(800, 30); ctx.fillStyle = '#111'; ctx.fillText(ADDK() ? '전자서명 기록 (추가운전자 등록 신청서)' : RCPT() ? '전자서명 기록 (차량 인수증)' : '전자서명 기록', S(84), S(y));
+    y += 40; f(400, 15); ctx.fillStyle = '#444';
+    const no = (() => { try { return book.value('표지', 'F26'); } catch (e) { return ''; } })();
+    [['계약번호', no], ['계약자', v.custName], ['차량', carName(v)], ['보증금', money(v.deposit) + (ratio() != null ? ` (매입가 대비 ${pct(ratio())})` : '')], ['서명 완료', ES.ts], ['확인번호(SHA-256)', ES.hash]].forEach(([a, b]) => { y += 30; f(700, 15); ctx.fillStyle = '#333'; ctx.fillText(a, S(84), S(y)); f(400, 15); ctx.fillStyle = '#111'; ctx.fillText(String(b || '-'), S(300), S(y)); });
+    y += 50; f(800, 19); ctx.fillStyle = '#111'; ctx.fillText('서명자', S(84), S(y)); y += 14;
+    for (const [w, n] of Object.entries(who).filter(([w]) => w !== 'p')) {
+      y += 12; ctx.strokeStyle = '#ccc'; ctx.lineWidth = S(1); ctx.strokeRect(S(84), S(y), S(W - 168), S(110));
+      f(700, 16); ctx.fillStyle = '#111'; ctx.fillText(`${ROLE[w]}  ${n}`, S(104), S(y + 36));
+      f(400, 13.5); ctx.fillStyle = '#555'; ctx.fillText(`서명 시각 ${String(ES.at[w] || '').replace('T', ' ').slice(0, 19)} (UTC)`, S(104), S(y + 66));
+      f(400, 11); ctx.fillStyle = '#777'; ctx.fillText(`기기 ${String(ES.dev[w] || navigator.userAgent).replace(/\s+/g, ' ').slice(0, 70)}`, S(104), S(y + 90));
+      const im = ES.img[w]; if (im) { const bw = 360, bh = 90, sc = Math.min(bw / im.width, bh / im.height); ctx.drawImage(im, S(W - 84 - 20 - bw + (bw - im.width * sc) / 2), S(y + 10 + (bh - im.height * sc) / 2), S(im.width * sc), S(im.height * sc)); }
+      y += 110;
+    }
+    const nos = noList();
+    y += 44; f(800, 19); ctx.fillStyle = '#111'; ctx.fillText('동의 선택', S(84), S(y));
+    y += 30; f(400, 15); ctx.fillStyle = '#222'; ctx.fillText(nos.length ? `'동의하지 않음' 선택: ${nos.join(', ')}` : '모든 동의 항목에 동의함', S(84), S(y));
+    const nInk = Object.values(ES.ink).reduce((a, b) => a + b.length, 0); if (nInk) { y += 26; ctx.fillText(`고객이 손으로 표시한 곳: ${nInk}획`, S(84), S(y)); }
+    if (ES.photos && ES.photos.length) { y += 26; ctx.fillText(`손상 · 이상 사진: ${ES.photos.length}장 (앞 쪽에 첨부)`, S(84), S(y)); }
+    y += 50; f(800, 19); ctx.fillStyle = '#111'; ctx.fillText('진행 방식 · 보완 서류', S(84), S(y));
+    const lines = [
+      ADDK() ? '' : RCPT() ? `고객이 차량을 확인하며 인수증을 서류별 단계로 확인하고 점검 항목 체크 · 손상 표시를 직접 한 뒤 같은 화면에서 서명했습니다. 인수 정보: 주행거리 ${num(v.odo || 0).toLocaleString('ko-KR')}km · 주유(충전)량 ${v.charge || '-'}% · 인도 ${v.delivery || ''} ${v.dTime || ''}` : `고객이 계약서를 서류별 ${STEPS.length}단계로 나누어 확인하고, 단계마다 동의 여부를 직접 선택 · 내용 확인 체크를 한 뒤 서명했고, 서명된 완성본을 확인했습니다.`,
+      ...(ES.vf || []).map(x => `담당 영업사원 확인: ${x.by || ''} — ${ROLE[x.role] || ''} 본인과 통화해 본인 확인${x.role === 'g' ? ' · 보증 내용 설명' : ''} (${String(x.at || '').replace('T', ' ').slice(0, 16)} UTC)`),
+      ADDK() ? '추가운전자 등록 신청서를 임차인과 추가운전자가 각자 화면으로 확인 · 동의하고 서명했습니다.' : '',
+      `서명 기기: ${navigator.userAgent.replace(/\s+/g, ' ').slice(0, 110)}`,
+      RCPT() || ADDK() ? '' : `보완 서류: 본인서명사실확인서 원본(${who.g ? '계약자 · 연대보증인 각 1부' : '계약자 1부'}) — 계약 후 본사(경기도 의정부시 서광로 195 에이원타워 2층)로 제출.`,
+      '계약 내용이 서명 후 바뀌면 이 서명은 무효이며 다시 서명받습니다. 확인번호는 서명 당시 계약 내용 · 동의 선택 · 서명 이미지로 만든 값입니다.'];
+    for (const t of lines.filter(Boolean)) for (const ln of wrapText(ctx, t, S(W - 168))) { y += 26; f(400, 15); ctx.fillStyle = '#333'; ctx.fillText(ln, S(84), S(y)); }
+    pdf.addPage('a4', 'portrait'); pdf.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+  };
+  // 저장할 때 내용이 바뀌었으면 서명 취소
+  $('btnPdf').addEventListener('click', () => { if (ES.done && ES.snap !== JSON.stringify(VALS[TYPE])) { reset(); paintBox(); } }, true);
+  // ---------- 고객 휴대폰 서명 링크 (영업사원 · 고객 모두 Claude 회원이 아님 → GitHub 페이지에서 열림) ----------
+  const GHB = 'https://utopia7211-tanda.github.io/tanda-contract/trial/';
+  function linkExpired(o) {   // 링크는 처음 만든 날부터 14일 · 단, 견적 심사 유효기간이 먼저 끝나면 그날까지
+    if (o.at && Date.now() - Date.parse(o.at) > 14 * 864e5) return 'link';
+    const rv = o.v && o.v.rvValid, m = String(rv || '').match(/(\d{4})[-.](\d{1,2})[-.](\d{1,2})/);
+    if (m && Date.now() > new Date(+m[1], +m[2] - 1, +m[3], 23, 59, 59).getTime()) return 'rv';
+    return ''; }
+  const lb = document.createElement('div'); lb.id = 'esLinkBox'; lb.hidden = true; lb.style.cssText = 'margin:8px 14px 0;padding:10px 12px;border:1.5px dashed #1d4ed8;border-radius:10px;font-size:13px;background:#fff';
+  box.parentNode.insertBefore(lb, box.nextSibling);
+  { const sk = document.querySelector('.sticky'); if (sk) new MutationObserver(() => lb.classList.toggle('wzh', sk.classList.contains('wzh'))).observe(sk, { attributes: true, attributeFilter: ['class'] }); }
+  async function makeLink(kind) {
+    if (OFF) return;
+    if (!kind && guarPaper()) { status('stPdf', '연대보증인이 있는 계약은 전자서명 링크를 만들 수 없습니다. 지류로 출력해 서명받으세요.', 'err'); return; }
+    const add = kind === 'add';
+    if (!add && blockIfMissing()) { const why = (($('stPdf') || {}).textContent || '').replace(/^저장 안 됨 — /, ''); lb.hidden = false; lb.innerHTML = `<b style="color:#c5221f">링크를 만들 수 없습니다</b><div style="margin-top:4px">${esc2(why || '필수 항목이 비어 있습니다.')}</div><div style="margin-top:4px;color:#555">빨간색으로 표시된 칸을 채운 뒤 다시 눌러 주세요.</div>`; lb.scrollIntoView({ block: 'nearest' }); return; }
+    if (RCPT() && !add && !ES.preS) {   // 인수증 링크: 인도자(영업사원 · 회사) 서명을 먼저 받아 링크에 넣음
+      ov.hidden = false; document.body.style.overflow = 'hidden';
+      return scrPad('s', cancel => { ov.hidden = true; document.body.style.overflow = ''; if (cancel) return; ES.preS = { st: ES.st.s, at: ES.at.s, dev: navigator.userAgent.replace(/Mozilla\/5\.0 |\(KHTML, like Gecko\) |Version\/[\d.]+ /g, '').slice(0, 90) }; makeLink(kind); });
+    }
+    const ps = RCPT() && !add ? { s: ES.preS } : null; ES.preS = null;
+    const v = V(), code = await linkPack({ t: TYPE, m: MODE, v: VALS[TYPE], sel: SHEET_SEL[TYPE], at: new Date().toISOString(), es: 1, ...(ps ? { ps } : {}), ...(add ? { ch: { who: 'c', kind: 'add', prev: {}, c: [], u: [], a: [] } } : {}) });
+    const url = GHB + '?v=' + Date.now().toString(36) + '#e=' + code;
+    const msgAdd = `[탄다 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자 등록 신청서입니다. 아래 링크를 눌러 추가운전자 정보를 입력하고 서명해 주세요. 서명 후 담당자가 추가운전자에게 서명 링크를 보내 드립니다. 추가운전자 운전면허증 사본은 담당자에게 따로 보내 주세요. (링크 유효 14일)\n${url}`;
+    const msg = add ? msgAdd : RCPT() && !add ? `[탄다 차량 인수증] ${v.custName || ''} 고객님, 차량을 받으시면서 아래 링크를 눌러 인수증을 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 인수증 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}` : add ? `[탄다 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자(${v.adName || ''}) 등록 신청서입니다. 아래 링크를 눌러 확인하고 서명해 주세요. 서명 후 추가운전자에게 서명 링크를 보내게 됩니다. (링크 유효 14일)\n${url}` : `[탄다 전자계약] ${v.custName || ''} 고객님, 아래 링크를 눌러 장기렌트 계약서를 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 계약서 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}`;
+    lb.hidden = false;
+    lb.innerHTML = `<b>고객에게 보낼 서명 링크</b><textarea id="esLinkTx" readonly style="width:100%;height:96px;margin:6px 0;font-size:12px;box-sizing:border-box">${esc2(msg)}</textarea>
+      ${String(v.phone || '').replace(/\D/g, '').length >= 10 ? `<a class="btn" id="esSmsL" href="sms:${String(v.phone).replace(/\D/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}" style="display:block;text-align:center;text-decoration:none;margin-bottom:6px">${esc2(v.custName || '고객')}님(${esc2(v.phone)})에게 문자로 보내기</a>` : ''}<div style="display:flex;gap:6px"><button type="button" class="btn ghost" id="esCopy" style="flex:1">메시지 복사</button><button type="button" class="btn ghost" id="esShareL" style="flex:1">카톡 등으로 보내기</button></div><div style="margin-top:4px;font-size:12.5px;color:#b45309">카톡으로 보내면 링크가 길어 열리지 않는 경우가 있습니다. <b>문자로 보내기</b>를 권합니다.</div>
+      <div id="esLinkSt" style="margin-top:6px;color:#555">고객 휴대폰에서 링크를 열면 계약서 확인 · 서명 화면이 바로 나옵니다. 계약 내용을 바꾸면 링크를 다시 만들어 보내세요.</div>`;
+    const tx = $('esLinkTx'), st2 = t => { $('esLinkSt').textContent = t; };
+    $('esCopy').onclick = async () => { try { await navigator.clipboard.writeText(msg); st2('복사했습니다. 카톡 고객 대화방에 붙여넣어 보내세요.'); } catch (e) { tx.focus(); tx.select(); tx.setSelectionRange(0, 99999); let ok2 = false; try { ok2 = document.execCommand('copy'); } catch (e2) {} st2(ok2 ? '복사했습니다. 카톡 고객 대화방에 붙여넣어 보내세요.' : '자동 복사가 막혀 있습니다. 위 글을 길게 눌러 전체 선택 → 복사해 주세요.'); } };
+    $('esShareL').onclick = async () => { if (!navigator.share) { $('esCopy').click(); st2('이 브라우저에서는 바로 보내기가 안 됩니다. 복사한 메시지를 카톡 고객 대화방에 붙여넣어 보내세요.'); return; } try { await navigator.share({ text: msg }); st2('보냈습니다. 고객이 링크를 열었는지 확인해 주세요.'); } catch (e) { if (e && e.name === 'AbortError') return; $('esCopy').click(); } };
+    lb.scrollIntoView({ block: 'nearest' });
+  }
+  async function handoff(nx) {   // 다음 서명자에게: 바로 문자 · 카톡 / 담당 영업사원을 거쳐
+    const v = V(), prev = { ...(ES.prev || {}) };
+    for (const w of Object.keys(mine())) prev[w] = { st: ES.st[w], at: ES.at[w], dev: navigator.userAgent.replace(/Mozilla\/5\.0 |\(KHTML, like Gecko\) |Version\/[\d.]+ /g, '').slice(0, 90) };
+    const code = await linkPack({ t: TYPE, m: MODE, v: VALS[TYPE], sel: SHEET_SEL[TYPE], at: ES.linkAt || new Date().toISOString(), es: 1, ch: { who: nx, prev, c: [...ES.checks], u: [...ES.used], a: [...ES.ad], kind: ES.kind || '', vf: ES.vf || [] } });
+    const url = GHB + '?v=' + Date.now().toString(36) + '#e=' + code, rurl = GHB + '?v=' + Date.now().toString(36) + '#r=' + code, nm = nameOf(nx) || '', ph = String((nx === 'g' ? v.gPhone : v.adPhone) || ''), r = ES.remote || {};
+    const toNext = `[탄다 전자계약] ${nm}님, ${v.custName || ''}님의 장기렌트 계약에 ${ROLE[nx]}${nx === 'g' ? '으로' : '로'} 서명이 필요합니다. 아래 링크를 눌러 내용을 확인하고 서명해 주세요. (담당 ${r.staff || ''} ${r.phone || ''} · 링크 유효 14일)\n${url}`;
+    const toStaff = `[탄다 전자계약] ${v.custName || ''}님 계약 — ${ROLE[ES.who]} 서명 완료. 아래 링크를 열어 ${ROLE[nx]} ${nm}님(${ph})과 통화로 본인 확인${nx === 'g' ? ' · 보증 내용 설명' : ''}을 한 뒤 서명 링크를 보내 주세요. (영업사원 로그인 필요)\n${rurl}`;
+    const sms = (num, body) => `sms:${String(num).replace(/[^\d]/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(body)}`;
+    ES.lastHand = { toNext, toStaff, url };
+    ov.innerHTML = `<div class="in"><h2>서명했습니다</h2><p>다음은 <b>${ROLE[nx]} ${esc2(nm)}</b>님 차례입니다. 아래 방법 중 하나로 서명 링크를 보내 주세요. 마지막 서명자가 서명을 마치면 완성된 계약서 PDF를 담당 영업사원에게 보냅니다.</p>
+      ${nx === 'g' ? '<p style="background:#fff7e0;border-radius:8px;padding:8px 10px">연대보증인 서명은 <b>담당 영업사원이 보증인 본인과 통화해 확인하고 보증 내용을 설명한 뒤</b> 보냅니다. 아래 버튼으로 담당 영업사원에게 보내 주세요.</p><div hidden>' : ''}<h3 class="sh">${ROLE[nx]}에게 바로 보내기</h3>
+      ${ph ? `<a class="btn" id="esSmsN" href="${sms(ph, toNext)}" style="display:block;text-align:center;text-decoration:none;margin:6px 0">${esc2(nm)}님(${esc2(ph)})에게 문자 보내기</a>` : ''}
+      <button type="button" class="btn ghost" id="esShareN" style="width:100%;margin:6px 0">카톡 등으로 ${esc2(nm)}님에게 보내기</button>
+      ${nx === 'g' ? '</div>' : ''}<h3 class="sh">담당 영업사원을 거쳐 보내기</h3><p style="font-size:13.5px">영업사원이 확인한 뒤 ${ROLE[nx]}에게 전달합니다.</p>
+      ${r.phone ? `<a class="btn ghost" id="esSmsS" href="${sms(r.phone, toStaff)}" style="display:block;text-align:center;text-decoration:none;margin:6px 0">담당 ${esc2(r.staff || '')}에게 문자 보내기</a>` : ''}
+      <button type="button" class="btn ghost" id="esShareS" style="width:100%;margin:6px 0">카톡 등으로 담당자에게 보내기</button>
+      <details style="margin-top:8px" ${nx === 'g' ? 'hidden' : ''}><summary>링크 직접 복사</summary><textarea id="esNxTx" readonly style="width:100%;height:90px;font-size:12px;box-sizing:border-box">${esc2(toNext)}</textarea><button type="button" class="btn ghost" id="esCopyN" style="width:100%">메시지 복사</button></details>
+      <div class="tip" id="esTip"></div></div>` + bar(`<button type="button" class="btn ghost" id="esPrev">◀ 돌아가기</button>`);
+    ov.scrollTop = 0;
+    const share = async t => { try { await navigator.share({ text: t }); } catch (e) { if (e && e.name === 'AbortError') return; try { await navigator.clipboard.writeText(t); $('esTip').textContent = '메시지를 복사했습니다. 카톡 대화방에 붙여넣어 보내세요.'; } catch (x) { $('esTip').textContent = '아래 「링크 직접 복사」를 열어 글을 길게 눌러 복사해 주세요.'; } } };
+    $('esShareN').onclick = () => share(toNext); $('esShareS').onclick = () => share(toStaff);
+    $('esCopyN').onclick = async () => { try { await navigator.clipboard.writeText(toNext); $('esTip').textContent = '복사했습니다.'; } catch (e) { $('esNxTx').select(); } };
+    $('esPrev').onclick = scrFinal;
+  }
+  async function scrSaved() {
+    ov.hidden = false; document.body.style.overflow = 'hidden';
+    const r = ES.remote || {};
+    ov.innerHTML = `<div class="in"><h2>서명을 마쳤습니다</h2><p>서명된 계약서 PDF를 만들고 있습니다. 잠시 기다려 주세요…</p><div id="esSv"></div>
+      ${kv([['담당 영업사원', r.staff], ['연락처', r.phone]])}<p style="font-size:13.5px;color:#555">본인서명사실확인서(주민센터 발급)는 담당 영업사원 안내에 따라 따로 제출해 주세요.</p><div class="tip" id="esTip"></div></div>`
+      + bar(`<button type="button" class="btn ghost" id="esResave">PDF 다시 저장</button><button type="button" class="btn" id="esSendP" disabled>담당자에게 PDF 보내기</button>`);
+    $('esResave').onclick = () => { window.__lastPdf = null; ADDK() ? esAddPdf() : $('btnPdf').click(); wait(); };
+    $('esSendP').onclick = async () => { const lp = window.__lastPdf; if (!lp) return;
+      const f = new File([lp.blob], lp.name, { type: 'application/pdf' });
+      try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: lp.name }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+      $('esTip').textContent = '이 휴대폰에서는 바로 보내기가 안 됩니다. 카카오톡 담당자 대화방에서 [+] → [파일]로 저장된 PDF를 첨부해 보내 주세요.'; };
+    async function wait() { for (let i = 0; i < 240 && !window.__lastPdf; i++) await new Promise(r2 => setTimeout(r2, 250));
+      const lp = window.__lastPdf; $('esSv').innerHTML = lp ? `<p style="background:#e8f3ec;border-radius:8px;padding:10px 12px"><b>${esc2(lp.name)}</b><br>이 휴대폰의 다운로드(파일) 폴더에 저장했습니다. 아래 <b>[담당자에게 PDF 보내기]</b>를 눌러 카카오톡으로 담당 영업사원에게 보내 주세요.</p>` : '<p style="color:#b00010">PDF를 만들지 못했습니다. [PDF 다시 저장]을 눌러 주세요.</p>';
+      $('esSendP').disabled = !lp; ov.querySelector('h2 + p').hidden = true; }
+    wait();
+  }
+  // ---------- 추가운전자 등록 신청서 (계약 후 언제든 별도 작성) ----------
+  css.textContent += '#esOv .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}#esOv .g2 label{font-size:13px;color:#555}#esOv .g2 input{width:100%;box-sizing:border-box;font-size:16px;padding:9px;border:1.5px solid #ccc;border-radius:8px;margin-top:3px}@media(max-width:480px){#esOv .g2{grid-template-columns:1fr}}';
+  window.esAddForm = () => scrAddForm();
+  function scrAddForm() {
+    ES.kind = ''; const v = V();
+    const F = [['custName', '임차인(고객명)'], ['phone', '임차인 연락처'], ['plate', '차량번호']];
+    document.body.style.overflow = 'hidden'; ov.hidden = false;
+    ov.innerHTML = `<div class="in"><button class="x" id="esX">닫기</button><h2>추가운전자 등록 신청서</h2>
+      <p>작성한 계약서를 불러오면 임차인 · 차량 · 계약기간이 채워집니다.</p>
+      <label class="btn ghost" style="display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;margin:6px 0 10px">계약서 불러오기 (저장한 PDF · 종이 계약서 사진)<input type="file" id="esAdLoad" multiple accept="image/*,.pdf" hidden></label><div class="tip" id="esAdLd"></div>
+      ${kv([['차종', carName(v)], ['계약기간', v.delivery && v.expiry ? `${v.delivery} ~ ${v.expiry}` : v.term ? `${v.term}개월` : '']])}
+      <div class="g2" style="margin-top:8px">${F.map(([k, l, t]) => `<label>${l}<input data-k="${k}" ${t ? `type="${t}"` : ''} value="${esc2(v[k] || '')}"></label>`).join('')}</div>
+      <p style="font-size:13px;color:#555">${OFF ? '신청서를 출력해 <b>임차인과 추가운전자가 종이에 직접 작성 · 서명</b>합니다. 운전면허증 사본과 함께 받아 본사로 보내 주세요.' : '<b>추가운전자 정보는 고객(임차인)이 링크에서 직접 입력</b>하고, 운전면허증 사본은 따로 받아 주세요. 임차인과 추가운전자가 모두 서명해야 합니다.'}</p><div class="tip" id="esTip"></div></div>`
+      + (OFF ? `<div class="bar"><button type="button" class="btn" id="esAdPaper" style="width:100%">신청서 PDF 저장 (종이에 서명)</button></div>` : `<div class="bar" style="flex-direction:column;gap:8px"><div style="font-size:13px;color:#555;align-self:flex-start">서명 방식</div><button type="button" class="btn ghost" id="esAdPaper" style="width:100%">지류 출력 — 신청서 PDF 저장 (종이에 서명)</button><div style="display:flex;gap:8px;width:100%"><button type="button" class="btn ghost" id="esAdLink" style="flex:1">전자 서명 — 임차인에게 링크</button><button type="button" class="btn" id="esAdHere" style="flex:1">전자 서명 — 이 휴대폰에서</button></div></div>`);
+    const save = () => { ov.querySelectorAll('[data-k]').forEach(i => { VALS[TYPE][i.dataset.k] = i.value.trim(); }); try { syncForm(); } catch (e) {} };
+    const ok = () => { save(); const v2 = V(), miss = [['custName', '임차인'], ['phone', '임차인 연락처']].filter(([k]) => !filledV(v2[k]));
+      if (miss.length) { $('esTip').textContent = `${miss.map(x => x[1]).join(', ')}을(를) 입력해 주세요.`; return false; } return true; };
+    $('esX').onclick = () => { save(); close(); };
+    $('esAdLoad').onchange = async e => {
+      const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return; save();
+      const tip = $('esAdLd'), before = JSON.stringify(VALS[TYPE]); tip.textContent = '계약서를 불러오는 중입니다…';
+      try { await addFiles(fs); } catch (x) {}
+      if (JSON.stringify(VALS[TYPE]) === before && fs.some(f => /^image\//.test(f.type)) && $('btnHw')) {
+        tip.textContent = '종이 계약서 사진을 AI로 읽는 중입니다… (1분 정도 걸릴 수 있습니다)'; try { await $('btnHw').onclick(); } catch (x) {}
+      }
+      if (JSON.stringify(VALS[TYPE]) !== before) { scrAddForm(); const t2 = $('esAdLd'); if (t2) { t2.style.color = '#1d7a3a'; t2.textContent = '계약서를 불러왔습니다. 임차인 · 차량 정보를 확인하세요.'; } }
+      else tip.textContent = '계약서를 불러오지 못했습니다. 이 작성기로 저장한 계약서 PDF나 종이 계약서 전체 사진을 올려 주세요.';
+    };
+    $('esAdPaper').onclick = async () => { save(); close(); await esAddPdf(true); };
+    if (OFF) return;
+    $('esAdHere').onclick = () => { if (!ok()) return; ES.kind = 'add'; start(); };
+    $('esAdLink').onclick = async () => { if (!ok()) return; close(); await makeLink('add'); };
+  }
+  async function esAddPdf(paper) {
+    try {
+      const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true }), { book, checks } = current(), c = document.createElement('canvas');
+      await renderPage(TYPE, addIdx(), c, 2, book, checks);
+      pdf.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297, undefined, 'FAST'); if (!paper) await window.esAudit(pdf, book);
+      const v = V(), clean = x => String(x || '').replace(/[\\/:*?"<>|]/g, '').trim();
+      const name = `탄다추가운전자신청서_${clean(v.custName) || '고객'}_${clean(v.adName) || '운전자'}_${today().replace(/-/g, '').slice(2)}${paper ? '' : '_전자서명'}.pdf`;
+      const blob = pdf.output('blob'); window.__lastPdf = { blob, name, at: Date.now() }; const dl = await downloads();
+      if (dl === undefined) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+      else if (dl) { try { await dl.save({ filename: name, data: blob }); } catch (e) { if (!(e && e.code === 'declined')) offerFile(blob, name); } }
+      else offerFile(blob, name);
+      status('stPdf', `${name} 저장했습니다.${paper ? ' 출력해 임차인과 추가운전자의 서명을 받고, 운전면허증 사본과 함께 본사로 보내 주세요.' : ' 추가운전자 운전면허증 사본(따로 받은 것)과 함께 본사로 보내 주세요.'}`, 'ok');
+    } catch (e) { console.error(e); status('stPdf', '추가운전자 신청서 PDF를 만들지 못했습니다.', 'err'); }
+    if (!ES.cust) setTimeout(() => { ES.kind = ''; reset(); paintBox(); }, 1500);
+  }
+  // ---------- 담당 영업사원 확인 후 다음 서명자에게 (영업사원 로그인 필요) ----------
+  if (OFF && /^#[er]=/.test(location.hash)) {   // 정식판: 예전 전자서명 링크는 안내만
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    document.documentElement.classList.add('es-cust'); css.textContent += '.es-cust #sgOv{display:none!important}';
+    ov.hidden = false; document.body.style.overflow = 'hidden'; ov.innerHTML = '<div class="in"><h2>전자서명을 사용하지 않습니다</h2><p>지금은 종이 계약서로 서명합니다. 담당 영업사원에게 문의해 주세요.</p></div>';
+  }
+  if (!OFF && /^#r=/.test(location.hash)) {
+    const raw = linkNorm(decodeURIComponent(location.hash.slice(3))); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    (async () => {
+      for (let i = 0; i < 1200 && !(window.__unpackW && window.TANDA_STAFF && $('sgOv') && $('sgOv').hidden); i++) await new Promise(r => setTimeout(r, 500));
+      let o = null; try { o = await linkUnpack(raw); } catch (e) { ES.lastErr = (ES.lastErr ? ES.lastErr + ' / ' : '') + String((e && (e.name || e.message)) || e).slice(0, 40); }
+      document.body.style.overflow = 'hidden'; ov.hidden = false;
+      if (!o || !o.ch || !o.ch.who) { ov.innerHTML = '<div class="in"><h2>링크를 열 수 없습니다</h2><p>링크가 잘렸거나 손상되었습니다. 고객에게 다시 보내 달라고 요청해 주세요.</p>' + linkDiag(raw) + '</div>'; return; }
+      if (linkExpired(o)) { ov.innerHTML = '<div class="in"><h2>링크 유효기간(14일)이 지났습니다</h2><p>처음부터 다시 서명 링크를 만들어 주세요.</p></div>'; return; }
+      const v = o.v, nx = o.ch.who, nm = nx === 'g' ? v.gName : v.adName, ph = String((nx === 'g' ? v.gPhone : v.adPhone) || ''), me = (VALS[TYPE] || {}).staff || '';
+      const done = Object.entries(o.ch.prev || {}).map(([w, p]) => `${ROLE[w]} ${w === 'c' ? v.custName : w === 'g' ? v.gName : w === 'd' ? v.adName : ''} (${String(p.at || '').replace('T', ' ').slice(0, 16)} UTC)`).join(', ');
+      const chk = nx === 'g' ? `연대보증인 <b>${esc2(nm || '')}</b>님(${esc2(ph)})과 직접 통화해 <b>본인임을 확인</b>했고, <b>연대보증의 내용과 책임</b>(임차인이 갚지 못한 대여료 · 위약금 · 손해배상을 함께 갚을 책임)을 설명했습니다.`
+        : `추가운전자 <b>${esc2(nm || '')}</b>님(${esc2(ph)})과 직접 통화해 <b>본인임을 확인</b>했습니다.`;
+      ov.innerHTML = `<div class="in"><button class="x" id="esX">닫기</button><h2>${ROLE[nx]} 서명 링크 보내기</h2>
+        ${kv([['임차인', v.custName], ['차량', carName(v)], ['서명 완료', done], [`다음: ${ROLE[nx]}`, `${nm || ''} · ${ph}`]])}
+        <label class="ag"><input type="checkbox" id="esVf"> <span>${chk}</span></label>
+        <div id="esVfBtns" hidden><a class="btn" id="esVfSms" style="display:block;text-align:center;text-decoration:none;margin:6px 0">${esc2(nm || '')}님에게 문자 보내기</a><button type="button" class="btn ghost" id="esVfShare" style="width:100%;margin:6px 0">카톡 등으로 보내기</button>
+        <textarea id="esVfTx" readonly style="width:100%;height:90px;font-size:12px;box-sizing:border-box"></textarea></div><div class="tip" id="esTip"></div></div>`;
+      $('esX').onclick = close;
+      $('esVf').onchange = async e => {
+        if (!e.target.checked) { $('esVfBtns').hidden = true; return; }
+        o.ch.vf = [...(o.ch.vf || []), { by: me, role: nx, at: new Date().toISOString() }];
+        const code = await linkPack(o), url = GHB + '?v=' + Date.now().toString(36) + '#e=' + code;
+        const msg = `[탄다 전자계약] ${nm || ''}님, ${v.custName || ''}님의 장기렌트 ${o.ch.kind === 'add' ? '추가운전자 등록 신청서' : '계약'}에 ${ROLE[nx]}${nx === 'g' ? '으로' : '로'} 서명이 필요합니다. 아래 링크를 눌러 내용을 확인하고 서명해 주세요. (담당 ${me} · 링크 유효 14일)\n${url}`;
+        $('esVfTx').value = msg; $('esVfSms').href = `sms:${ph.replace(/[^\d]/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}`; $('esVfBtns').hidden = false;
+        $('esVfShare').onclick = async () => { try { await navigator.share({ text: msg }); } catch (x) { try { await navigator.clipboard.writeText(msg); $('esTip').textContent = '복사했습니다. 카톡 대화방에 붙여넣어 보내세요.'; } catch (y) { $('esVfTx').select(); } } };
+      };
+    })();
+  }
+  ES.cust = !OFF && /^#e=/.test(location.hash);
+  if (ES.cust) {   // 고객 휴대폰: 링크로 열림 · 영업사원 로그인 없이 서명 화면만
+    const raw = linkNorm(decodeURIComponent(location.hash.slice(3))); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    document.documentElement.classList.add('es-cust'); css.textContent += '.es-cust #sgOv{display:none!important}';
+    ov.hidden = false; document.body.style.overflow = 'hidden'; ov.innerHTML = '<div class="in"><h2>계약서를 불러오는 중…</h2></div>';
+    (async () => {
+      for (let i = 0; i < 100 && !window.__tryW; i++) await new Promise(r => setTimeout(r, 100));
+      let o = null; try { o = await linkUnpack(raw); } catch (e) { ES.lastErr = (ES.lastErr ? ES.lastErr + ' / ' : '') + String((e && (e.name || e.message)) || e).slice(0, 40); }
+      const fail = t => { ov.innerHTML = `<div class="in"><h2>계약서를 열 수 없습니다</h2><p>${t}</p>${linkDiag(raw)}</div>`; };
+      if (!o || !o.v) return fail('링크가 잘렸거나 손상되었습니다. 카톡 메시지의 링크 전체를 다시 눌러 주시거나, 담당 영업사원에게 링크를 다시 요청해 주세요.');
+      if (linkExpired(o)) return fail(linkExpired(o) === 'rv' ? '견적 심사 유효기간이 지나 서명할 수 없습니다. 담당 영업사원에게 연락해 주세요.' : '링크 유효기간(14일)이 지났습니다. 담당 영업사원에게 새 링크를 요청해 주세요.');
+      await window.__tryW(window.__PFXW + raw);
+      try { if (o.sel) Object.assign(SHEET_SEL[o.t], o.sel); scheduleRender(); } catch (e) {} ES.linkAt = o.at;
+      ES.remote = { staff: o.v.staff || '', phone: o.v.staffPhone || '' };
+      if (o.ch && o.ch.who) {   // 앞 서명자의 서명 · 동의를 이어받음
+        const imgs = {}; for (const [w, p] of Object.entries(o.ch.prev || {})) if (p && p.st) imgs[w] = await strokesImg(p.st);
+        ES.pendingCh = { who: o.ch.who, prev: o.ch.prev || {}, c: o.ch.c || [], u: o.ch.u || [], a: o.ch.a || [], imgs }; ES.kind = o.ch.kind || ''; ES.vf = o.ch.vf || [];
+      }
+      if (o.ps) { const imgs = {}; for (const [w, p] of Object.entries(o.ps)) if (p && p.st) imgs[w] = await strokesImg(p.st); ES.pendingPs = { prev: o.ps, imgs }; }
+      await new Promise(r => setTimeout(r, 900));
+      if (!ADDK() && blockIfMissing()) { try { document.querySelectorAll('.modal,.ov,[role=dialog]').forEach(m => { if (m !== ov) m.hidden = true; }); } catch (e) {} return fail('계약서에 비어 있는 항목이 있어 서명을 진행할 수 없습니다. 담당 영업사원에게 연락해 주세요.'); }
+      start();
+    })();
+  }
+  // ---------- 디자인 (심플 · 가독성) ----------
+  css.textContent += [
+    '#esOv{background:#f4f5f7;color:#111827;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;letter-spacing:-.2px;-webkit-font-smoothing:antialiased}',
+    '#esOv .in{max-width:600px;padding:0 16px 130px}',
+    '#esOv h2{font-size:23px;line-height:1.35;font-weight:800;letter-spacing:-.6px;margin:18px 2px 10px;color:#0b0f19}',
+    '#esOv p{font-size:15.5px;line-height:1.7;color:#4b5563;margin:8px 2px}#esOv p b{color:#111827}',
+    '#esOv .chips2{position:sticky;top:0;z-index:3;margin:0 -16px;padding:12px 16px 10px;background:rgba(244,245,247,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);gap:6px}',
+    '#esOv .chips2 button{border:1px solid #e3e5e9;background:#fff;color:#6b7280;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}',
+    '#esOv .chips2 button.on{background:#111827;color:#fff;border-color:#111827}#esOv .chips2 button.ok{background:#ecfdf3;color:#067647;border-color:#c6f0d6}',
+    '#esOv .sh{font-size:13px;font-weight:700;color:#6b7280;margin:22px 4px 8px;letter-spacing:0}',
+    '#esOv .kv{background:#fff;border:1px solid #eceef2;border-radius:16px;padding:2px 16px}#esOv .kv>div{padding:14px 0;border-bottom:1px solid #f1f2f4;font-size:16px;align-items:baseline}#esOv .kv>div:last-child{border-bottom:0}',
+    '#esOv .kv span{color:#6b7280;font-size:15px}#esOv .kv b{font-weight:650;color:#111827}',
+    '#esOv .ci{background:#fff;border:1px solid #e5e7eb;border-radius:18px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}',
+    '#esOv .ci.need{border-color:#f04438;box-shadow:0 0 0 3px rgba(240,68,56,.10)}',
+    '#esOv .ci .tx{padding:16px 18px 6px;font-size:16.5px;line-height:1.75;color:#111827}#esOv .ci .tx b{font-size:16.5px;margin-bottom:6px;color:#0b0f19}',
+    '#esOv .ci img{display:block;max-width:100%;margin:12px auto 0;border-radius:8px}',
+    '#esOv .ob{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;padding:12px 16px 16px}',
+    '#esOv .ob span{grid-column:1/-1;font-size:12.5px;color:#9ca3af;margin:0}',
+    '#esOv .ob button{min-height:52px;border-radius:14px;font-size:16px;font-weight:700;border:1.5px solid #d0d5dd;background:#fff;color:#344054}',
+    '#esOv .ob button.yes{background:#111827;border-color:#111827;color:#fff}#esOv .ob button.no{background:#fef3f2;border-color:#f04438;color:#b42318}',
+    '#esOv .ci .warn{margin:0 16px 14px;padding:10px 12px;border-radius:10px;background:#fef3f2;color:#b42318;font-size:14px;font-weight:600;line-height:1.5}',
+    '#esOv .ci .opt{padding:14px 18px 0;font-size:12.5px;font-weight:700;color:#667085}',
+    '#esOv label.ag{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px;margin:16px 0;font-size:15.5px;line-height:1.6;gap:12px;font-weight:600;color:#111827}',
+    '#esOv label.ag input{width:24px;height:24px;accent-color:#111827;margin-top:1px}',
+    '#esOv .bar{background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #eceef2;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}',
+    '#esOv .btn{min-height:54px;border-radius:14px;font-size:16.5px;font-weight:700;background:#111827;border:0;color:#fff;letter-spacing:-.2px}',
+    '#esOv .btn.ghost{background:#fff;color:#344054;border:1.5px solid #d0d5dd}#esOv .btn:disabled{opacity:.45}',
+    '#esOv .sg,#esOv .dc,#esOv .ph{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:14px 16px}',
+    '#esOv details summary{color:#2563eb;font-size:15px;font-weight:600;padding:10px 2px;list-style:none}#esOv details summary::-webkit-details-marker{display:none}',
+    '#esOv canvas.pg{border:1px solid #e5e7eb;border-radius:12px;background:#fff}',
+    '#esOv .pad{border:2px dashed #c0c5cf;border-radius:16px;height:240px}',
+    '#esOv .tip{font-size:14px;color:#d92d20;font-weight:600;margin:8px 2px;min-height:20px}',
+    '#esOv .x{top:14px;right:14px;background:#fff;border:1px solid #e5e7eb;color:#344054;font-weight:600;z-index:4}',
+    '#esOv .g2 input,#esOv .g3 input,#esOv .pf select,#esOv .pf input{border:1.5px solid #d0d5dd;border-radius:12px;padding:12px;font-size:16px;background:#fff}',
+    '#esOv .ci .kvs{margin:10px 0 4px;border-top:1px solid #f1f2f4}#esOv .ci .kvs>div{padding:8px 0;border-bottom:1px solid #f1f2f4}#esOv .ci .kvs span{display:block;font-size:12.5px;font-weight:700;color:#667085;margin-bottom:2px}#esOv .ci .kvs p{margin:0;font-size:14.5px;line-height:1.6;color:#344054}#esOv .ci .kvs .kh{font-size:13px;font-weight:700;color:#111827;padding-top:12px}',
+    '#esOv .ci .q{margin-top:12px;font-size:16px;font-weight:700;color:#0b0f19;line-height:1.55}',
+    '#esOv ol{background:#fff;border:1px solid #eceef2;border-radius:16px;padding:14px 16px 14px 38px!important;line-height:2!important;color:#344054!important}'
+  ].join('');
+  paintBox(); setInterval(() => { if (ov.hidden && !ES.cust) paintBox(); }, 4000);
 }
 </script>
 </body>
