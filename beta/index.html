@@ -2403,7 +2403,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   { const mb = modeCard.querySelector('.body'), ms = prodCard && prodCard.querySelector('.modeseg'), rg = prodCard && prodCard.querySelector('.rcptguide'); if (ms) mb.appendChild(ms); if (rg) mb.appendChild(rg); prodCard.after(modeCard); }
   // 1단계: 이미 작성한 계약서로 인수증 쓰기 / 인수증 1단계: 계약서 작성으로 돌아가기
   const rcStart = document.createElement('section'); rcStart.className = 'card'; rcStart.id = 'wzRcStart';
-  rcStart.innerHTML = '<h2>차량 인도일 — 인수증 작성</h2><div class="body"><p class="hint" style="margin:0 0 10px">계약서를 이미 작성했으면, 그 계약서(이 작성기로 저장한 PDF 또는 종이 계약서 사진)를 불러와 인수증을 작성합니다.</p><label class="btn ghost" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">📄 계약서 불러와 인수증 작성<input type="file" multiple accept="image/*,.pdf" hidden></label></div>';
+  rcStart.innerHTML = '<h2>차량 인도일 — 인수증 작성</h2><div class="body"><p class="hint" style="margin:0 0 10px">계약서를 이미 작성했으면, 그 계약서(이 작성기로 저장한 PDF 또는 종이 계약서 사진)를 불러와 인수증을 작성합니다.</p><label class="btn ghost" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">계약서 불러와 인수증 작성<input type="file" multiple accept="image/*,.pdf" hidden></label></div>';
   side.appendChild(rcStart);
   // 1단계 시작하기 메뉴: 계약서 / 인수증 / 추가운전자 (지류·전자는 마지막 전 「서명 방식」 단계에서 고름)
   const menuHtml = (items, attr) => '<div class="body wzmenu">' + items.map(([k, t, d]) => `<div class="grp" ${attr}="${k}"><button type="button" class="hd"><span><b>${t}</b><small>${d}</small></span><em>›</em></button></div>`).join('') + '<div class="tip wzh" style="color:#b00010;font-weight:700;margin-top:4px"></div></div>';
@@ -2632,8 +2632,8 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       : `<div class="bx"><h3>${rc ? '인수증을 저장했습니다' : '계약서를 저장했습니다'}</h3>${rc
         ? '<p>출력한 인수증에 고객이 <b>주행거리·주유(충전)량·체크 항목</b>을 직접 적고 서명합니다. 서명받은 인수증을 <b>차량 키 1개와 함께 인도 후 3영업일 이내 회사에 제출</b>하세요.</p>'
         : '<p>계약서 작성 후 <b>실제 차량 인도일</b>에 이 작성기에서 <b>[인수증]</b>을 골라, 저장한 계약서를 불러와 <b>인수증을 작성</b>하세요.</p><p>고객 서명을 받은 인수증을 <b>차량 키 1개와 함께 인도 후 3영업일 이내 회사에 제출</b>해야 계약서류 작성이 끝납니다.</p>'}
-        <details class="sgd"><summary>✍ 서명·날인할 곳 보기</summary>${signHtml()}</details>
-        <div class="row">${LAST ? '<button type="button" class="btn ghost" data-share>📤 파일 보내기 (카톡 등)</button>' : ''}<button type="button" class="btn" data-x>확인</button></div><p class="sm" data-st></p></div>`;
+        <details class="sgd"><summary>서명·날인할 곳 보기</summary>${signHtml()}</details>
+        <div class="row">${LAST ? '<button type="button" class="btn ghost" data-share>파일 보내기 (카톡 등)</button>' : ''}<button type="button" class="btn" data-x>확인</button></div><p class="sm" data-st></p></div>`;
     modal.classList.remove('wzh');
   }
   modal.addEventListener('click', async e => {
@@ -2711,7 +2711,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     if (MODE !== 'receipt' || !st.sec || !/차량 인수/.test(st.sec)) return;
     const card = st.els[0], bd = card.querySelector('.body'); if (!bd || bd.querySelector('#wzReg')) return;
     const r = document.createElement('div'); r.id = 'wzReg';
-    r.innerHTML = '<label class="btn ghost">📷 자동차등록증 사진으로 차량번호·차대번호 채우기<input type="file" accept="image/*,application/pdf" hidden></label><span class="st"></span>';
+    r.innerHTML = '<label class="btn ghost">자동차등록증 사진으로 차량번호·차대번호 채우기<input type="file" accept="image/*,application/pdf" hidden></label><span class="st"></span>';
     bd.insertBefore(r, bd.firstChild);
     r.querySelector('input').addEventListener('change', async e => {
       const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return;
@@ -3653,7 +3653,7 @@ return tinf_uncompress;
     return { title: [tag && `[${tag}]`, long ? short : '', role && `(${role})`].filter(Boolean).join(' ') || (long ? '' : short), text: long || (role ? short : ''), only: !long && !role ? short : '' };
   }
   function chips(n) {
-    return `<div class="chips2">${STEPS.map((st, i) => `<button type="button" data-st="${i}" class="${i === n ? 'on' : SEEN.has(i) ? 'ok' : ''}">${i + 1}. ${esc2(st.title)}</button>`).join('')}<button type="button" data-st="sign" class="${n === 'sign' ? 'on' : ''}">✍ 서명</button></div>`;
+    return `<div class="chips2">${STEPS.map((st, i) => `<button type="button" data-st="${i}" class="${i === n ? 'on' : SEEN.has(i) ? 'ok' : ''}">${i + 1}. ${esc2(st.title)}</button>`).join('')}<button type="button" data-st="sign" class="${n === 'sign' ? 'on' : ''}">서명</button></div>`;
   }
   function wireChips(n) {
     ov.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { const t = b.dataset.st;
@@ -3792,7 +3792,7 @@ return tinf_uncompress;
         if (bad) { const ta = document.createElement('textarea'); ta.className = 'issx'; ta.placeholder = '어떤 이상이 있는지 적어 주세요 (예: 뒷좌석 시트 얼룩, 충전케이블 없음)'; ta.value = ES.iss[i0] || ''; ta.oninput = () => { ES.iss[i0] = ta.value; card.classList.toggle('need', !ta.value.trim()); }; card.appendChild(ta); if (!ta.value.trim()) card.classList.add('need');
           const lbl = String((it && (it.title || it.only || it.text)) || '').split('\n')[0].trim().slice(0, 40), mine2 = (ES.photos || []).filter(p => p.item === i0);
           const pw = document.createElement('div'); pw.className = 'iph';
-          pw.innerHTML = mine2.map(p => `<span><img src="${p.url}" alt=""><button type="button" data-x="${ES.photos.indexOf(p)}" aria-label="사진 삭제">×</button></span>`).join('') + `<label class="btn ghost">📷 사진 ${mine2.length ? '더 ' : ''}올리기<input type="file" accept="image/*" capture="environment" multiple hidden></label>`;
+          pw.innerHTML = mine2.map(p => `<span><img src="${p.url}" alt=""><button type="button" data-x="${ES.photos.indexOf(p)}" aria-label="사진 삭제">×</button></span>`).join('') + `<label class="btn ghost">사진 ${mine2.length ? '더 ' : ''}올리기<input type="file" accept="image/*" capture="environment" multiple hidden></label>`;
           pw.querySelectorAll('[data-x]').forEach(x => x.onclick = () => { ES.photos.splice(+x.dataset.x, 1); consList(el, st); });
           pw.querySelector('input').onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return; await addPhotos(fs, { item: i0, label: lbl }); consList(el, st); };
           card.appendChild(pw); }
@@ -3883,19 +3883,19 @@ return tinf_uncompress;
       + (needLic() ? `<h3 class="sh">추가운전자 운전면허증 사진</h3><p style="font-size:14px;color:#444">운전면허증 <b>앞면</b>을 찍어 올려 주세요. <b>주민등록번호 뒷자리는 손가락이나 종이로 가리고</b> 찍어 주세요. 사진은 회사 서버에 저장되지 않고 이 신청서 PDF 안에만 들어갑니다.</p><div class="iph" id="esLic"></div>` : ''); seenTx = '추가운전자 등록 조건과 개인정보 수집 · 이용 · 제공에 동의합니다.'; }
     if (st.k === 'used') { body = `<p>중고차량은 신차와 조건이 다릅니다. 아래 5가지를 하나씩 읽고 <b>[확인]</b>을 눌러 주세요.</p>` + USED_ITEMS.map((t, i) => `<div class="ci${ES.used.has(i) ? '' : ' need'}"><div class="tx">${i + 1}. ${esc2(t)}</div><div class="ob"><span>${i + 1}. 확인 여부</span><button type="button" data-u="${i}" class="${ES.used.has(i) ? 'yes' : ''}">${ES.used.has(i) ? '✓ 확인' : '확인'}</button></div></div>`).join(''); seenTx = '중고차량 상태와 조건을 모두 확인했습니다.'; }
     if (st.k === 'terms') { body = '<p>약관 원문입니다. 화면을 내려 끝까지 읽어 주세요. 손가락 두 개로 벌리면 크게 볼 수 있습니다.</p><div id="esTerms"></div>'; seenTx = '자동차 장기대여 약관을 모두 읽고 이해했습니다.'; }
-    if (st.k === 'docs') body = st.docs.map((d, i) => `<div class="dc"><b>${esc2(d.title)}</b><p>${esc2(DOCDESC[d.sh] || '')}</p><details data-doc="${i}"><summary>📄 원문 보기 (${d.pis.length}쪽)</summary><div></div></details><label class="ag" style="margin:6px 0 0"><input type="checkbox" data-dck="${i}" ${SEEN.has(n + ':' + i) ? 'checked' : ''}> <span>확인했습니다</span></label></div>`).join('');
+    if (st.k === 'docs') body = st.docs.map((d, i) => `<div class="dc"><b>${esc2(d.title)}</b><p>${esc2(DOCDESC[d.sh] || '')}</p><details data-doc="${i}"><summary>원문 보기 (${d.pis.length}쪽)</summary><div></div></details><label class="ag" style="margin:6px 0 0"><input type="checkbox" data-dck="${i}" ${SEEN.has(n + ':' + i) ? 'checked' : ''}> <span>확인했습니다</span></label></div>`).join('');
     if (st.k === 'damage') { body = `<p>차량 바깥을 한 바퀴 둘러보고 <b>흠집 · 찍힘 · 파손이 있으면 사진을 찍어 올려</b> 주세요. 부위 번호는 아래 그림의 번호입니다. 점검 항목에 없는 이상(실내 오염 · 냄새 · 부품 누락 등)도 사진을 올리고 부위를 「실내」나 「기타」로 고른 뒤 <b>설명</b>을 적어 주세요. 손상이 없으면 맨 아래 「외관 손상 없음」을 체크합니다.</p>
-      <div id="esDia"></div><label class="btn" style="display:block;text-align:center;margin:10px 0">📷 손상 · 기타 이상 사진 추가<input type="file" id="esPhIn" accept="image/*" capture="environment" multiple hidden></label>
+      <div id="esDia"></div><label class="btn" style="display:block;text-align:center;margin:10px 0">손상 · 기타 이상 사진 추가<input type="file" id="esPhIn" accept="image/*" capture="environment" multiple hidden></label>
       <div id="esPh"></div><label class="ag" id="esNoL"><input type="checkbox" id="esNoDmg"> <span>인도받는 차량에 외관 손상이 없습니다.</span></label>`; seenTx = '외관 상태를 직접 확인했고, 표시 · 사진 내용이 인도 시점의 상태입니다.'; }
     const hasOrig = st.pis.length && !['terms', 'docs', 'damage'].includes(st.k);
     ov.innerHTML = `<div class="in">${chips(n)}<h2 style="margin-top:4px">${n + 1}/${STEPS.length} · ${esc2(st.title)}</h2>${body}<div id="esCons"></div>
-      ${hasOrig || st.k === 'damage' ? `<details id="esOrig"><summary>📄 서류 원문 보기${st.k === 'damage' ? ' · 그림에 직접 표시' : ''}</summary><p style="font-size:13px">${st.k === 'damage' ? '<button type="button" class="btn ghost" id="esPen" style="padding:4px 10px;font-size:13px">✏️ 손으로 표시</button> <button type="button" class="btn ghost" id="esUndo" style="padding:4px 10px;font-size:13px">되돌리기</button> ' : ''}<button type="button" class="btn ghost" id="esZoom" style="padding:4px 10px;font-size:13px">${ZOOM ? '화면 맞춤' : '🔍 크게 보기'}</button></p><div id="esPgs"></div></details>` : ''}
+      ${hasOrig || st.k === 'damage' ? `<details id="esOrig"><summary>서류 원문 보기${st.k === 'damage' ? ' · 그림에 직접 표시' : ''}</summary><p style="font-size:13px">${st.k === 'damage' ? '<button type="button" class="btn ghost" id="esPen" style="padding:4px 10px;font-size:13px">손으로 표시</button> <button type="button" class="btn ghost" id="esUndo" style="padding:4px 10px;font-size:13px">되돌리기</button> ' : ''}<button type="button" class="btn ghost" id="esZoom" style="padding:4px 10px;font-size:13px">${ZOOM ? '화면 맞춤' : '크게 보기'}</button></p><div id="esPgs"></div></details>` : ''}
       ${st.k === 'docs' ? '' : `<label class="ag" id="esSeenL"><input type="checkbox" id="esSeen" ${SEEN.has(n) ? 'checked' : ''}> <span>${esc2(seenTx)}</span></label>`}
       <div class="tip" id="esTip"></div></div>`
       + bar(`<button type="button" class="btn ghost" id="esPrev">◀ 이전</button><button type="button" class="btn" id="esNext">${last ? '서명하러 가기 ▶' : '다음 ▶'}</button>`);
     ov.scrollTop = 0; wireChips(n);
     const orig = $('esOrig'); if (orig) orig.ontoggle = () => { if (orig.open && !$('esPgs').childElementCount) showPages($('esPgs'), st.pis, PEN); };
-    if ($('esZoom')) $('esZoom').onclick = async () => { ZOOM = !ZOOM; $('esZoom').textContent = ZOOM ? '화면 맞춤' : '🔍 크게 보기'; await showPages($('esPgs'), st.pis, PEN); };
+    if ($('esZoom')) $('esZoom').onclick = async () => { ZOOM = !ZOOM; $('esZoom').textContent = ZOOM ? '화면 맞춤' : '크게 보기'; await showPages($('esPgs'), st.pis, PEN); };
     if (st.k === 'cons') await consList($('esCons'), st);
     for (const [key, set] of [['gu', ES.gu], ['ad', ES.ad]]) ov.querySelectorAll(`[data-${key}]`).forEach(b => b.onclick = () => { const i = +b.dataset[key]; set.has(i) ? set.delete(i) : set.add(i); const y = ov.scrollTop; scrStep(n).then(() => { ov.scrollTop = y; }); });
     if (st.k === 'used') ov.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { const i = +b.dataset.u; ES.used.has(i) ? ES.used.delete(i) : ES.used.add(i); const y = ov.scrollTop; scrStep(n).then(() => { ov.scrollTop = y; }); });
@@ -3904,7 +3904,7 @@ return tinf_uncompress;
     if (st.k === 'adinfo' && adEdit()) ov.querySelectorAll('[data-adk]').forEach(i => i.oninput = i.onchange = () => { VALS[TYPE][i.dataset.adk] = i.value.trim(); });
     if (st.k === 'adchk' && needLic()) {
       const draw = () => { const el = $('esLic'); ES.lic = ES.lic || [];
-        el.innerHTML = ES.lic.map((p, i) => `<span><img src="${p.url}" alt=""><button type="button" data-lx="${i}" aria-label="사진 삭제">×</button></span>`).join('') + `<label class="btn${ES.lic.length ? ' ghost' : ''}">📷 면허증 사진 ${ES.lic.length ? '다시 · 더 ' : ''}올리기<input type="file" accept="image/*" capture="environment" multiple hidden></label>`;
+        el.innerHTML = ES.lic.map((p, i) => `<span><img src="${p.url}" alt=""><button type="button" data-lx="${i}" aria-label="사진 삭제">×</button></span>`).join('') + `<label class="btn${ES.lic.length ? ' ghost' : ''}">면허증 사진 ${ES.lic.length ? '다시 · 더 ' : ''}올리기<input type="file" accept="image/*" capture="environment" multiple hidden></label>`;
         el.querySelectorAll('[data-lx]').forEach(x => x.onclick = () => { ES.lic.splice(+x.dataset.lx, 1); draw(); });
         el.querySelector('input').onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return; const n0 = ES.photos.length; await addPhotos(fs); ES.lic.push(...ES.photos.splice(n0)); draw(); }; };
       draw();
@@ -3918,7 +3918,7 @@ return tinf_uncompress;
       await dia(); photoList($('esPh'), st, redraw); sync();
       $('esPhIn').onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return; $('esTip').textContent = '사진을 불러오는 중…'; await addPhotos(fs); $('esTip').textContent = ''; photoList($('esPh'), st, redraw); redraw(); };
       $('esNoDmg').onchange = e => { if (nd < 0) return; e.target.checked ? ES.checks.add(nd) : ES.checks.delete(nd); };
-      $('esPen').onclick = () => { PEN = !PEN; $('esPen').textContent = PEN ? '✏️ 표시 끝내기' : '✏️ 손으로 표시'; showPages($('esPgs'), st.pis, PEN); };
+      $('esPen').onclick = () => { PEN = !PEN; $('esPen').textContent = PEN ? '표시 끝내기' : '손으로 표시'; showPages($('esPgs'), st.pis, PEN); };
       $('esUndo').onclick = () => { for (const pi of [...st.pis].reverse()) if (ES.ink[pi] && ES.ink[pi].length) { ES.ink[pi].pop(); break; } showPages($('esPgs'), st.pis, PEN); };
     }
     $('esPrev').onclick = () => n ? scrStep(n - 1) : scrStart();
@@ -3991,7 +3991,7 @@ return tinf_uncompress;
       ${no.length ? `<p style="background:#fdecea;border-radius:8px;padding:8px 10px;color:#b00010">'동의하지 않음'을 고른 항목이 있습니다: ${esc2(no.join(', '))}<br>필수 항목에 동의하지 않으면 계약 진행이 어려울 수 있습니다. 담당자에게 확인해 주세요.</p>` : ''}
       <label class="ag"><input type="checkbox" id="esAg"> <span>${RCPT() ? `${esc2(V().custName || '고객')}은(는) 위 차량을 인도받으며 인수증의 모든 항목을 직접 확인했고, 체크 · 표시 · 사진으로 남긴 내용이 인도 시점의 차량 상태임을 확인합니다. 서명은 본인이 직접 했습니다.` : (isChain() && ES.who !== 'c' ? `${esc2(me)}은(는) ${ROLE[ES.who]}${ES.who === 'g' ? '으로서' : '로서'} 위 계약의 내용을 확인했고, ${ES.who === 'g' ? '연대보증' : '추가운전자 등록'}에 동의하며 전자서명합니다. 서명은 본인이 직접 했습니다.` : `${esc2(isChain() ? me : people().map(x => x[1]).join(', '))}은(는) 계약서 · 약관 · 확인서의 내용을 모두 읽고 이해했으며, 전자서명으로 계약을 체결하는 데 동의합니다. 서명은 본인이 직접 했습니다.`)}</span></label>
       ${RCPT() ? '' : `<p style="font-size:13.5px;color:#555">전자서명 계약은 계약 후 <b>본인서명사실확인서</b>(주민센터 발급${who.g ? ', 계약자 · 연대보증인 각 1부' : ''})를 제출해 보완합니다.</p>`}
-      <details id="esPrevw"><summary>📄 완성본 미리보기 (선택)</summary><div id="esAll"></div></details><div class="tip" id="esTip"></div></div>`
+      <details id="esPrevw"><summary>완성본 미리보기 (선택)</summary><div id="esAll"></div></details><div class="tip" id="esTip"></div></div>`
       + bar(`<button type="button" class="btn ghost" id="esPrev">◀ 서명 다시</button><button type="button" class="btn" id="esFin">${nxt ? '서명 완료 · 다음 서명자에게' : '서명 완료 · PDF 저장'}</button>`);
     ov.scrollTop = 0;
     const pv = $('esPrevw'); pv.ontoggle = () => { if (pv.open && !$('esAll').childElementCount) showPages($('esAll'), STEPS.flatMap(st => st.pis).concat(pagesNow()).filter((x, i, a) => a.indexOf(x) === i).sort((a, b) => pagesNow().indexOf(a) - pagesNow().indexOf(b))); };
@@ -4095,7 +4095,7 @@ return tinf_uncompress;
     const msg = add ? msgAdd : RCPT() && !add ? `[탄다 차량 인수증] ${v.custName || ''} 고객님, 차량을 받으시면서 아래 링크를 눌러 인수증을 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 인수증 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}` : add ? `[탄다 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자(${v.adName || ''}) 등록 신청서입니다. 아래 링크를 눌러 확인하고 서명해 주세요. 서명 후 추가운전자에게 서명 링크를 보내게 됩니다. (링크 유효 14일)\n${url}` : `[탄다 전자계약] ${v.custName || ''} 고객님, 아래 링크를 눌러 장기렌트 계약서를 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 계약서 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}`;
     lb.hidden = false;
     lb.innerHTML = `<b>고객에게 보낼 서명 링크</b><textarea id="esLinkTx" readonly style="width:100%;height:96px;margin:6px 0;font-size:12px;box-sizing:border-box">${esc2(msg)}</textarea>
-      ${String(v.phone || '').replace(/\D/g, '').length >= 10 ? `<a class="btn" id="esSmsL" href="sms:${String(v.phone).replace(/\D/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}" style="display:block;text-align:center;text-decoration:none;margin-bottom:6px">📱 ${esc2(v.custName || '고객')}님(${esc2(v.phone)})에게 문자로 보내기</a>` : ''}<div style="display:flex;gap:6px"><button type="button" class="btn ghost" id="esCopy" style="flex:1">메시지 복사</button><button type="button" class="btn ghost" id="esShareL" style="flex:1">카톡 등으로 보내기</button></div><div style="margin-top:4px;font-size:12.5px;color:#b45309">카톡으로 보내면 링크가 길어 열리지 않는 경우가 있습니다. <b>문자로 보내기</b>를 권합니다.</div>
+      ${String(v.phone || '').replace(/\D/g, '').length >= 10 ? `<a class="btn" id="esSmsL" href="sms:${String(v.phone).replace(/\D/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}" style="display:block;text-align:center;text-decoration:none;margin-bottom:6px">${esc2(v.custName || '고객')}님(${esc2(v.phone)})에게 문자로 보내기</a>` : ''}<div style="display:flex;gap:6px"><button type="button" class="btn ghost" id="esCopy" style="flex:1">메시지 복사</button><button type="button" class="btn ghost" id="esShareL" style="flex:1">카톡 등으로 보내기</button></div><div style="margin-top:4px;font-size:12.5px;color:#b45309">카톡으로 보내면 링크가 길어 열리지 않는 경우가 있습니다. <b>문자로 보내기</b>를 권합니다.</div>
       <div id="esLinkSt" style="margin-top:6px;color:#555">고객 휴대폰에서 링크를 열면 계약서 확인 · 서명 화면이 바로 나옵니다. 계약 내용을 바꾸면 링크를 다시 만들어 보내세요.</div>`;
     const tx = $('esLinkTx'), st2 = t => { $('esLinkSt').textContent = t; };
     $('esCopy').onclick = async () => { try { await navigator.clipboard.writeText(msg); st2('복사했습니다. 카톡 고객 대화방에 붙여넣어 보내세요.'); } catch (e) { tx.focus(); tx.select(); tx.setSelectionRange(0, 99999); let ok2 = false; try { ok2 = document.execCommand('copy'); } catch (e2) {} st2(ok2 ? '복사했습니다. 카톡 고객 대화방에 붙여넣어 보내세요.' : '자동 복사가 막혀 있습니다. 위 글을 길게 눌러 전체 선택 → 복사해 주세요.'); } };
@@ -4111,13 +4111,13 @@ return tinf_uncompress;
     const toStaff = `[탄다 전자계약] ${v.custName || ''}님 계약 — ${ROLE[ES.who]} 서명 완료. 아래 링크를 열어 ${ROLE[nx]} ${nm}님(${ph})과 통화로 본인 확인${nx === 'g' ? ' · 보증 내용 설명' : ''}을 한 뒤 서명 링크를 보내 주세요. (영업사원 로그인 필요)\n${rurl}`;
     const sms = (num, body) => `sms:${String(num).replace(/[^\d]/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(body)}`;
     ES.lastHand = { toNext, toStaff, url };
-    ov.innerHTML = `<div class="in"><h2>✅ 서명했습니다</h2><p>다음은 <b>${ROLE[nx]} ${esc2(nm)}</b>님 차례입니다. 아래 방법 중 하나로 서명 링크를 보내 주세요. 마지막 서명자가 서명을 마치면 완성된 계약서 PDF를 담당 영업사원에게 보냅니다.</p>
+    ov.innerHTML = `<div class="in"><h2>서명했습니다</h2><p>다음은 <b>${ROLE[nx]} ${esc2(nm)}</b>님 차례입니다. 아래 방법 중 하나로 서명 링크를 보내 주세요. 마지막 서명자가 서명을 마치면 완성된 계약서 PDF를 담당 영업사원에게 보냅니다.</p>
       ${nx === 'g' ? '<p style="background:#fff7e0;border-radius:8px;padding:8px 10px">연대보증인 서명은 <b>담당 영업사원이 보증인 본인과 통화해 확인하고 보증 내용을 설명한 뒤</b> 보냅니다. 아래 버튼으로 담당 영업사원에게 보내 주세요.</p><div hidden>' : ''}<h3 class="sh">${ROLE[nx]}에게 바로 보내기</h3>
-      ${ph ? `<a class="btn" id="esSmsN" href="${sms(ph, toNext)}" style="display:block;text-align:center;text-decoration:none;margin:6px 0">📱 ${esc2(nm)}님(${esc2(ph)})에게 문자 보내기</a>` : ''}
-      <button type="button" class="btn ghost" id="esShareN" style="width:100%;margin:6px 0">💬 카톡 등으로 ${esc2(nm)}님에게 보내기</button>
+      ${ph ? `<a class="btn" id="esSmsN" href="${sms(ph, toNext)}" style="display:block;text-align:center;text-decoration:none;margin:6px 0">${esc2(nm)}님(${esc2(ph)})에게 문자 보내기</a>` : ''}
+      <button type="button" class="btn ghost" id="esShareN" style="width:100%;margin:6px 0">카톡 등으로 ${esc2(nm)}님에게 보내기</button>
       ${nx === 'g' ? '</div>' : ''}<h3 class="sh">담당 영업사원을 거쳐 보내기</h3><p style="font-size:13.5px">영업사원이 확인한 뒤 ${ROLE[nx]}에게 전달합니다.</p>
-      ${r.phone ? `<a class="btn ghost" id="esSmsS" href="${sms(r.phone, toStaff)}" style="display:block;text-align:center;text-decoration:none;margin:6px 0">👤 담당 ${esc2(r.staff || '')}에게 문자 보내기</a>` : ''}
-      <button type="button" class="btn ghost" id="esShareS" style="width:100%;margin:6px 0">💬 카톡 등으로 담당자에게 보내기</button>
+      ${r.phone ? `<a class="btn ghost" id="esSmsS" href="${sms(r.phone, toStaff)}" style="display:block;text-align:center;text-decoration:none;margin:6px 0">담당 ${esc2(r.staff || '')}에게 문자 보내기</a>` : ''}
+      <button type="button" class="btn ghost" id="esShareS" style="width:100%;margin:6px 0">카톡 등으로 담당자에게 보내기</button>
       <details style="margin-top:8px" ${nx === 'g' ? 'hidden' : ''}><summary>링크 직접 복사</summary><textarea id="esNxTx" readonly style="width:100%;height:90px;font-size:12px;box-sizing:border-box">${esc2(toNext)}</textarea><button type="button" class="btn ghost" id="esCopyN" style="width:100%">메시지 복사</button></details>
       <div class="tip" id="esTip"></div></div>` + bar(`<button type="button" class="btn ghost" id="esPrev">◀ 돌아가기</button>`);
     ov.scrollTop = 0;
@@ -4129,16 +4129,16 @@ return tinf_uncompress;
   async function scrSaved() {
     ov.hidden = false; document.body.style.overflow = 'hidden';
     const r = ES.remote || {};
-    ov.innerHTML = `<div class="in"><h2>✅ 서명을 마쳤습니다</h2><p>서명된 계약서 PDF를 만들고 있습니다. 잠시 기다려 주세요…</p><div id="esSv"></div>
+    ov.innerHTML = `<div class="in"><h2>서명을 마쳤습니다</h2><p>서명된 계약서 PDF를 만들고 있습니다. 잠시 기다려 주세요…</p><div id="esSv"></div>
       ${kv([['담당 영업사원', r.staff], ['연락처', r.phone]])}<p style="font-size:13.5px;color:#555">본인서명사실확인서(주민센터 발급)는 담당 영업사원 안내에 따라 따로 제출해 주세요.</p><div class="tip" id="esTip"></div></div>`
-      + bar(`<button type="button" class="btn ghost" id="esResave">PDF 다시 저장</button><button type="button" class="btn" id="esSendP" disabled>📤 담당자에게 PDF 보내기</button>`);
+      + bar(`<button type="button" class="btn ghost" id="esResave">PDF 다시 저장</button><button type="button" class="btn" id="esSendP" disabled>담당자에게 PDF 보내기</button>`);
     $('esResave').onclick = () => { window.__lastPdf = null; ADDK() ? esAddPdf() : $('btnPdf').click(); wait(); };
     $('esSendP').onclick = async () => { const lp = window.__lastPdf; if (!lp) return;
       const f = new File([lp.blob], lp.name, { type: 'application/pdf' });
       try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: lp.name }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
       $('esTip').textContent = '이 휴대폰에서는 바로 보내기가 안 됩니다. 카카오톡 담당자 대화방에서 [+] → [파일]로 저장된 PDF를 첨부해 보내 주세요.'; };
     async function wait() { for (let i = 0; i < 240 && !window.__lastPdf; i++) await new Promise(r2 => setTimeout(r2, 250));
-      const lp = window.__lastPdf; $('esSv').innerHTML = lp ? `<p style="background:#e8f3ec;border-radius:8px;padding:10px 12px"><b>${esc2(lp.name)}</b><br>이 휴대폰의 다운로드(파일) 폴더에 저장했습니다. 아래 <b>[📤 담당자에게 PDF 보내기]</b>를 눌러 카카오톡으로 담당 영업사원에게 보내 주세요.</p>` : '<p style="color:#b00010">PDF를 만들지 못했습니다. [PDF 다시 저장]을 눌러 주세요.</p>';
+      const lp = window.__lastPdf; $('esSv').innerHTML = lp ? `<p style="background:#e8f3ec;border-radius:8px;padding:10px 12px"><b>${esc2(lp.name)}</b><br>이 휴대폰의 다운로드(파일) 폴더에 저장했습니다. 아래 <b>[담당자에게 PDF 보내기]</b>를 눌러 카카오톡으로 담당 영업사원에게 보내 주세요.</p>` : '<p style="color:#b00010">PDF를 만들지 못했습니다. [PDF 다시 저장]을 눌러 주세요.</p>';
       $('esSendP').disabled = !lp; ov.querySelector('h2 + p').hidden = true; }
     wait();
   }
@@ -4151,7 +4151,7 @@ return tinf_uncompress;
     document.body.style.overflow = 'hidden'; ov.hidden = false;
     ov.innerHTML = `<div class="in"><button class="x" id="esX">닫기</button><h2>추가운전자 등록 신청서</h2>
       <p>작성한 계약서를 불러오면 임차인 · 차량 · 계약기간이 채워집니다.</p>
-      <label class="btn ghost" style="display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;margin:6px 0 10px">📄 계약서 불러오기 (저장한 PDF · 종이 계약서 사진)<input type="file" id="esAdLoad" multiple accept="image/*,.pdf" hidden></label><div class="tip" id="esAdLd"></div>
+      <label class="btn ghost" style="display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;margin:6px 0 10px">계약서 불러오기 (저장한 PDF · 종이 계약서 사진)<input type="file" id="esAdLoad" multiple accept="image/*,.pdf" hidden></label><div class="tip" id="esAdLd"></div>
       ${kv([['차종', carName(v)], ['계약기간', v.delivery && v.expiry ? `${v.delivery} ~ ${v.expiry}` : v.term ? `${v.term}개월` : '']])}
       <div class="g2" style="margin-top:8px">${F.map(([k, l, t]) => `<label>${l}<input data-k="${k}" ${t ? `type="${t}"` : ''} value="${esc2(v[k] || '')}"></label>`).join('')}</div>
       <p style="font-size:13px;color:#555"><b>추가운전자 정보는 고객(임차인)이 링크에서 직접 입력</b>하고, 운전면허증 사본은 따로 받아 주세요. 임차인과 추가운전자가 모두 서명해야 합니다.</p><div class="tip" id="esTip"></div></div>`
@@ -4205,7 +4205,7 @@ return tinf_uncompress;
       ov.innerHTML = `<div class="in"><button class="x" id="esX">닫기</button><h2>${ROLE[nx]} 서명 링크 보내기</h2>
         ${kv([['임차인', v.custName], ['차량', carName(v)], ['서명 완료', done], [`다음: ${ROLE[nx]}`, `${nm || ''} · ${ph}`]])}
         <label class="ag"><input type="checkbox" id="esVf"> <span>${chk}</span></label>
-        <div id="esVfBtns" hidden><a class="btn" id="esVfSms" style="display:block;text-align:center;text-decoration:none;margin:6px 0">📱 ${esc2(nm || '')}님에게 문자 보내기</a><button type="button" class="btn ghost" id="esVfShare" style="width:100%;margin:6px 0">💬 카톡 등으로 보내기</button>
+        <div id="esVfBtns" hidden><a class="btn" id="esVfSms" style="display:block;text-align:center;text-decoration:none;margin:6px 0">${esc2(nm || '')}님에게 문자 보내기</a><button type="button" class="btn ghost" id="esVfShare" style="width:100%;margin:6px 0">카톡 등으로 보내기</button>
         <textarea id="esVfTx" readonly style="width:100%;height:90px;font-size:12px;box-sizing:border-box"></textarea></div><div class="tip" id="esTip"></div></div>`;
       $('esX').onclick = close;
       $('esVf').onchange = async e => {
