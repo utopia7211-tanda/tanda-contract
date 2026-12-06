@@ -4,7 +4,10 @@
 <base href="../">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>탄다 계약서 작성기</title>
+<title>에이원렌탈 계약서</title>
+<meta property="og:title" content="에이원렌탈 계약서">
+<meta property="og:site_name" content="에이원렌탈">
+<meta property="og:description" content="장기렌트 계약서 확인 · 서명">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -4120,8 +4123,8 @@ return tinf_uncompress;
     const ps = RCPT() && !add ? { s: ES.preS } : null; ES.preS = null;
     const v = V(), code = await linkPack({ t: TYPE, m: MODE, v: VALS[TYPE], sel: SHEET_SEL[TYPE], at: new Date().toISOString(), es: 1, ...(ps ? { ps } : {}), ...(add ? { ch: { who: 'c', kind: 'add', prev: {}, c: [], u: [], a: [] } } : {}) });
     const url = GHB + '?v=' + Date.now().toString(36) + '#e=' + code;
-    const msgAdd = `[탄다 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자 등록 신청서입니다. 아래 링크를 눌러 추가운전자 정보를 입력하고 서명해 주세요. 서명 후 담당자가 추가운전자에게 서명 링크를 보내 드립니다. 추가운전자 운전면허증 사본은 담당자에게 따로 보내 주세요. (링크 유효 14일)\n${url}`;
-    const msg = add ? msgAdd : RCPT() && !add ? `[탄다 차량 인수증] ${v.custName || ''} 고객님, 차량을 받으시면서 아래 링크를 눌러 인수증을 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 인수증 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}` : add ? `[탄다 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자(${v.adName || ''}) 등록 신청서입니다. 아래 링크를 눌러 확인하고 서명해 주세요. 서명 후 추가운전자에게 서명 링크를 보내게 됩니다. (링크 유효 14일)\n${url}` : `[탄다 전자계약] ${v.custName || ''} 고객님, 아래 링크를 눌러 장기렌트 계약서를 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 계약서 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}`;
+    const msgAdd = `[에이원렌탈 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자 등록 신청서입니다. 아래 링크를 눌러 추가운전자 정보를 입력하고 서명해 주세요. 서명 후 담당자가 추가운전자에게 서명 링크를 보내 드립니다. 추가운전자 운전면허증 사본은 담당자에게 따로 보내 주세요. (링크 유효 14일)\n${url}`;
+    const msg = add ? msgAdd : RCPT() && !add ? `[에이원렌탈 차량 인수증] ${v.custName || ''} 고객님, 차량을 받으시면서 아래 링크를 눌러 인수증을 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 인수증 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}` : add ? `[에이원렌탈 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자(${v.adName || ''}) 등록 신청서입니다. 아래 링크를 눌러 확인하고 서명해 주세요. 서명 후 추가운전자에게 서명 링크를 보내게 됩니다. (링크 유효 14일)\n${url}` : `[에이원렌탈 전자계약] ${v.custName || ''} 고객님, 아래 링크를 눌러 장기렌트 계약서를 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 계약서 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}`;
     lb.hidden = false;
     lb.innerHTML = `<b>고객에게 보낼 서명 링크</b><textarea id="esLinkTx" readonly style="width:100%;height:96px;margin:6px 0;font-size:12px;box-sizing:border-box">${esc2(msg)}</textarea>
       ${String(v.phone || '').replace(/\D/g, '').length >= 10 ? `<a class="btn" id="esSmsL" href="sms:${String(v.phone).replace(/\D/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}" style="display:block;text-align:center;text-decoration:none;margin-bottom:6px">${esc2(v.custName || '고객')}님(${esc2(v.phone)})에게 문자로 보내기</a>` : ''}<div style="display:flex;gap:6px"><button type="button" class="btn ghost" id="esCopy" style="flex:1">메시지 복사</button><button type="button" class="btn ghost" id="esShareL" style="flex:1">카톡 등으로 보내기</button></div><div style="margin-top:4px;font-size:12.5px;color:#b45309">카톡으로 보내면 링크가 길어 열리지 않는 경우가 있습니다. <b>문자로 보내기</b>를 권합니다.</div>
@@ -4136,8 +4139,8 @@ return tinf_uncompress;
     for (const w of Object.keys(mine())) prev[w] = { st: ES.st[w], at: ES.at[w], dev: navigator.userAgent.replace(/Mozilla\/5\.0 |\(KHTML, like Gecko\) |Version\/[\d.]+ /g, '').slice(0, 90) };
     const code = await linkPack({ t: TYPE, m: MODE, v: VALS[TYPE], sel: SHEET_SEL[TYPE], at: ES.linkAt || new Date().toISOString(), es: 1, ch: { who: nx, prev, c: [...ES.checks], u: [...ES.used], a: [...ES.ad], kind: ES.kind || '', vf: ES.vf || [] } });
     const url = GHB + '?v=' + Date.now().toString(36) + '#e=' + code, rurl = GHB + '?v=' + Date.now().toString(36) + '#r=' + code, nm = nameOf(nx) || '', ph = String((nx === 'g' ? v.gPhone : v.adPhone) || ''), r = ES.remote || {};
-    const toNext = `[탄다 전자계약] ${nm}님, ${v.custName || ''}님의 장기렌트 계약에 ${ROLE[nx]}${nx === 'g' ? '으로' : '로'} 서명이 필요합니다. 아래 링크를 눌러 내용을 확인하고 서명해 주세요. (담당 ${r.staff || ''} ${r.phone || ''} · 링크 유효 14일)\n${url}`;
-    const toStaff = `[탄다 전자계약] ${v.custName || ''}님 계약 — ${ROLE[ES.who]} 서명 완료. 아래 링크를 열어 ${ROLE[nx]} ${nm}님(${ph})과 통화로 본인 확인${nx === 'g' ? ' · 보증 내용 설명' : ''}을 한 뒤 서명 링크를 보내 주세요. (영업사원 로그인 필요)\n${rurl}`;
+    const toNext = `[에이원렌탈 전자계약] ${nm}님, ${v.custName || ''}님의 장기렌트 계약에 ${ROLE[nx]}${nx === 'g' ? '으로' : '로'} 서명이 필요합니다. 아래 링크를 눌러 내용을 확인하고 서명해 주세요. (담당 ${r.staff || ''} ${r.phone || ''} · 링크 유효 14일)\n${url}`;
+    const toStaff = `[에이원렌탈 전자계약] ${v.custName || ''}님 계약 — ${ROLE[ES.who]} 서명 완료. 아래 링크를 열어 ${ROLE[nx]} ${nm}님(${ph})과 통화로 본인 확인${nx === 'g' ? ' · 보증 내용 설명' : ''}을 한 뒤 서명 링크를 보내 주세요. (영업사원 로그인 필요)\n${rurl}`;
     const sms = (num, body) => `sms:${String(num).replace(/[^\d]/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(body)}`;
     ES.lastHand = { toNext, toStaff, url };
     ov.innerHTML = `<div class="in"><h2>서명했습니다</h2><p>다음은 <b>${ROLE[nx]} ${esc2(nm)}</b>님 차례입니다. 아래 방법 중 하나로 서명 링크를 보내 주세요. 마지막 서명자가 서명을 마치면 완성된 계약서 PDF를 담당 영업사원에게 보냅니다.</p>
@@ -4247,7 +4250,7 @@ return tinf_uncompress;
         if (!e.target.checked) { $('esVfBtns').hidden = true; return; }
         o.ch.vf = [...(o.ch.vf || []), { by: me, role: nx, at: new Date().toISOString() }];
         const code = await linkPack(o), url = GHB + '?v=' + Date.now().toString(36) + '#e=' + code;
-        const msg = `[탄다 전자계약] ${nm || ''}님, ${v.custName || ''}님의 장기렌트 ${o.ch.kind === 'add' ? '추가운전자 등록 신청서' : '계약'}에 ${ROLE[nx]}${nx === 'g' ? '으로' : '로'} 서명이 필요합니다. 아래 링크를 눌러 내용을 확인하고 서명해 주세요. (담당 ${me} · 링크 유효 14일)\n${url}`;
+        const msg = `[에이원렌탈 전자계약] ${nm || ''}님, ${v.custName || ''}님의 장기렌트 ${o.ch.kind === 'add' ? '추가운전자 등록 신청서' : '계약'}에 ${ROLE[nx]}${nx === 'g' ? '으로' : '로'} 서명이 필요합니다. 아래 링크를 눌러 내용을 확인하고 서명해 주세요. (담당 ${me} · 링크 유효 14일)\n${url}`;
         $('esVfTx').value = msg; $('esVfSms').href = `sms:${ph.replace(/[^\d]/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}`; $('esVfBtns').hidden = false;
         $('esVfShare').onclick = async () => { try { await navigator.share({ text: msg }); } catch (x) { try { await navigator.clipboard.writeText(msg); $('esTip').textContent = '복사했습니다. 카톡 대화방에 붙여넣어 보내세요.'; } catch (y) { $('esVfTx').select(); } } };
       };
