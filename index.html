@@ -963,6 +963,7 @@ function buildForm() {
 }
 function syncForm() {
   const V = VALS[TYPE];
+  { const fe = document.querySelector('#form .f[data-k="empPromo"]'); if (fe) fe.style.display = V.empPromo === '적용' ? '' : 'none'; }   // 임직원 특별 상품 특약: 임직원 상품 코드로 '적용'된 계약에만 보임 (일반 고객은 숨김)
   for (const [, items] of sections()) for (const [k, , t] of items) {
     if (t === 'radio') { document.querySelectorAll(`.radios label`).forEach(l => { const inp = l.querySelector('input'); if (inp.name === 'in_' + k) l.classList.toggle('on', V[k] === l.dataset.v); }); continue; }
     const el = $('in_' + k); if (!el) continue;
@@ -1004,7 +1005,7 @@ function buildSheets() {
   const L = LAYOUT[TYPE], sel = SHEET_SEL[TYPE];
   const names = [...new Set(pageOrder(L).map(i => L.pages[i].sheet))].filter(n => !DROP_SHEETS.has(n));
   names.forEach(n => { if (!(n in sel)) sel[n] = n !== '친환경특약' && n !== ADD_SHEET && n !== EMPF_SHEET && !RCPT_SHEETS(n); });
-  const shown = (MODE === 'receipt' ? names.filter(RCPT_SHEETS) : names).filter(n => n !== USED_SHEET);   // 중고차확인서는 계약 구분이 중고차면 자동 포함
+  const shown = (MODE === 'receipt' ? names.filter(RCPT_SHEETS) : names).filter(n => n !== USED_SHEET && (n !== EMPF_SHEET || VALS[TYPE].empPromo === '적용'));   // 임직원 특약은 적용 계약에만 목록에 보임   // 중고차확인서는 계약 구분이 중고차면 자동 포함
   $('sheets').innerHTML = shown.map(n => `<label><input type="checkbox" data-s="${n}" ${(MODE === 'receipt' ? RSEL[n] !== false : sel[n]) ? 'checked' : ''}>${n}</label>`).join('');
   $('btnGuide').style.display = MODE === 'receipt' ? '' : 'none';
   $('sheetHint').textContent = MODE === 'receipt' ? '차량 인도 시 필요한 서류를 골라 저장합니다. 사고대응가이드는 고객에게 따로 보낼 수 있도록 인수증과 별도 파일로 저장됩니다. 계약사실확인원은 고객의 주차등록·하이패스 등록용입니다.' : "인수증·인수증별첨·청구스케쥴은 차량 인도 시 작성하므로 기본으로 빠져 있습니다(빈 양식이 필요하면 체크). 친환경특약은 보조금 '적용' 시 자동 선택됩니다.";
