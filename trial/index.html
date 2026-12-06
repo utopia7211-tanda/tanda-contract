@@ -2342,7 +2342,7 @@ $('btnPdf').onclick = async () => {
     if (window.esAudit) await window.esAudit(pdf, book);
     const V = VALS[TYPE]; const clean = s => String(s || '').replace(/[\\/:*?"<>|]/g, '').trim();
     const rvSealed = await rvSeal(V);
-    const name = `${TYPE === 'cf' ? 'CF' : isUsed() ? '탄다중고' : '탄다'}${MODE === 'receipt' ? '인수증' : '계약서'}_${clean(V.custName) || '고객'}_${clean(V.model)}_${(V.writeDate || today()).replace(/-/g, '').slice(2)}${window.ESIGN && ESIGN.done ? '_전자서명' : ''}.pdf`;
+    const name = `${TYPE === 'cf' ? 'CF' : isUsed() ? '에이원렌탈중고' : '에이원렌탈'}${MODE === 'receipt' ? '인수증' : '계약서'}_${clean(V.custName) || '고객'}_${clean(V.model)}_${(V.writeDate || today()).replace(/-/g, '').slice(2)}${window.ESIGN && ESIGN.done ? '_전자서명' : ''}.pdf`;
     try { pdf.setProperties({ title: name.replace(/\.pdf$/, ''), subject: 'TANDA 계약서 작성기', creator: 'A1렌탈 TANDA', keywords: 'TANDA1:' + b64u(JSON.stringify({ t: TYPE, v: rvStrip(VALS[TYPE]) })) + (rvSealed ? ' TANDA1R:' + rvSealed : '') }); } catch (e) {}
     const blob = pdf.output('blob'); window.__lastPdf = { blob, name, at: Date.now() }; const dl = await downloads();
     if (dl === undefined) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); status('stPdf', `${name} 저장을 시작했습니다${nAtt ? ` (첨부 ${nAtt}장 포함)` : ''}.${MODE === 'contract' && dkPending() ? ` 계약 시 제출서류 ${dkPending()}개를 아직 받지 않았습니다(체크리스트 확인).` : ''}${MODE === 'contract' ? '\n▶ 차량인도시 "인수증"버튼을 눌러 계약서류 작성을 완료하세요.' : ''}`, 'ok'); }
@@ -2364,7 +2364,7 @@ async function saveGuide(prev) {
     const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'landscape', compress: true }), c = document.createElement('canvas');
     for (let n = 0; n < pages.length; n++) { status('stPdf', `${pre}사고대응가이드 만드는 중… ${n + 1}/${pages.length}`); await renderPage(TYPE, pages[n], c, 1, book, new Set()); if (n) pdf.addPage('a4', 'landscape'); pdf.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 297, 210, undefined, 'FAST'); }
     const V = VALS[TYPE], clean = s => String(s || '').replace(/[\\/:*?"<>|]/g, '').trim();
-    const name = `탄다_사고대응가이드_${clean(V.custName) || '고객'}${filledV(V.plate) ? '_' + clean(V.plate) : ''}.pdf`;
+    const name = `에이원렌탈_사고대응가이드_${clean(V.custName) || '고객'}${filledV(V.plate) ? '_' + clean(V.plate) : ''}.pdf`;
     try { pdf.setProperties({ title: name.replace(/\.pdf$/, ''), subject: 'TANDA 사고 대응 가이드', creator: 'A1렌탈 TANDA' }); } catch (e) {}
     await savePdfBlob(pdf.output('blob'), name, filledV(V.staff) ? '' : ' (영업담당자 이름·연락처가 비어 있어 빈칸으로 나갑니다)');
     if (pre) status('stPdf', pre + $('stPdf').textContent, $('stPdf').classList.contains('err') ? 'err' : 'ok');
@@ -4213,7 +4213,7 @@ return tinf_uncompress;
       await renderPage(TYPE, addIdx(), c, 2, book, checks);
       pdf.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297, undefined, 'FAST'); if (!paper) await window.esAudit(pdf, book);
       const v = V(), clean = x => String(x || '').replace(/[\\/:*?"<>|]/g, '').trim();
-      const name = `탄다추가운전자신청서_${clean(v.custName) || '고객'}_${clean(v.adName) || '운전자'}_${today().replace(/-/g, '').slice(2)}${paper ? '' : '_전자서명'}.pdf`;
+      const name = `에이원렌탈추가운전자신청서_${clean(v.custName) || '고객'}_${clean(v.adName) || '운전자'}_${today().replace(/-/g, '').slice(2)}${paper ? '' : '_전자서명'}.pdf`;
       const blob = pdf.output('blob'); window.__lastPdf = { blob, name, at: Date.now() }; const dl = await downloads();
       if (dl === undefined) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
       else if (dl) { try { await dl.save({ filename: name, data: blob }); } catch (e) { if (!(e && e.code === 'declined')) offerFile(blob, name); } }
