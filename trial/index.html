@@ -3914,7 +3914,7 @@ return tinf_uncompress;
   async function termsView(el, pis) {
     el.innerHTML = ''; const L = LAYOUT[TYPE];
     for (const pi of pis) { const im = await loadImg(L.pages[pi].img); const W = im.width, H = im.height, s = W / 2481;
-      for (const [x0, x1] of [[60, 1250], [1230, 2420]]) { const top = 215 * s, bot = 3425 * s, c = document.createElement('canvas'); c.width = (x1 - x0) * s; c.height = bot - top;
+      for (const [x0, x1] of [[95, 1192], [1195, 2292]]) { const top = 215 * s, bot = 3425 * s, c = document.createElement('canvas'); c.width = (x1 - x0) * s; c.height = bot - top;
         c.getContext('2d').drawImage(im, x0 * s, top, (x1 - x0) * s, bot - top, 0, 0, c.width, c.height); c.className = 'pg'; c.style.marginBottom = '8px'; el.appendChild(c); } }
   }
   // 손상 사진
