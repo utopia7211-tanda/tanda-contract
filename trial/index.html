@@ -496,7 +496,7 @@ const LAYOUT = { gen: window.LAYOUT_gen, cf: window.LAYOUT_cf };
   }
 })();
 // 인수증 모드 추가 서류: 계약사실확인원(세로) · 사고대응가이드(가로 9쪽) — 맨 뒤에 붙임(기존 칸 번호 영향 없음)
-const GUAR_SHEET = '연대보증약정서', CGUIDE_SHEET = '고객 안내문', CERT_SHEET = '계약사실확인원', GUIDE_SHEET = '사고대응가이드', USED_SHEET = '중고차확인서', ADD_SHEET = '추가운전자신청서', EMG_SHEET = '비상연락처동의서', EMPF_SHEET = '임직원특약';
+const GUAR_SHEET = '연대보증약정서', CGUIDE_SHEET = '고객 안내문', CERT_SHEET = '계약사실확인원', GUIDE_SHEET = '사고대응가이드', USED_SHEET = '중고차확인서', ADD_SHEET = '추가운전자신청서', EMG_SHEET = '비상연락처동의서', EMPF_SHEET = '임직원특약', EXT_SHEET = '연장신청서(작성)';
 const XBOX = {"empf.webp":{"no":[947,220,1177,244],"custName":[229,347,619,395],"plate":[789,347,1179,395],"car":[229,395,1179,443],"delivery":[229,443,619,491],"term":[789,443,1179,491],"date":[0,1040,1241,1074],"sigCust":[491,1100,791,1136]},"emerg.webp":{"no":[947,220,1177,244],"custName":[229,307,619,357],"phone":[789,307,1179,357],"plate":[229,357,619,407],"car":[789,357,1179,407],"ec1Name":[229,464,619,514],"ec1Rel":[789,464,1179,514],"ec1Phone":[229,514,1179,564],"ec2Name":[229,621,619,671],"ec2Rel":[789,621,1179,671],"ec2Phone":[229,671,1179,721],"date":[0,1330,1241,1364],"sigCust":[491,1400,791,1436]},"emerg1.webp":{"no":[947,220,1177,244],"custName":[229,307,619,357],"phone":[789,307,1179,357],"plate":[229,357,619,407],"car":[789,357,1179,407],"ec1Name":[229,464,619,514],"ec1Rel":[789,464,1179,514],"ec1Phone":[229,514,1179,564],"date":[0,1173,1241,1207],"sigCust":[491,1243,791,1279]},"cert_gen.webp":{"no":[947,220,1177,244],"custName":[229,323,619,375],"custId":[789,323,1179,375],"ceo":[229,375,619,427],"phone":[789,375,1179,427],"addr":[229,427,1179,479],"plate":[229,757,619,809],"car":[789,757,1179,809],"vin":[229,809,619,861],"color":[789,809,1179,861],"product":[229,922,1179,974],"period":[229,974,1179,1026],"maint":[229,1026,619,1078],"km":[789,1026,1179,1078],"purpose":[229,1078,1179,1130],"date":[0,1360,1241,1394]},"cert_cf.webp":{"no":[947,220,1177,244],"custName":[229,323,619,375],"custId":[789,323,1179,375],"ceo":[229,375,619,427],"phone":[789,375,1179,427],"addr":[229,427,1179,479],"plate":[229,757,619,809],"car":[789,757,1179,809],"vin":[229,809,619,861],"color":[789,809,1179,861],"product":[229,922,1179,974],"period":[229,974,1179,1026],"maint":[229,1026,619,1078],"km":[789,1026,1179,1078],"purpose":[229,1078,1179,1130],"date":[0,1360,1241,1394]},"used_notice.webp":{"no":[947,220,1177,244],"car":[229,323,1179,375],"plate":[229,375,619,427],"vin":[789,375,1179,427],"firstReg":[229,427,619,479],"usedKm":[789,427,1179,479],"usedBuy":[229,479,1179,531],"date":[0,1130,1241,1164],"custName":[453,1205,753,1241]},"guide_01.webp":{"staffLine":[355,698,999,742]},"guide_02.webp":{"staffName":[786,329,1046,357],"staffPhone":[659,398,1102,444],"plate":[121,817,480,857],"car":[506,817,864,857],"insAge":[890,817,1249,857],"deduct":[1275,817,1633,857]},"guide_03.webp":{},"guide_04.webp":{},"guide_05.webp":{},"guide_06.webp":{},"guide_07.webp":{},"guide_08.webp":{},"guide_09.webp":{"staffLine":[497,896,1257,940]},"adddrv.webp":{"no":[947,220,1177,244],"custName":[229,307,619,357],"phone":[789,307,1179,357],"plate":[229,357,619,407],"car":[789,357,1179,407],"period":[229,407,1179,457],"adName":[229,514,619,564],"adBirth":[789,514,1179,564],"adRel":[229,564,619,614],"adPhone":[789,564,1179,614],"adLicense":[229,614,619,664],"adFrom":[789,614,1179,664],"adAddr":[229,664,1179,714],"date":[0,1160,1241,1194],"sigCust":[491,1225,791,1261],"sigDrv":[491,1290,791,1326]}};
 (function addReceiptExtras() {
   for (const t of ['gen', 'cf']) {
@@ -505,6 +505,7 @@ const XBOX = {"empf.webp":{"no":[947,220,1177,244],"custName":[229,347,619,395],
     L.pages.push({ img: 'adddrv.webp', w: 1241, h: 1754, sheet: ADD_SHEET, scale: 1, extra: 'adddrv', noNum: 1 });   // 추가운전자 등록 신청서 (선택 출력) — 사고대응가이드 앞
     for (let i = 1; i <= 9; i++) L.pages.push({ img: `guide_${String(i).padStart(2, '0')}.webp`, w: 1754, h: 1241, sheet: GUIDE_SHEET, scale: 1, extra: 'guide', noNum: 1 });
     L.sheets.push(CERT_SHEET, ADD_SHEET, GUIDE_SHEET);
+    if (t === 'cf') { L.pages.push({ img: 'cf_p21.webp', w: 1241, h: 1754, sheet: EXT_SHEET, scale: 1, extra: 'ext', noNum: 1 }); L.sheets.push(EXT_SHEET); }   // 연장 · 교체 · 반납 신청서 (작성용)
     {   // 비상연락처 등록·동의서 — 개인정보동의 바로 다음 쪽(계약서 묶음에 기본 포함)
       let at = -1; L.pages.forEach((p, i) => { if (p.sheet === '개인정보동의') at = i; }); at += 1;
       L.pages.splice(at, 0, { img: 'emerg1.webp', w: 1241, h: 1754, sheet: EMG_SHEET, scale: 1, extra: 'emerg' });
@@ -711,7 +712,7 @@ const PRODUCTS = { Platinum: ['포함', '포함(6개월)', '포함(11종)', '포
   Select: ['포함', '포함(2개월)', '포함(4종)', '미포함', '포함', '미포함'], Self: ['포함', '미포함', '미포함', '미포함', '미포함', '미포함'] };
 const KM = [10000, 15000, 20000, 25000, 30000, 35000, 40000];
 
-const TIPS = {"empPromo": "임직원 특별 상품으로 계약할 때만 '적용'을 고릅니다. 계약서 바로 다음 쪽에 '임직원 특별 상품 특약'(12개월 의무 사용, 이후 1개월 전 통보 시 위약금 없이 반납)이 들어가고 고객이 동의·서명합니다. 특별상품 심사 페이지에서 보낸 임직원 상품 코드는 자동으로 '적용'됩니다.","ec1Name": "연락이 끊겼을 때 임차인 소재를 확인할 가족·지인입니다. 임차인 본인은 안 됩니다. 계약서 별지 '비상연락처 동의서'에 인쇄되고, 고객이 동의 체크·서명합니다.", "ec1Phone": "비상연락인의 휴대폰번호입니다. 임차인 번호와 같으면 경고합니다.", "ec2Name": "두 번째 비상연락인(선택)입니다. 하나라도 적으면 성명·관계·번호를 모두 적어야 합니다.","writeDate": "계약서를 작성·서명하는 날짜입니다. 표지와 계약번호(TANDALT …)에 들어갑니다.", "serial": "계약번호 끝 4자리입니다. 작성기를 열 때 지금 시각(시·분·초)으로 자동 생성됩니다. 하루를 9초 단위 9,600칸으로 나눈 번호라 같은 날 같은 9초 안에 두 건을 만들지 않는 한 겹치지 않습니다.\n\"새 번호\"를 누르면 그 시각으로 다시 만듭니다. 인수증 작성 때는 계약서에 적힌 번호를 그대로 넣거나, 계약서 PDF를 올리면 자동으로 들어갑니다.", "staff": "계약 담당자 이름·직함입니다. 표지 맨 아래 빨간 선 위에 소속·이름·연락처가 한 줄로 작게 들어갑니다. 한 번 입력하면 이 기기에 기억됩니다.", "carNew": "신차 장기계약 / 중고차 장기계약 중 하나를 고릅니다(표지 체크).", "custName": "계약자 이름입니다. 법인·개인사업자는 사업자등록증의 상호를 적습니다.", "custBirth": "개인은 생년월일(YYYY-MM-DD), 법인은 법인등록번호를 적습니다. 주민등록번호 뒷자리는 적지 않습니다.", "bizNo": "사업자등록번호(000-00-00000)입니다. 개인 고객은 비워 둡니다. 입력하면 대표자명이 필수가 됩니다.", "ceo": "법인·개인사업자의 대표자명입니다.", "license": "계약자(주운전자) 운전면허번호입니다. 예: 11-22-333333-44", "phone": "계약자 휴대폰 번호입니다. 계약 안내와 연체 통지에 쓰입니다.", "addr": "주민등록등본 기준 주소(법인은 본점 소재지)를 적습니다.", "gName": "연대보증인이 있을 때만 입력합니다. 한 칸이라도 입력하면 성명·생년월일·휴대폰·관계·주소가 모두 필수가 됩니다.", "gRel": "연대보증인과 계약자의 관계입니다. 예: 배우자, 부, 대표이사", "coverPhone": "표지에 보일 연락처입니다. 비워 두면 휴대폰번호가 들어갑니다.", "maker": "제조사입니다. 테슬라처럼 FMS를 달 수 없는 차량은 위치관리 방식이 자동으로 \"제조사 앱\"으로 바뀝니다.", "model": "견적서에 적힌 차종·트림 전체 이름을 적습니다.", "extColor": "외장 색상입니다.", "intColor": "내장 색상입니다.", "price": "견적서의 차량 소비자가격(옵션 포함, VAT 포함)입니다.", "qty": "계약 대수입니다. 보통 1대.", "options": "선택 옵션입니다. 없으면 \"없음\".", "subsidy": "전기·수소차 보조금을 받는 계약이면 \"적용\"입니다. 적용하면 보조금 금액이 필수가 되고 친환경특약이 함께 출력됩니다.", "subsidyAmt": "국고 + 지자체 보조금 합계 금액입니다.", "loc": "FMS 단말기를 장착할 수 없는 차량(테슬라 등)은 \"제조사 앱\"을 고릅니다. 계약서 위치정보 특약·확인서·인수증 문구가 앱 기준으로 바뀝니다.", "term": "견적서의 계약기간(개월)입니다.", "rent": "견적서의 월 대여료(VAT 포함)입니다.", "delivery": "계약 시점에 인도일이 정해지지 않았으면 비워 두세요.\n계약서에는 인도일이 \"차량인수증의 인도일\", 만료일이 \"인도일부터 N개월(전날까지)\"로 표시되고, 실제 날짜는 차량 인도 때 작성하는 차량인수증의 인도(인수)일시로 확정됩니다.\n인도일이 확정됐으면 날짜를 넣으세요.", "expiry": "인도일과 계약기간으로 자동 계산됩니다(인도일부터 N개월이 되는 날의 전날).", "deposit": "보증금입니다. 계약 종료 후 정산하고 돌려줍니다. 견적서(심사 조건이 다르면 심사보고서) 금액 그대로 적습니다.", "prepay": "선납금입니다. 대여료 일부를 미리 내는 금액으로 돌려주지 않습니다. 없으면 0.", "km": "연 약정주행거리입니다. 반납 시 초과분은 km당 300원(1만km 초과분 500원).", "cfTerm": "Change Free 개월형입니다. 1기 의무사용기간은 36개월형 12개월, 48개월형 24개월, 60개월형 36개월입니다.", "rent1": "1기(의무사용기간) 월 대여료(VAT 포함)입니다.", "rent2": "2기 연장 시 월 대여료입니다. 연장 신청 때 적용됩니다.", "rent3": "3기 연장 시 월 대여료입니다. 연장 신청 때 적용됩니다.", "extend": "위약금표에 표시할 연장 신청 여부입니다. 모르면 O(기본).", "invoice": "세금계산서 발행 여부입니다. 사업자 고객은 보통 \"발행\".", "bank": "대여료 CMS 자동출금 은행입니다.\n결제일은 매월 차량인도일과 같은 날이며, 계약서에 \"매월 차량인도일과 같은 날 (CMS 자동출금)\"으로 표시됩니다.", "account": "CMS 자동출금 계좌번호입니다.", "holder": "출금 계좌의 예금주입니다. 계약자와 다르면 예금주 동의가 필요합니다.", "email": "세금계산서·안내를 받을 이메일입니다.", "insAge": "보험 운전가능연령입니다. 실제 운전자 중 가장 어린 사람 기준.", "insPD": "대물배상 한도입니다(견적서 기준).", "insPI": "자기신체사고 보상 한도(사망 / 부상)입니다.", "insUM": "무보험차상해 가입 여부입니다.", "insER": "긴급출동 특약 가입 여부입니다.", "deduct": "자차 사고 때 고객이 내는 면책금(고객부담금)입니다. 차량가 8천만원 이상 100만, 1억 이상 150만, 1.5억 이상 200만원(미만 50만원).", "insEmp": "법인·개인사업자 임직원만 운전하도록 제한하는 특약입니다. 가입하면 운전자 범위가 \"임직원 한정\"으로 바뀝니다.", "product": "정비상품입니다. 기본은 Self(고객 자가정비).", "mainDriver": "특약 제1조의 주운전자 성명입니다. 계약자와 다르면 실제로 주로 운전할 사람을 적습니다.", "dTime": "인도 시각입니다. 예: 14:30\n모르면 비워 두면 인수증의 시·분 칸을 고객이 직접 적습니다.", "plate": "번호판 그대로 적습니다. 예: 12가3456, 123가4567. 형식이 틀리면 알려 줍니다.", "vin": "자동차등록증의 차대번호 17자리입니다(영문 I·O·Q는 쓰지 않음). 형식이 틀리면 주황 테두리로 알려 주고 저장되지 않습니다.\n오타가 걱정되면 자동차등록증 사진을 ② 업로드에 올리고 AI로 읽으면 그대로 옮겨집니다(Claude 로그인 필요).", "odo": "고객에게 도착했을 때의 정확한 주행거리는 인수증을 작성하는 지금 알 수 없으므로 비워 두세요.\n출력한 인수증의 빈칸에 고객이 차량을 받으면서 계기판을 보고 직접 적습니다.", "charge": "도착 시점의 주유·충전량은 지금 알 수 없으므로 비워 두세요.\n출력한 인수증의 빈칸에 고객이 차량을 받으면서 직접 적습니다.", "place": "차량을 인도한 장소입니다. 예: 의정부 A1타워, 고객 자택", "gBirth": "연대보증인이 있을 때만 입력합니다. 한 칸이라도 입력하면 성명·생년월일·휴대폰·관계·주소가 모두 필수가 됩니다.", "gPhone": "연대보증인이 있을 때만 입력합니다. 한 칸이라도 입력하면 성명·생년월일·휴대폰·관계·주소가 모두 필수가 됩니다.", "gLicense": "연대보증인이 있을 때만 입력합니다. 한 칸이라도 입력하면 성명·생년월일·휴대폰·관계·주소가 모두 필수가 됩니다.", "gAddr": "연대보증인이 있을 때만 입력합니다. 한 칸이라도 입력하면 성명·생년월일·휴대폰·관계·주소가 모두 필수가 됩니다.", "pay1Date_r": "1회차 대여료를 실제로 낸(낼) 날짜입니다. 계약서를 처음 쓸 때 정한 날짜와 다르면 여기서 고치세요.\n청구스케쥴 1회차의 청구일에만 들어가고, 1회차 사용기간과 2회차부터의 청구일은 차량 인도일 기준 그대로입니다. 비우면 차량 인도일로 표시됩니다.", "delivery_r": "차량 인도일은 인수증의 필수 항목입니다. 비어 있으면 인수증 PDF가 저장되지 않습니다.\n이 날짜가 계약서의 \"차량인수증의 인도일\"이 되어 대여기간·만료일·매월 결제일(CMS 출금일)의 기준이 됩니다.\n청구스케쥴의 회차별 청구일·사용기간도 이 날짜로 계산됩니다.", "depMode": "보증금을 차량 인도 전에 모두 냈으면 \"인도 전 완납\"입니다.\n2번에 나눠 내면 \"2회 분납\"을 고르세요. 1차분은 인도 전 납부(완납)로, 2차분은 2회차 대여료와 함께 청구(예정)로 청구스케쥴에 표시됩니다.", "dep1": "2회 분납일 때 인도 전에 낸 1차 금액입니다. 비우면 보증금의 1/2(천원 단위)로 계산합니다."};
+const TIPS = {"empPromo": "임직원 특별 상품으로 계약할 때만 '적용'을 고릅니다. 계약서 바로 다음 쪽에 '임직원 특별 상품 특약'(12개월 의무 사용, 이후 1개월 전 통보 시 위약금 없이 반납)이 들어가고 고객이 동의·서명합니다. 특별상품 심사 페이지에서 보낸 임직원 상품 코드는 자동으로 '적용'됩니다.","ec1Name": "연락이 끊겼을 때 임차인 소재를 확인할 가족·지인입니다. 임차인 본인은 안 됩니다. 계약서 별지 '비상연락처 동의서'에 인쇄되고, 고객이 동의 체크·서명합니다.", "ec1Phone": "비상연락인의 휴대폰번호입니다. 임차인 번호와 같으면 경고합니다.", "ec2Name": "두 번째 비상연락인(선택)입니다. 하나라도 적으면 성명·관계·번호를 모두 적어야 합니다.","writeDate": "계약서를 작성·서명하는 날짜입니다. 표지와 계약번호(TANDALT …)에 들어갑니다.", "serial": "계약번호 끝 4자리입니다. 작성기를 열 때 지금 시각(시·분·초)으로 자동 생성됩니다. 하루를 9초 단위 9,600칸으로 나눈 번호라 같은 날 같은 9초 안에 두 건을 만들지 않는 한 겹치지 않습니다.\n\"새 번호\"를 누르면 그 시각으로 다시 만듭니다. 인수증 작성 때는 계약서에 적힌 번호를 그대로 넣거나, 계약서 PDF를 올리면 자동으로 들어갑니다.", "staff": "계약 담당자 이름·직함입니다. 표지 맨 아래 빨간 선 위에 소속·이름·연락처가 한 줄로 작게 들어갑니다. 한 번 입력하면 이 기기에 기억됩니다.", "carNew": "신차 장기계약 / 중고차 장기계약 중 하나를 고릅니다(표지 체크).", "custName": "계약자 이름입니다. 법인·개인사업자는 사업자등록증의 상호를 적습니다.", "custBirth": "개인은 생년월일(YYYY-MM-DD), 법인은 법인등록번호를 적습니다. 주민등록번호 뒷자리는 적지 않습니다.", "bizNo": "사업자등록번호(000-00-00000)입니다. 개인 고객은 비워 둡니다. 입력하면 대표자명이 필수가 됩니다.", "ceo": "법인·개인사업자의 대표자명입니다.", "license": "계약자(주운전자) 운전면허번호입니다. 예: 11-22-333333-44", "phone": "계약자 휴대폰 번호입니다. 계약 안내와 연체 통지에 쓰입니다.", "addr": "주민등록등본 기준 주소(법인은 본점 소재지)를 적습니다.", "gName": "연대보증인이 있을 때만 입력합니다. 한 칸이라도 입력하면 성명·생년월일·휴대폰·관계·주소가 모두 필수가 됩니다.", "gRel": "연대보증인과 계약자의 관계입니다. 예: 배우자, 부, 대표이사", "coverPhone": "표지에 보일 연락처입니다. 비워 두면 휴대폰번호가 들어갑니다.", "maker": "제조사입니다. 테슬라처럼 FMS를 달 수 없는 차량은 위치관리 방식이 자동으로 \"제조사 앱\"으로 바뀝니다.", "model": "견적서에 적힌 차종·트림 전체 이름을 적습니다.", "extColor": "외장 색상입니다.", "intColor": "내장 색상입니다.", "price": "견적서의 차량 소비자가격(옵션 포함, VAT 포함)입니다.", "qty": "계약 대수입니다. 보통 1대.", "options": "선택 옵션입니다. 없으면 \"없음\".", "subsidy": "전기·수소차 보조금을 받는 계약이면 \"적용\"입니다. 적용하면 보조금 금액이 필수가 되고 친환경특약이 함께 출력됩니다.", "subsidyAmt": "국고 + 지자체 보조금 합계 금액입니다.", "loc": "FMS 단말기를 장착할 수 없는 차량(테슬라 등)은 \"제조사 앱\"을 고릅니다. 계약서 위치정보 특약·확인서·인수증 문구가 앱 기준으로 바뀝니다.", "term": "견적서의 계약기간(개월)입니다.", "rent": "견적서의 월 대여료(VAT 포함)입니다.", "delivery": "계약 시점에 인도일이 정해지지 않았으면 비워 두세요.\n계약서에는 인도일이 \"차량인수증의 인도일\", 만료일이 \"인도일부터 N개월(전날까지)\"로 표시되고, 실제 날짜는 차량 인도 때 작성하는 차량인수증의 인도(인수)일시로 확정됩니다.\n인도일이 확정됐으면 날짜를 넣으세요.", "expiry": "인도일과 계약기간으로 자동 계산됩니다(인도일부터 N개월이 되는 날의 전날).", "deposit": "보증금입니다. 계약 종료 후 정산하고 돌려줍니다. 견적서(심사 조건이 다르면 심사보고서) 금액 그대로 적습니다.", "prepay": "선납금입니다. 대여료 일부를 미리 내는 금액으로 돌려주지 않습니다. 없으면 0.", "km": "연 약정주행거리입니다. 반납 시 초과분은 km당 300원(1만km 초과분 500원).", "cfTerm": "Change Free 개월형입니다. 1기 의무사용기간은 36개월형 12개월, 48개월형 24개월, 60개월형 36개월입니다.", "rent1": "1기(의무사용기간) 월 대여료(VAT 포함)입니다.", "rent2": "2기 연장 시 월 대여료입니다. 연장 신청 때 적용됩니다.", "rent3": "3기 연장 시 월 대여료입니다. 연장 신청 때 적용됩니다.", "invoice": "세금계산서 발행 여부입니다. 사업자 고객은 보통 \"발행\".", "bank": "대여료 CMS 자동출금 은행입니다.\n결제일은 매월 차량인도일과 같은 날이며, 계약서에 \"매월 차량인도일과 같은 날 (CMS 자동출금)\"으로 표시됩니다.", "account": "CMS 자동출금 계좌번호입니다.", "holder": "출금 계좌의 예금주입니다. 계약자와 다르면 예금주 동의가 필요합니다.", "email": "세금계산서·안내를 받을 이메일입니다.", "insAge": "보험 운전가능연령입니다. 실제 운전자 중 가장 어린 사람 기준.", "insPD": "대물배상 한도입니다(견적서 기준).", "insPI": "자기신체사고 보상 한도(사망 / 부상)입니다.", "insUM": "무보험차상해 가입 여부입니다.", "insER": "긴급출동 특약 가입 여부입니다.", "deduct": "자차 사고 때 고객이 내는 면책금(고객부담금)입니다. 차량가 8천만원 이상 100만, 1억 이상 150만, 1.5억 이상 200만원(미만 50만원).", "insEmp": "법인·개인사업자 임직원만 운전하도록 제한하는 특약입니다. 가입하면 운전자 범위가 \"임직원 한정\"으로 바뀝니다.", "product": "정비상품입니다. 기본은 Self(고객 자가정비).", "mainDriver": "특약 제1조의 주운전자 성명입니다. 계약자와 다르면 실제로 주로 운전할 사람을 적습니다.", "dTime": "인도 시각입니다. 예: 14:30\n모르면 비워 두면 인수증의 시·분 칸을 고객이 직접 적습니다.", "plate": "번호판 그대로 적습니다. 예: 12가3456, 123가4567. 형식이 틀리면 알려 줍니다.", "vin": "자동차등록증의 차대번호 17자리입니다(영문 I·O·Q는 쓰지 않음). 형식이 틀리면 주황 테두리로 알려 주고 저장되지 않습니다.\n오타가 걱정되면 자동차등록증 사진을 ② 업로드에 올리고 AI로 읽으면 그대로 옮겨집니다(Claude 로그인 필요).", "odo": "고객에게 도착했을 때의 정확한 주행거리는 인수증을 작성하는 지금 알 수 없으므로 비워 두세요.\n출력한 인수증의 빈칸에 고객이 차량을 받으면서 계기판을 보고 직접 적습니다.", "charge": "도착 시점의 주유·충전량은 지금 알 수 없으므로 비워 두세요.\n출력한 인수증의 빈칸에 고객이 차량을 받으면서 직접 적습니다.", "place": "차량을 인도한 장소입니다. 예: 의정부 A1타워, 고객 자택", "gBirth": "연대보증인이 있을 때만 입력합니다. 한 칸이라도 입력하면 성명·생년월일·휴대폰·관계·주소가 모두 필수가 됩니다.", "gPhone": "연대보증인이 있을 때만 입력합니다. 한 칸이라도 입력하면 성명·생년월일·휴대폰·관계·주소가 모두 필수가 됩니다.", "gLicense": "연대보증인이 있을 때만 입력합니다. 한 칸이라도 입력하면 성명·생년월일·휴대폰·관계·주소가 모두 필수가 됩니다.", "gAddr": "연대보증인이 있을 때만 입력합니다. 한 칸이라도 입력하면 성명·생년월일·휴대폰·관계·주소가 모두 필수가 됩니다.", "pay1Date_r": "1회차 대여료를 실제로 낸(낼) 날짜입니다. 계약서를 처음 쓸 때 정한 날짜와 다르면 여기서 고치세요.\n청구스케쥴 1회차의 청구일에만 들어가고, 1회차 사용기간과 2회차부터의 청구일은 차량 인도일 기준 그대로입니다. 비우면 차량 인도일로 표시됩니다.", "delivery_r": "차량 인도일은 인수증의 필수 항목입니다. 비어 있으면 인수증 PDF가 저장되지 않습니다.\n이 날짜가 계약서의 \"차량인수증의 인도일\"이 되어 대여기간·만료일·매월 결제일(CMS 출금일)의 기준이 됩니다.\n청구스케쥴의 회차별 청구일·사용기간도 이 날짜로 계산됩니다.", "depMode": "보증금을 차량 인도 전에 모두 냈으면 \"인도 전 완납\"입니다.\n2번에 나눠 내면 \"2회 분납\"을 고르세요. 1차분은 인도 전 납부(완납)로, 2차분은 2회차 대여료와 함께 청구(예정)로 청구스케쥴에 표시됩니다.", "dep1": "2회 분납일 때 인도 전에 낸 1차 금액입니다. 비우면 보증금의 1/2(천원 단위)로 계산합니다."};
 // group, key, label, type, options/default
 const COMMON_TOP = [
   ['계약 정보', [['writeDate', '계약서 작성일', 'date'], ['serial', '일련번호 (4자리 자동)', 'num', { ph: '예: 0123' }], ['staff', '계약 담당자 (이름 직함)', 'text', { ph: '홍길동 본부장' }],
@@ -728,7 +729,7 @@ const COMMON_TOP = [
 ];
 const RECEIPT_KEYS = [['계약 정보 (계약번호 표시용)', ['writeDate', 'serial']], ['고객·차량', ['custName', 'custBirth', 'bizNo', 'ceo', 'phone', 'addr', 'maker', 'model', 'extColor', 'intColor']],
   ['차량 인수 정보 (인도 시)', ['delivery', 'pay1Date', 'dTime', 'plate', 'vin', 'odo', 'charge', 'place']],
-  ['계약 조건 (청구스케쥴)', { gen: ['term', 'rent', 'deposit', 'prepay', 'depMode', 'dep1', 'dep1Date'], cf: ['cfTerm', 'rent1', 'rent2', 'rent3', 'extend', 'deposit', 'prepay', 'depMode', 'dep1', 'dep1Date'] }],
+  ['계약 조건 (청구스케쥴)', { gen: ['term', 'rent', 'deposit', 'prepay', 'depMode', 'dep1', 'dep1Date'], cf: ['cfTerm', 'rent1', 'rent2', 'rent3', 'deposit', 'prepay', 'depMode', 'dep1', 'dep1Date'] }],
   ['계약사실확인원', ['certPurpose', 'certDate', 'product', 'km']],
   ['영업담당자 (사고대응가이드 표지·긴급연락처에 표시)', ['staff', 'staffPhone']],
   ['보험 (사고대응가이드 표시)', ['insAge', 'deduct']],
@@ -767,7 +768,7 @@ const UI = {
     ['렌트 계약 조건', [['cfTerm', '개월형', 'radio', { opts: ['36개월형', '48개월형', '60개월형'], full: 1 }], ['delivery', '인도일', 'date'],
       ['deposit', '보증금 (원)', 'money'], ['prepay', '선납금 (원)', 'money'], ['depMode', '보증금 납부', 'radio', { opts: ['인도 전 완납', '2회 분납'], def: '인도 전 완납', full: 1 }], ['dep1', '1회차 금액 (분납 시 · 비우면 1/2)', 'money'],
       ['dep1When', '1회차 납부 기한 (분납 시)', 'radio', { opts: ['차량 인도 전까지', '날짜 지정'], def: '차량 인도 전까지' }], ['dep1Date', '1회차 납부일 (날짜 지정 시 예정일)', 'date'], ['rent1', '1기 월대여료 (원)', 'money'], ['rent2', '2기 월대여료 (원)', 'money'], ['rent3', '3기 월대여료 (원)', 'money'],
-      ['km', '약정주행거리 (연)', 'select', { opts: KM.slice(0, 5), def: 20000, fmt: v => `연 ${won(v)}km` }], ['extend', '연장 신청 여부 (위약금표)', 'radio', { opts: ['O', 'X'], def: 'O' }]]],
+      ['km', '약정주행거리 (연)', 'select', { opts: KM.slice(0, 5), def: 20000, fmt: v => `연 ${won(v)}km` }]]],
     ['결제 조건', [['invoice', '세금계산서', 'radio', { opts: ['발행', '미발행'] }], ['bank', '출금 은행 (비워 두면 사후 보완)', 'text'], ['account', '계좌번호', 'text'], ['holder', '예금주', 'text'], ['email', 'E-mail', 'text']]],
     ['보험 조건', [['insAge', '운전가능연령', 'select', { opts: ['21세 이상', '24세 이상', '26세 이상', '35세 이상'], def: '26세 이상' }], ['insPD', '대물배상', 'text', { def: '2억원' }],
       ['insUM', '무보험차상해', 'select', { opts: ['가입', '비가입'], def: '가입' }], ['insER', '긴급출동', 'select', { opts: ['가입', '비가입'], def: '가입' }],
@@ -842,7 +843,7 @@ function apply(type, V) {
     const ti = ['36개월형', '48개월형', '60개월형'].indexOf(V.cfTerm);
     ['P23', 'Q23', 'R23'].forEach((c, i) => o['계약서!' + c] = i === ti);
     o['계약서!P53'] = V.insEmp === '가입'; o['계약서!Q53'] = V.insEmp === '비가입';
-    S('위약금!F8', V.extend || 'O');
+    S('위약금!F8', 'O');   // 위약금표는 연장 신청(O) 기준 — 연장 여부는 계약 때 정하지 않음
     const cb = CBX.cf;
     if (ti >= 0) checks.add(cb.term[ti]);
     checks.add(cb.subsidy[subsidyOn ? 1 : 0]);
@@ -1000,7 +1001,7 @@ function calcExpiry(d, term) {
 
 // sheet selection
 const SHEET_SEL = { gen: {}, cf: {} };
-const DROP_SHEETS = new Set(['결제약관']);   // 사용하지 않는 서류(효성CMS는 별도 약관 동의 불필요) — 화면·출력에서 제외
+const DROP_SHEETS = new Set(['결제약관', EXT_SHEET]);   // EXT_SHEET: 시작 메뉴 「연장 · 교체 · 반납」에서만 따로 저장   // 사용하지 않는 서류(효성CMS는 별도 약관 동의 불필요) — 화면·출력에서 제외
 function syncSheetsDefault() {
   const sel = SHEET_SEL[TYPE]; sel['친환경특약'] = VALS[TYPE].subsidy === '적용'; if (TYPE === 'gen') sel[EMPF_SHEET] = VALS[TYPE].empPromo === '적용'; buildSheets(); markPages();
 }
@@ -1377,6 +1378,50 @@ function drawGuarPage(ctx, type, k, book) {
     if (SEAL_A1.complete && SEAL_A1.naturalWidth) ctx.drawImage(SEAL_A1, S(cx - z / 2), S(cy - z / 2), S(z), S(z)); else SEAL_A1.onload = () => { try { scheduleRender(); } catch (e) {} }; }
   ctx.restore();
 }
+// ---------- Change Free 연장 · 교체 · 반납 신청서 (계약 후 언제든 별도 작성) ----------
+const EXT_KINDS = ['연장 신청', '신차 교체 신청', '차량 반납 신청', '연장 없이 계속 사용', '연장 없이 사용 중 해지'];
+function extInfo(V) {   // 개월형 · 인도일로 기 구분 (1기 = 개월형 - 24개월, 2기 · 3기 = 각 12개월)
+  V = V || {}; const months = parseInt(V.cfTerm, 10) || 0, p1 = months ? months - 24 : 0, dl = V.delivery;
+  const ends = p1 ? [p1, p1 + 12, p1 + 24] : [], endOf = n => dl && ends[n - 1] ? calcExpiry(dl, ends[n - 1]) : '';
+  const ref = V.exDate || today();
+  let auto = 0; if (dl && ends.length) { auto = 3; for (let n = 1; n <= 3; n++) if (ref <= endOf(n)) { auto = n; break; } }
+  const phase = +V.exPhase || auto, curEnd = phase ? endOf(phase) : '';
+  const next = d => { if (!d) return ''; const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10); };
+  const ext = phase === 1 || phase === 2 ? { round: phase, from: next(curEnd), to: endOf(phase + 1), rent: phase === 1 ? V.rent2 : V.rent3 } : null;
+  return { months, p1, phase, auto, curEnd, ext, endOf };
+}
+const EXT_BOX = { no: [812, 72, 1075, 100], custName: [335, 230, 578, 267], phone: [745, 230, 1072, 267], plate: [335, 268, 578, 305], car: [745, 268, 1072, 305], delivery: [335, 306, 578, 344],
+  curEnd: [745, 347, 1072, 381], exCar: [842, 500, 1013, 522], exRet: [766, 546, 924, 570], exEnd: [762, 648, 908, 672], r1: [420, 795, 650, 822], r2: [420, 837, 650, 864], m1: [660, 795, 893, 822], m2: [660, 837, 893, 864],
+  date: [944, 1279, 1078, 1308], cName: [372, 1325, 760, 1358], cPhone: [878, 1325, 1072, 1358], gName: [372, 1378, 760, 1411], gPhone: [878, 1378, 1072, 1411] };
+const EXT_CB = { term: [[746, 319, 12], [833, 319, 12], [919, 319, 12]], phase: [[335, 358, 11], [385, 358, 12], [436, 358, 12]], kind: [454, 506, 552, 604, 664].map(y => [170, y, 13]), round: [[744, 445, 11], [801, 445, 11]],
+  conf: [969, 1005, 1042, 1088, 1133, 1161].map(y => [203, y, 13]) };
+function extTick(ctx, b, k) { const [x, y, s] = b, cx = x + s / 2, cy = y + s / 2; ctx.save(); ctx.strokeStyle = '#0b1f66'; ctx.lineWidth = 2.6 * k; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo((cx - 5) * k, (cy) * k); ctx.lineTo((cx - 1) * k, (cy + 5) * k); ctx.lineTo((cx + 8) * k, (cy - 8) * k); ctx.stroke(); ctx.restore(); }
+function drawExtPage(ctx, type, k, X) {
+  const V = VALS[type] || {}, I = extInfo(V), B = EXT_BOX, dk = d => { const m = String(d || '').match(/(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[1]}년 ${+m[2]}월 ${+m[3]}일` : ''; }, dd = d => String(d || '').replace(/-/g, '.');
+  const wipe = r => { ctx.fillStyle = '#fff'; ctx.fillRect(r[0] * k, r[1] * k, (r[2] - r[0]) * k, (r[3] - r[1]) * k); };
+  xText(ctx, B.no, X.no, k, { sz: 15, b: true, pad: 6 });
+  xText(ctx, B.custName, V.custName, k, { sz: 15.5, b: true }); xText(ctx, B.phone, V.phone, k, { sz: 15.5 });
+  xText(ctx, B.plate, V.plate, k, { sz: 15.5, b: true }); xText(ctx, B.car, X.car, k, { sz: 15.5 }); xText(ctx, B.delivery, dd(V.delivery), k, { sz: 15.5 });
+  const ti = ['36개월형', '48개월형', '60개월형'].indexOf(V.cfTerm); if (ti >= 0) extTick(ctx, EXT_CB.term[ti], k);
+  if (I.phase) extTick(ctx, EXT_CB.phase[I.phase - 1], k);
+  if (I.curEnd) { wipe(B.curEnd); xText(ctx, B.curEnd, dk(I.curEnd), k, { sz: 15.5 }); }
+  const ki = EXT_KINDS.indexOf(V.exKind); if (ki >= 0) extTick(ctx, EXT_CB.kind[ki], k);
+  if (ki === 0 && I.ext) {
+    extTick(ctx, EXT_CB.round[I.ext.round - 1], k);
+    const rr = I.ext.round === 1 ? ['r1', 'm1'] : ['r2', 'm2'];
+    wipe(B[rr[0]]); xText(ctx, B[rr[0]], `${dd(I.ext.from)} ~ ${dd(I.ext.to)}`, k, { sz: 15, h: 'center', pad: 2 });
+    if (filledV(I.ext.rent)) xText(ctx, B[rr[1]], num(I.ext.rent).toLocaleString('ko-KR'), k, { sz: 15.5, b: true, h: 'right', pad: 6 });
+  }
+  if (ki === 1 && filledV(V.exCar)) { wipe(B.exCar); xText(ctx, B.exCar, V.exCar, k, { sz: 14, b: true, pad: 2 }); }
+  if (ki === 2 && filledV(V.exRetDate)) { wipe(B.exRet); xText(ctx, B.exRet, dk(V.exRetDate) + ')', k, { sz: 14, b: true, pad: 2 }); }
+  if (ki === 4 && filledV(V.exEndDate)) { wipe(B.exEnd); xText(ctx, B.exEnd, dk(V.exEndDate), k, { sz: 14, b: true, pad: 2 }); }
+  wipe(B.date); xText(ctx, B.date, dk(V.exDate || today()), k, { sz: 16, h: 'right', pad: 4 });
+  const signing = window.__esExtSigning && window.__esExtSigning();
+  if (!signing) xText(ctx, B.cName, V.custName, k, { sz: 16, b: true, pad: 4 });
+  xText(ctx, B.cPhone, V.phone, k, { sz: 15, pad: 4 });
+  if (filledV(V.gName)) { xText(ctx, B.gName, V.gName, k, { sz: 16, b: true, pad: 4 }); xText(ctx, B.gPhone, V.gPhone, k, { sz: 15, pad: 4 }); }
+}
 function drawExtraPage(ctx, type, pg, k, book) {
   if (pg.extra === 'cguide') return drawCustGuide(ctx, type, k, book);
   if (pg.extra === 'guar') return drawGuarPage(ctx, type, k, book);
@@ -1389,6 +1434,7 @@ function drawExtraPage(ctx, type, pg, k, book) {
     }
     return;
   }
+  if (pg.extra === 'ext') return drawExtPage(ctx, type, k, X);
   if (pg.extra === 'adddrv') {   // 추가운전자 등록 신청서
     const V = VALS[type] || {}, dd = s => String(s || '').replace(/-/g, '.');
     const d = V.adDate || today(), m = String(d).match(/(\d{4})-(\d{2})-(\d{2})/);
@@ -2413,13 +2459,14 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   const rcStart = document.createElement('section'); rcStart.className = 'card'; rcStart.id = 'wzRcStart';
   rcStart.innerHTML = '<h2>차량 인도일 — 인수증 작성</h2><div class="body"><p class="hint" style="margin:0 0 10px">계약서를 이미 작성했으면, 그 계약서(이 작성기로 저장한 PDF 또는 종이 계약서 사진)를 불러와 인수증을 작성합니다.</p><label class="btn ghost" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">계약서 불러와 인수증 작성<input type="file" multiple accept="image/*,.pdf" hidden></label></div>';
   side.appendChild(rcStart);
-  // 1단계 시작하기 메뉴: 계약서 / 인수증 / 추가운전자 (지류·전자는 마지막 전 「서명 방식」 단계에서 고름)
+  // 1단계 시작하기 메뉴: 계약서 / 인수증 / 추가운전자 / 연장 · 교체 · 반납 (지류·전자는 마지막 전 「서명 방식」 단계에서 고름)
   const menuHtml = (items, attr) => '<div class="body wzmenu">' + items.map(([k, t, d]) => `<div class="grp" ${attr}="${k}"><button type="button" class="hd"><span><b>${t}</b><small>${d}</small></span><em>›</em></button></div>`).join('') + '<div class="tip wzh" style="color:#b00010;font-weight:700;margin-top:4px"></div></div>';
   const startCard = document.createElement('section'); startCard.className = 'card'; startCard.id = 'wzStart';
-  startCard.innerHTML = menuHtml([['ct', '계약서', '계약할 때 작성합니다'], ['rc', '인수증', '차량을 인도하는 날 작성합니다'], ['ad', '추가운전자', '계약 후 추가운전자를 등록합니다']], 'data-g');
+  startCard.innerHTML = menuHtml([['ct', '계약서', '계약할 때 작성합니다'], ['rc', '인수증', '차량을 인도하는 날 작성합니다'], ['ad', '추가운전자', '계약 후 추가운전자를 등록합니다'], ['ex', '연장 · 교체 · 반납', 'Change Free 계약의 연장 · 신차 교체 · 반납을 신청합니다']], 'data-g');
   codeCard.after(startCard);
   startCard.addEventListener('click', e => { const g = e.target.closest('[data-g]'); if (!g) return; const k = g.dataset.g;
     if (k === 'ad') { if (window.esAddForm) window.esAddForm(); return; }
+    if (k === 'ex') { if (window.esExtForm) window.esExtForm(); return; }
     startCard.querySelectorAll('.grp').forEach(x => x.classList.toggle('sel', x === g));
     const m = k === 'rc' ? 'receipt' : 'contract'; if (MODE !== m) setMode(m); go(1); });
   // 마지막 전 단계: 서명 방식 (지류 출력 / 전자 서명)
@@ -2999,11 +3046,14 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     const v = V(), r = v.rvDepR; if (typeof r !== 'number' || !(r >= 0)) return null;
     const d0 = num(v.rvDep || 0), d = num(v.deposit || 0); return d0 > 0 ? r * d / d0 : r; };
   const holderDiff = () => { const h = sq(V().holder), c = sq(V().custName); return !!(h && c && h !== c && !c.includes(h) && !h.includes(c)); };
-  const RCPT = () => MODE === 'receipt' && ES.kind !== 'add';
+  const RCPT = () => MODE === 'receipt' && ES.kind !== 'add' && ES.kind !== 'ext';
   const ADDK = () => ES.kind === 'add';
+  const EXTK = () => ES.kind === 'ext';   // Change Free 연장 · 교체 · 반납 신청서
+  const extIdx = () => LAYOUT[TYPE].pages.findIndex(p => p.sheet === EXT_SHEET);
+  window.__esExtSigning = () => EXTK() && (ES.on || ES.done);
   const addIdx = () => LAYOUT[TYPE].pages.findIndex(p => p.sheet === ADD_SHEET);
   // 순서대로 서명 (임차인 → 연대보증인 → 추가운전자) — 고객 링크로 열었을 때만
-  const chainOrder = () => { const v = VALS[TYPE] || {}; if (ES.kind === 'add') return ['c', 'd']; return ['c', ...(filledV(v.adName) && printSel(ADD_SHEET) ? ['d'] : [])]; };
+  const chainOrder = () => { const v = VALS[TYPE] || {}; if (ES.kind === 'add') return ['c', 'd']; if (ES.kind === 'ext') return ['c']; return ['c', ...(filledV(v.adName) && printSel(ADD_SHEET) ? ['d'] : [])]; };
   const isChain = () => !!ES.cust && !RCPT() && chainOrder().length > 1;
   const isLast = () => !isChain() || chainOrder().indexOf(ES.who) === chainOrder().length - 1;
 
@@ -3429,6 +3479,7 @@ return tinf_uncompress;
     const url = c.toDataURL('image/png'), im = new Image(); im.onload = () => res({ url, im }); im.src = url; }); }
   function signers() {
     const v = V(), r = { c: v.custName || '계약자' };
+    if (EXTK()) return r;
     if (ADDK()) { r.d = v.adName || '추가운전자'; return r; }
     if (RCPT()) { r.s = v.staff || '인도자'; return r; }
     // 연대보증인은 종이 「연대보증 약정서」에 직접 서명 (민법 제428조의2: 보증은 전자적 형태로는 효력 없음) — 전자서명 대상에서 제외
@@ -3440,13 +3491,14 @@ return tinf_uncompress;
   const roleOf = w => w === 'H' ? (signers().h ? 'h' : null) : (w === 'h' && !signers().h) ? 'c' : w;
   const nameOf = w => { const v = V(); return w === 'c' || w === 'p' ? v.custName : w === 'g' ? v.gName : w === 'h' ? (v.holder || v.custName) : w === 's' ? String(v.staff || '').replace(/\s+\S+$/, '') : v.adName; };
   const people = () => Object.entries(signers()).filter(([w]) => w !== 'p');
-  const pagesNow = () => { const L = LAYOUT[TYPE]; if (ADDK()) return [addIdx()]; return pageOrder(L).filter(i => printSel(L.pages[i].sheet) && !(RCPT() && L.pages[i].sheet === GUIDE_SHEET)); };
+  const pagesNow = () => { const L = LAYOUT[TYPE]; if (ADDK()) return [addIdx()]; if (EXTK()) return [extIdx()]; return pageOrder(L).filter(i => printSel(L.pages[i].sheet) && !(RCPT() && L.pages[i].sheet === GUIDE_SHEET)); };
   function tf(pg) { const f = pg.extra ? null : pageFit(pg); return { X: x => f ? f.tx + f.sx * x : x, Y: y => f ? f.ty + f.sy * y : y, S: f ? f.sx : 1, f }; }
 
   // ---------- 서명·체크를 페이지에 그리기 ----------
   function drawSigs(canvas, type, pi, k) {
     const L = LAYOUT[type], pg = L.pages[pi], ctx = canvas.getContext('2d'), sp = SPOTS[pg.img] || [], who = signers(), T = tf(pg);
     if (pg.sheet === GUIDE_SHEET) return;
+    if (pg.extra === 'ext' && ES.ex && ES.ex.size) EXT_CB.conf.forEach((b, i) => { if (ES.ex.has(i)) extTick(ctx, b, k); });
     if (pg.extra === 'adddrv' && ES.ad && ES.ad.size) { ctx.save(); ctx.strokeStyle = '#0b1f66'; ctx.lineWidth = 2.6 * k; ctx.lineCap = 'round';
       [829, 882, 935, 988, 1041].forEach((y, i) => { if (!ES.ad.has(i)) return; ctx.beginPath(); ctx.moveTo(1130 * k, (y - 1) * k); ctx.lineTo(1134.5 * k, (y + 5) * k); ctx.lineTo(1143 * k, (y - 9) * k); ctx.stroke(); }); ctx.restore(); }
     if (pg.extra === 'used' && ES.used && ES.used.size) { ctx.save(); ctx.strokeStyle = '#0b1f66'; ctx.lineWidth = 2.6 * k; ctx.lineCap = 'round';
@@ -3537,7 +3589,7 @@ return tinf_uncompress;
   const ov = document.createElement('div'); ov.id = 'esOv'; ov.hidden = true; document.body.appendChild(ov);
   const pct = r => (Math.round(r * 1000) / 10) + '%';
   const money = x => x ? num(x).toLocaleString('ko-KR') + '원' : '-';
-  const guarPaper = () => !ES.cust && !ADDK() && !RCPT() && !!(window.paperOnlyWhy && window.paperOnlyWhy());   // 연대보증인 · 법인 계약은 지류만
+  const guarPaper = () => !ES.cust && !ADDK() && !EXTK() && !RCPT() && !!(window.paperOnlyWhy && window.paperOnlyWhy());   // 연대보증인 · 법인 계약은 지류만
   function paintBox() {
     if (ES.mode && ES.mode !== MODE && (ES.on || ES.done)) reset();
     box.style.display = '';
@@ -3546,7 +3598,7 @@ return tinf_uncompress;
     let h; const SW = (OFF || guarPaper()) ? 'paper' : (window.SIGNWAY || ''), doc = RCPT() ? '인수증' : '계약서';
     const head = (t, chg = true) => (OFF || t === '전자 서명 완료') ? `<div class="esH"><span>서명 방식</span><b>${t}</b></div>` : '';   // 서명 방식은 같은 화면 위쪽에서 고름
     const pdfBtn = $('btnPdf'); if (pdfBtn) pdfBtn.style.display = (SW === 'paper' || ES.done) ? '' : 'none';
-    if (ES.done) h = head('전자 서명 완료', false) + `<div class="esS">${esc2(people().map(x => x[1]).join(', '))} · ${ES.ts}<br>[PDF 저장]을 누르면 서명된 ${doc}가 저장됩니다.${RCPT() || ADDK() ? '' : `<br><b>고객의 본인서명사실확인서 원본을 받아 서명일부터 ${CERT_DAYS}일 이내 본사로 보내 주세요.</b>`}</div><div class="esL"><button type="button" class="lnk" id="esAgain">다시 서명받기</button><button type="button" class="lnk" id="esCancel">전자서명 취소</button></div>`;
+    if (ES.done) h = head('전자 서명 완료', false) + `<div class="esS">${esc2(people().map(x => x[1]).join(', '))} · ${ES.ts}<br>[PDF 저장]을 누르면 서명된 ${doc}가 저장됩니다.${RCPT() || ADDK() || EXTK() ? '' : `<br><b>고객의 본인서명사실확인서 원본을 받아 서명일부터 ${CERT_DAYS}일 이내 본사로 보내 주세요.</b>`}</div><div class="esL"><button type="button" class="lnk" id="esAgain">다시 서명받기</button><button type="button" class="lnk" id="esCancel">전자서명 취소</button></div>`;
     else if (SW === 'paper') h = head('지류 출력', !OFF && !guarPaper()) + `<div class="esS">${guarPaper() ? (window.paperOnlyWhy() === '법인 계약' ? '법인 계약은 지류로만 작성합니다. 출력한 계약서에 법인인감으로 날인하고, 법인인감증명서를 함께 받아 주세요.' : '연대보증인이 있어 지류로만 작성합니다. 임차인과 연대보증인이 출력한 계약서에 직접 서명하고, 연대보증인의 본인서명사실확인서를 함께 받아 주세요.') : `[${RCPT() ? '인수증 PDF 저장' : 'PDF 저장'}] 후 출력해 고객이 종이에 서명합니다.`}</div>`;
     else if (SW === 'e') h = head('전자 서명') + `<div class="esB"><button type="button" class="btn" id="esLink">고객 휴대폰으로 링크 보내기</button>${ON_GH() ? '<button type="button" class="btn ghost" id="esGo">이 화면에서 서명받기</button>' : '<a class="btn ghost" id="esGoGh" target="_blank" rel="noopener" href="#" style="text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center">이 화면에서 서명받기 (새 창)</a>'}</div>`
       + `<div class="esG"><b>전자 서명 전 꼭 확인</b><ol><li>링크는 <b>문자로</b> 보내세요. 카톡은 링크가 길어 열리지 않을 수 있습니다.</li>${RCPT() ? '' : '<li><b>연대보증인이 있는 계약 · 법인 계약</b>은 지류로만 합니다.</li>'}<li>서명 링크는 <b>14일</b>이 지나면 열리지 않습니다.</li>${RCPT() ? '' : `<li>서명이 끝나면 고객의 <b>본인서명사실확인서 원본</b>을 받아 <b>서명일부터 ${CERT_DAYS}일 이내</b> 본사로 보내 주세요.</li>`}</ol>${ON_GH() ? '' : '<div class="esS">이 화면(claude)에서는 서명한 PDF를 저장할 수 없을 수 있어, [이 화면에서 서명받기]는 새 창(GitHub 작성기)에서 엽니다.</div>'}</div>`;
@@ -3564,7 +3616,7 @@ return tinf_uncompress;
     const c = $('esCancel'); if (c) c.onclick = () => { reset(); paintBox(); status('stPdf', '전자서명을 취소했습니다. 종이 서명용으로 저장됩니다.', ''); };
   }
   const esc2 = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  function reset() { try { SEEN.clear(); ZOOM = false; PEN = false; } catch (e) {} Object.assign(ES, { iss: {}, lic: [], on: false, done: false, sig: {}, img: {}, at: {}, ink: {}, photos: [], st: {}, dev: {}, prev: null, snap: '', ts: '', hash: '', mode: '' }); if (!ES.cust) ES.who = 'c'; try { ES.used.clear(); ES.gu.clear(); ES.ad.clear(); } catch (e) {} ES.checks.clear(); try { scheduleRender(); } catch (e) {} }
+  function reset() { try { SEEN.clear(); ZOOM = false; PEN = false; } catch (e) {} Object.assign(ES, { iss: {}, lic: [], on: false, done: false, sig: {}, img: {}, at: {}, ink: {}, photos: [], st: {}, dev: {}, prev: null, snap: '', ts: '', hash: '', mode: '' }); if (!ES.cust) ES.who = 'c'; try { ES.used.clear(); ES.gu.clear(); ES.ad.clear(); ES.ex.clear(); } catch (e) {} ES.checks.clear(); try { scheduleRender(); } catch (e) {} }
   const _sf = syncForm; syncForm = function () { const r = _sf.apply(this, arguments); try { if (ES.done && ES.snap !== JSON.stringify(VALS[TYPE])) { reset(); status('stPdf', '계약 내용이 바뀌어 전자서명이 취소됐습니다. 다시 서명받으세요.', 'err'); } paintBox(); } catch (e) {} return r; };
   const _rs = $('btnReset').onclick; $('btnReset').onclick = function () { reset(); return _rs && _rs.apply(this, arguments); };
 
@@ -3574,13 +3626,13 @@ return tinf_uncompress;
   function start() {
     if (OFF) return;
     if (guarPaper()) { status('stPdf', `${window.paperOnlyWhy()}은 전자서명을 할 수 없습니다. 지류로 출력해 서명받으세요.`, 'err'); return; }
-    if (!ADDK() && blockIfMissing()) return;
+    if (!ADDK() && !EXTK() && blockIfMissing()) return;
     reset(); SEEN.clear(); ZOOM = false; PEN = false; ES.on = true; ES.mode = MODE;
     if (ES.pendingCh) { const p = ES.pendingCh; ES.who = p.who; ES.prev = p.prev; p.c.forEach(i => ES.checks.add(i)); p.u.forEach(i => ES.used.add(i)); if (p.who !== 'd') (p.a || []).forEach(i => ES.ad.add(i)); for (const [w, x] of Object.entries(p.imgs)) { ES.sig[w] = x.url; ES.img[w] = x.im; ES.at[w] = p.prev[w].at; ES.st[w] = p.prev[w].st; ES.dev[w] = p.prev[w].dev; } }
     if (ES.pendingPs) { const p = ES.pendingPs; for (const [w, x] of Object.entries(p.imgs)) { ES.sig[w] = x.url; ES.img[w] = x.im; ES.at[w] = p.prev[w].at; ES.st[w] = p.prev[w].st; ES.dev[w] = p.prev[w].dev; } }
     document.body.style.overflow = 'hidden'; ov.hidden = false; scrStart();
   }
-  const DOC = () => ADDK() ? '추가운전자 등록 신청서' : RCPT() ? '인수증' : '계약서';
+  const DOC = () => EXTK() ? '연장 · 교체 · 반납 신청서' : ADDK() ? '추가운전자 등록 신청서' : RCPT() ? '인수증' : '계약서';
   const TITLE = { '표지': '표지 · 계약 정보', [CGUIDE_SHEET]: '서명 전에 꼭 읽어 주세요', '계약서': '자동차 임대차 계약서', '약관': '자동차 장기대여 약관', '확인서': '계약 주요 내용 확인서', [DRV_SHEET]: '운전자격 확인서',
     '발주서': '자동차 매매(발주) 계약서', '원상회복': '반납 시 원상회복 · 감가기준 확인서', '친환경특약': '친환경차 특약', '자동결제신청': '효성CMS 자동결제 신청서', '결제약관': '자동결제 약관',
     '신용정보동의': '개인(신용)정보 수집 · 이용 · 조회 · 제공 동의서', '개인정보동의': '개인정보 수집 · 이용 · 제공 동의서', [EMG_SHEET]: '비상연락처 등록 · 동의서', [EMPF_SHEET]: '임직원 특별 상품 특약',
@@ -3597,7 +3649,7 @@ return tinf_uncompress;
     '차량은 현 상태 그대로 인도되며, 이후 사용기간 동안 발생하는 소모품 · 정비비용은 임차인이 부담합니다. (정비 조건: 자가정비)',
     '인도 시 차량인수증 · 외부상태 확인서에 기록된 기존 흠집 · 마모는 반납 시 원상회복(감가) 청구 대상에서 제외됩니다. 타이어 · 브레이크패드 · 배터리 등 소모품의 남은 수명은 연식 · 주행거리에 따라 신차와 다를 수 있습니다.',
     '본 계약은 반납형으로, 계약 종료 시 차량을 임대인이 지정한 장소로 반납합니다.'];
-  ES.used = ES.used || new Set(); ES.gu = ES.gu || new Set(); ES.ad = ES.ad || new Set();
+  ES.used = ES.used || new Set(); ES.gu = ES.gu || new Set(); ES.ad = ES.ad || new Set(); ES.ex = ES.ex || new Set();
   const GUAR_ITEMS = () => { const v = V(); return [
     `본인은 임차인 ${v.custName || ''}님의 자동차 장기대여 계약(${carName(v) || '대여 차량'}${v.term ? ` · ${v.term}개월` : ''}${v.rent ? ` · 월 대여료 ${num(v.rent).toLocaleString('ko-KR')}원` : ''})에 연대보증인으로 서명합니다.`,
     '임차인이 대여료 · 연체료 · 중도해지 위약금 · 사고 및 차량 손해배상금 등 계약상 금전 채무를 이행하지 않으면, 본인이 임차인과 함께 갚아야 할 책임(연대보증)이 있습니다.',
@@ -3609,10 +3661,17 @@ return tinf_uncompress;
     '법인사업자 또는 임직원 전용 자동차보험에 가입한 계약은 추가운전자를 등록할 수 없습니다.',
     '추가운전자의 운전으로 발생한 사고 · 과태료 · 손해 및 계약상 의무는 임차인이 함께 책임집니다.',
     '추가운전자는 위 개인정보(성명 · 생년월일 · 운전면허번호 · 연락처 · 주소)를 운전자격 확인 · 보험 등록 · 계약 관리 목적으로 임대인이 수집 · 이용하고, 보험사에 제공하는 데 동의합니다. 보유기간: 계약 종료 후 관계 법령에서 정한 기간.'];
+  const EX_ITEMS = ['연장 · 교체 · 반납 신청은 현 기 종료일 1~2개월 전까지 제출해야 합니다.',
+    '연장 신청 시 해당 연장기간(12개월) 중 중도해지하면 해지일부터 연장기간 종료일까지 잔여대여료 총액의 30%가 중도해지수수료로 부과됩니다. 이후 기간의 대여료는 기준에 포함되지 않습니다.',
+    '연장 신청 시 사전에 고지된 인하된 월대여료가 연장 시작일부터 적용되며, 연장은 12개월 단위로 최대 2회 가능합니다.',
+    '연장을 신청하지 않아도 개월형 기간까지 1기 월대여료로 계속 사용할 수 있으며, 이 기간에는 위약금 없이 해지 희망일 1개월 전까지 통보하면 언제든 해지할 수 있습니다. 이는 약관 제10조 제2항(해지 5영업일 전 통보)에 우선하여 적용되며, 해지월 대여료는 일할 계산합니다.',
+    '연장 신청 여부와 관계없이 위약금 없는 교체 · 반납 혜택이 동일하게 적용됩니다.',
+    '반납 시 차량 상태, 약정 주행거리 초과 운행료, 미납 통행료 · 과태료 등은 약관 및 계약서에 따라 정산합니다.'];
   const PARTS = [...Array(18).keys()].map(i => String(i + 1)).concat('ABCDEFGHIJKLMNOPQ'.split(''));
   const DMG = ['스크래치', '찍힘', '도장 불량', '파손', '오염 · 얼룩', '부품 · 지급품 누락', '작동 이상', '기타'];
   ES.photos = ES.photos || [];
   function mkSteps() {
+    if (EXTK()) { const ei = extIdx(); STEPS = [{ k: 'exinfo', title: '신청 내용', pis: [ei] }, { k: 'exchk', title: '확인 사항', pis: [ei] }]; return; }
     if (ADDK()) { const ai = addIdx(); STEPS = [{ k: 'adinfo', title: '추가운전자 등록 정보', pis: [ai] }, { k: 'adchk', title: '확인 및 동의', pis: [ai] }]; return; }
     const L = LAYOUT[TYPE], pis = pagesNow(), by = {};
     pis.forEach(pi => (by[L.pages[pi].sheet] = by[L.pages[pi].sheet] || []).push(pi));
@@ -3906,6 +3965,12 @@ return tinf_uncompress;
     if (st.k === 'cons') seenTx = '위 항목을 모두 읽고 동의 여부를 직접 골랐습니다.';
     const itemsHtml = (arr, set, key) => arr.map((t, i) => `<div class="ci${set.has(i) ? '' : ' need'}"><div class="tx">${i + 1}. ${esc2(t)}</div><div class="ob"><span>${i + 1}. 확인 여부</span><button type="button" data-${key}="${i}" class="${set.has(i) ? 'yes' : ''}">${set.has(i) ? '✓ 확인' : '확인'}</button></div></div>`).join('');
     if (st.k === 'guar') { body = `<p style="background:#fdecea;border-radius:8px;padding:10px 12px;color:#7a0010"><b>연대보증은 임차인이 갚지 못한 돈을 대신 갚아야 하는 무거운 책임입니다.</b> 아래 내용을 하나씩 읽고 [확인]을 눌러 주세요.</p>` + itemsHtml(GUAR_ITEMS(), ES.gu, 'gu') + sec('연대보증인', [['성명', v.gName], ['관계', v.gRel], ['휴대폰', v.gPhone]]); seenTx = '연대보증의 내용과 책임을 이해했습니다.'; }
+    if (st.k === 'exinfo') { const I = extInfo(v), ki = EXT_KINDS.indexOf(v.exKind);
+      body = sec('계약 정보', [['임차인(고객명)', v.custName], ['연락처', v.phone], ['차량번호', v.plate], ['차종', carName(v)], ['개월형', v.cfTerm ? `Change Free ${v.cfTerm}` : ''], ['인도일', v.delivery], ['현재 기수', I.phase ? `${I.phase}기` : ''], ['현 기 종료일', I.curEnd]])
+        + sec('신청 구분', [['신청', v.exKind], ...(ki === 0 && I.ext ? [['연장 회차', `${I.ext.round}회차 (${I.ext.round + 1}기)`], ['연장기간', `${I.ext.from} ~ ${I.ext.to}`], ['연장 월대여료(VAT 포함)', won(I.ext.rent)], ['중도해지수수료율', '30%']] : []),
+          ...(ki === 1 ? [['희망 차종', v.exCar]] : []), ...(ki === 2 ? [['반납 희망일', v.exRetDate]] : []), ...(ki === 4 ? [['해지 희망일', v.exEndDate]] : []), ['신청일', v.exDate || today()]]);
+      seenTx = '신청 내용이 맞습니다.'; }
+    if (st.k === 'exchk') { body = '<p>아래 내용을 하나씩 읽고 [확인]을 눌러 주세요.</p>' + itemsHtml(EX_ITEMS, ES.ex, 'ex'); seenTx = '위 확인 사항을 모두 읽고 이해했습니다.'; }
     if (st.k === 'adinfo') { body = sec('계약 정보', [['임차인(고객명)', v.custName], ['연락처', v.phone], ['차량번호', v.plate], ['차종', carName(v)], ['계약기간', v.delivery && v.expiry ? `${v.delivery} ~ ${v.expiry}` : v.term ? `${v.term}개월` : '']])
       + (adEdit() ? `<h3 class="sh">추가운전자 정보 입력</h3><p style="font-size:14px;color:#444">등록할 추가운전자의 정보를 직접 입력해 주세요. 추가운전자의 <b>운전면허증 사본</b>은 담당 영업사원에게 따로 보내 주세요.</p><div class="g2 adf">${AD_F.map(([k, l, t, ph]) => `<label>${l}${AD_REQ.includes(k) ? ' <b style="color:#c5221f">*</b>' : ''}<input data-adk="${k}" type="${t || 'text'}" ${t === 'tel' ? 'inputmode="tel"' : ''} placeholder="${ph || ''}" value="${esc2(v[k] || '')}"></label>`).join('')}</div>`
         : sec('추가운전자', [['성명', v.adName], ['생년월일', v.adBirth], ['임차인과의 관계', v.adRel], ['휴대폰', v.adPhone], ['운전면허번호', v.adLicense], ['등록 희망일', v.adFrom], ['주소', v.adAddr]]))
@@ -3928,7 +3993,7 @@ return tinf_uncompress;
     const orig = $('esOrig'); if (orig) orig.ontoggle = () => { if (orig.open && !$('esPgs').childElementCount) showPages($('esPgs'), st.pis, PEN); };
     if ($('esZoom')) $('esZoom').onclick = async () => { ZOOM = !ZOOM; $('esZoom').textContent = ZOOM ? '화면 맞춤' : '크게 보기'; await showPages($('esPgs'), st.pis, PEN); };
     if (st.k === 'cons') await consList($('esCons'), st);
-    for (const [key, set] of [['gu', ES.gu], ['ad', ES.ad]]) ov.querySelectorAll(`[data-${key}]`).forEach(b => b.onclick = () => { const i = +b.dataset[key]; set.has(i) ? set.delete(i) : set.add(i); const y = ov.scrollTop; scrStep(n).then(() => { ov.scrollTop = y; }); });
+    for (const [key, set] of [['gu', ES.gu], ['ad', ES.ad], ['ex', ES.ex]]) ov.querySelectorAll(`[data-${key}]`).forEach(b => b.onclick = () => { const i = +b.dataset[key]; set.has(i) ? set.delete(i) : set.add(i); const y = ov.scrollTop; scrStep(n).then(() => { ov.scrollTop = y; }); });
     if (st.k === 'used') ov.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { const i = +b.dataset.u; ES.used.has(i) ? ES.used.delete(i) : ES.used.add(i); const y = ov.scrollTop; scrStep(n).then(() => { ov.scrollTop = y; }); });
     if (st.k === 'terms') await termsView($('esTerms'), st.pis);
     if (st.k === 'docs') ov.querySelectorAll('[data-doc]').forEach(dt => dt.ontoggle = () => { const box2 = dt.querySelector('div'); if (dt.open && !box2.childElementCount) showPages(box2, st.docs[+dt.dataset.doc].pis); });
@@ -3959,6 +4024,7 @@ return tinf_uncompress;
         if (!o || !c || !t) return tip('주행거리 · 주유(충전)량 · 인도 시각을 모두 적어 주세요.'); }
       if (st.k === 'guar' && ES.gu.size < GUAR_ITEMS().length) return tip(`확인하지 않은 항목이 ${GUAR_ITEMS().length - ES.gu.size}개 있습니다.`);
       if (st.k === 'adinfo' && adEdit()) { const v3 = V(), miss = AD_F.filter(([k]) => AD_REQ.includes(k) && !filledV(v3[k])).map(x => x[1]); if (miss.length) return tip(`추가운전자 ${miss.join(', ')}을(를) 입력해 주세요.`); if (String(v3.adPhone || '').replace(/\D/g, '').length < 10) return tip('추가운전자 휴대폰 번호를 확인해 주세요.'); try { syncForm(); } catch (e) {} }
+      if (st.k === 'exchk' && ES.ex.size < EX_ITEMS.length) return tip(`확인하지 않은 항목이 ${EX_ITEMS.length - ES.ex.size}개 있습니다.`);
       if (st.k === 'adchk' && ES.ad.size < AD_ITEMS.length) return tip(`확인하지 않은 항목이 ${AD_ITEMS.length - ES.ad.size}개 있습니다.`);
       if (st.k === 'adchk' && needLic() && !(ES.lic || []).length) return tip('추가운전자 운전면허증 사진을 올려 주세요.');
       if (st.k === 'used' && ES.used.size < USED_ITEMS.length) return tip(`확인하지 않은 항목이 ${USED_ITEMS.length - ES.used.size}개 있습니다.`);
@@ -4038,7 +4104,7 @@ return tinf_uncompress;
       ES.done = true; close(); paintBox(); try { scheduleRender(); } catch (e) {}
       if (ES.cust) { window.__lastPdf = null; setTimeout(scrSaved, 350); }
       status('stPdf', `전자서명을 마쳤습니다. 서명된 ${DOC()}를 저장합니다…`, 'ok');
-      setTimeout(() => { if (ADDK()) return esAddPdf(); const b = $('btnPdf'); if (b && b.offsetParent !== null) b.click(); else { const g = $('btnPdfGo'); if (g && g.offsetParent !== null) g.click(); else if (b) b.click(); } }, 300);
+      setTimeout(() => { if (EXTK()) return esExtPdf(); if (ADDK()) return esAddPdf(); const b = $('btnPdf'); if (b && b.offsetParent !== null) b.click(); else { const g = $('btnPdfGo'); if (g && g.offsetParent !== null) g.click(); else if (b) b.click(); } }, 300);
     };
   }
   // ---------- PDF 마지막 쪽: 전자서명 기록 ----------
@@ -4070,7 +4136,7 @@ return tinf_uncompress;
     const a1 = await loadImg('logo_a1.png').catch(() => null); if (a1) ctx.drawImage(a1, S(84), S(70), S(a1.width * 34 / a1.height), S(34));
     ctx.fillStyle = '#e60012'; ctx.fillRect(S(84), S(128), S(W - 168), S(3));
     const f = (w, sz) => { ctx.font = `${w} ${S(sz)}px ${FONT}`; };
-    let y = 190; f(800, 30); ctx.fillStyle = '#111'; ctx.fillText(ADDK() ? '전자서명 기록 (추가운전자 등록 신청서)' : RCPT() ? '전자서명 기록 (차량 인수증)' : '전자서명 기록', S(84), S(y));
+    let y = 190; f(800, 30); ctx.fillStyle = '#111'; ctx.fillText(EXTK() ? '전자서명 기록 (연장 · 교체 · 반납 신청서)' : ADDK() ? '전자서명 기록 (추가운전자 등록 신청서)' : RCPT() ? '전자서명 기록 (차량 인수증)' : '전자서명 기록', S(84), S(y));
     y += 40; f(400, 15); ctx.fillStyle = '#444';
     const no = (() => { try { return book.value('표지', 'F26'); } catch (e) { return ''; } })();
     [['계약번호', no], ['계약자', v.custName], ['차량', carName(v)], ['보증금', money(v.deposit) + (ratio() != null ? ` (매입가 대비 ${pct(ratio())})` : '')], ['서명 완료', ES.ts], ['확인번호(SHA-256)', ES.hash]].forEach(([a, b]) => { y += 30; f(700, 15); ctx.fillStyle = '#333'; ctx.fillText(a, S(84), S(y)); f(400, 15); ctx.fillStyle = '#111'; ctx.fillText(String(b || '-'), S(300), S(y)); });
@@ -4090,11 +4156,11 @@ return tinf_uncompress;
     if (ES.photos && ES.photos.length) { y += 26; ctx.fillText(`손상 · 이상 사진: ${ES.photos.length}장 (앞 쪽에 첨부)`, S(84), S(y)); }
     y += 50; f(800, 19); ctx.fillStyle = '#111'; ctx.fillText('진행 방식 · 보완 서류', S(84), S(y));
     const lines = [
-      ADDK() ? '' : RCPT() ? `고객이 차량을 확인하며 인수증을 서류별 단계로 확인하고 점검 항목 체크 · 손상 표시를 직접 한 뒤 같은 화면에서 서명했습니다. 인수 정보: 주행거리 ${num(v.odo || 0).toLocaleString('ko-KR')}km · 주유(충전)량 ${v.charge || '-'}% · 인도 ${v.delivery || ''} ${v.dTime || ''}` : `고객이 계약서를 서류별 ${STEPS.length}단계로 나누어 확인하고, 단계마다 동의 여부를 직접 선택 · 내용 확인 체크를 한 뒤 서명했고, 서명된 완성본을 확인했습니다.`,
+      ADDK() || EXTK() ? '' : RCPT() ? `고객이 차량을 확인하며 인수증을 서류별 단계로 확인하고 점검 항목 체크 · 손상 표시를 직접 한 뒤 같은 화면에서 서명했습니다. 인수 정보: 주행거리 ${num(v.odo || 0).toLocaleString('ko-KR')}km · 주유(충전)량 ${v.charge || '-'}% · 인도 ${v.delivery || ''} ${v.dTime || ''}` : `고객이 계약서를 서류별 ${STEPS.length}단계로 나누어 확인하고, 단계마다 동의 여부를 직접 선택 · 내용 확인 체크를 한 뒤 서명했고, 서명된 완성본을 확인했습니다.`,
       ...(ES.vf || []).map(x => `담당 영업사원 확인: ${x.by || ''} — ${ROLE[x.role] || ''} 본인과 통화해 본인 확인${x.role === 'g' ? ' · 보증 내용 설명' : ''} (${String(x.at || '').replace('T', ' ').slice(0, 16)} UTC)`),
-      ADDK() ? '추가운전자 등록 신청서를 임차인과 추가운전자가 각자 화면으로 확인 · 동의하고 서명했습니다.' : '',
+      ADDK() ? '추가운전자 등록 신청서를 임차인과 추가운전자가 각자 화면으로 확인 · 동의하고 서명했습니다.' : EXTK() ? `임차인이 연장 · 교체 · 반납 신청서(신청: ${v.exKind || ''})를 화면으로 확인하고 확인 사항 ${EX_ITEMS.length}가지를 하나씩 확인한 뒤 서명했습니다.` : '',
       `서명 기기: ${navigator.userAgent.replace(/\s+/g, ' ').slice(0, 110)}`,
-      RCPT() || ADDK() ? '' : `보완 서류: 본인서명사실확인서 원본(${who.g ? '계약자 · 연대보증인 각 1부' : '계약자 1부'}) — 서명일부터 ${CERT_DAYS}일 이내 본사(경기도 의정부시 서광로 195 에이원타워 2층)로 제출.`,
+      RCPT() || ADDK() || EXTK() ? '' : `보완 서류: 본인서명사실확인서 원본(${who.g ? '계약자 · 연대보증인 각 1부' : '계약자 1부'}) — 서명일부터 ${CERT_DAYS}일 이내 본사(경기도 의정부시 서광로 195 에이원타워 2층)로 제출.`,
       '계약 내용이 서명 후 바뀌면 이 서명은 무효이며 다시 서명받습니다. 확인번호는 서명 당시 계약 내용 · 동의 선택 · 서명 이미지로 만든 값입니다.'];
     for (const t of lines.filter(Boolean)) for (const ln of wrapText(ctx, t, S(W - 168))) { y += 26; f(400, 15); ctx.fillStyle = '#333'; ctx.fillText(ln, S(84), S(y)); }
     pdf.addPage('a4', 'portrait'); pdf.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
@@ -4114,17 +4180,18 @@ return tinf_uncompress;
   async function makeLink(kind) {
     if (OFF) return;
     if (!kind && guarPaper()) { status('stPdf', `${window.paperOnlyWhy()}은 전자서명 링크를 만들 수 없습니다. 지류로 출력해 서명받으세요.`, 'err'); return; }
-    const add = kind === 'add';
+    const add = kind === 'add' || kind === 'ext', ext = kind === 'ext';
     if (!add && blockIfMissing()) { const why = (($('stPdf') || {}).textContent || '').replace(/^저장 안 됨 — /, ''); lb.hidden = false; lb.innerHTML = `<b style="color:#c5221f">링크를 만들 수 없습니다</b><div style="margin-top:4px">${esc2(why || '필수 항목이 비어 있습니다.')}</div><div style="margin-top:4px;color:#555">빨간색으로 표시된 칸을 채운 뒤 다시 눌러 주세요.</div>`; lb.scrollIntoView({ block: 'nearest' }); return; }
     if (RCPT() && !add && !ES.preS) {   // 인수증 링크: 인도자(영업사원 · 회사) 서명을 먼저 받아 링크에 넣음
       ov.hidden = false; document.body.style.overflow = 'hidden';
       return scrPad('s', cancel => { ov.hidden = true; document.body.style.overflow = ''; if (cancel) return; ES.preS = { st: ES.st.s, at: ES.at.s, dev: navigator.userAgent.replace(/Mozilla\/5\.0 |\(KHTML, like Gecko\) |Version\/[\d.]+ /g, '').slice(0, 90) }; makeLink(kind); });
     }
     const ps = RCPT() && !add ? { s: ES.preS } : null; ES.preS = null;
-    const v = V(), code = await linkPack({ t: TYPE, m: MODE, v: VALS[TYPE], sel: SHEET_SEL[TYPE], at: new Date().toISOString(), es: 1, ...(ps ? { ps } : {}), ...(add ? { ch: { who: 'c', kind: 'add', prev: {}, c: [], u: [], a: [] } } : {}) });
+    const v = V(), code = await linkPack({ t: TYPE, m: MODE, v: VALS[TYPE], sel: SHEET_SEL[TYPE], at: new Date().toISOString(), es: 1, ...(ps ? { ps } : {}), ...(add ? { ch: { who: 'c', kind, prev: {}, c: [], u: [], a: [] } } : {}) });
     const url = GHB + '?v=' + Date.now().toString(36) + '#e=' + code;
     const msgAdd = `[에이원렌탈 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자 등록 신청서입니다. 아래 링크를 눌러 추가운전자 정보를 입력하고 서명해 주세요. 서명 후 담당자가 추가운전자에게 서명 링크를 보내 드립니다. 추가운전자 운전면허증 사본은 담당자에게 따로 보내 주세요. (링크 유효 14일)\n${url}`;
-    const msg = add ? msgAdd : RCPT() && !add ? `[에이원렌탈 차량 인수증] ${v.custName || ''} 고객님, 차량을 받으시면서 아래 링크를 눌러 인수증을 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 인수증 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}` : add ? `[에이원렌탈 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자(${v.adName || ''}) 등록 신청서입니다. 아래 링크를 눌러 확인하고 서명해 주세요. 서명 후 추가운전자에게 서명 링크를 보내게 됩니다. (링크 유효 14일)\n${url}` : `[에이원렌탈 전자계약] ${v.custName || ''} 고객님, 아래 링크를 눌러 장기렌트 계약서를 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 계약서 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}`;
+    const msgExt = `[에이원렌탈 연장 · 교체 · 반납 신청] ${v.custName || ''} 고객님, Change Free ${v.exKind || '연장 · 교체 · 반납'} 신청서입니다. 아래 링크를 눌러 신청 내용과 확인 사항을 확인하고 서명해 주세요. 서명이 끝나면 저장된 신청서 PDF를 담당자에게 보내 주세요. (링크 유효 14일)\n${url}`;
+    const msg = ext ? msgExt : add ? msgAdd : RCPT() && !add ? `[에이원렌탈 차량 인수증] ${v.custName || ''} 고객님, 차량을 받으시면서 아래 링크를 눌러 인수증을 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 인수증 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}` : add ? `[에이원렌탈 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자(${v.adName || ''}) 등록 신청서입니다. 아래 링크를 눌러 확인하고 서명해 주세요. 서명 후 추가운전자에게 서명 링크를 보내게 됩니다. (링크 유효 14일)\n${url}` : `[에이원렌탈 전자계약] ${v.custName || ''} 고객님, 아래 링크를 눌러 장기렌트 계약서를 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 계약서 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}`;
     lb.hidden = false;
     lb.innerHTML = `<b>고객에게 보낼 서명 링크</b><textarea id="esLinkTx" readonly style="width:100%;height:96px;margin:6px 0;font-size:12px;box-sizing:border-box">${esc2(msg)}</textarea>
       ${String(v.phone || '').replace(/\D/g, '').length >= 10 ? `<a class="btn" id="esSmsL" href="sms:${String(v.phone).replace(/\D/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}" style="display:block;text-align:center;text-decoration:none;margin-bottom:6px">${esc2(v.custName || '고객')}님(${esc2(v.phone)})에게 문자로 보내기</a>` : ''}<div style="display:flex;gap:6px"><button type="button" class="btn ghost" id="esCopy" style="flex:1">메시지 복사</button><button type="button" class="btn ghost" id="esShareL" style="flex:1">카톡 등으로 보내기</button></div><div style="margin-top:4px;font-size:12.5px;color:#b45309">카톡으로 보내면 링크가 길어 열리지 않는 경우가 있습니다. <b>문자로 보내기</b>를 권합니다.</div>
@@ -4162,9 +4229,9 @@ return tinf_uncompress;
     ov.hidden = false; document.body.style.overflow = 'hidden';
     const r = ES.remote || {};
     ov.innerHTML = `<div class="in"><h2>서명을 마쳤습니다</h2><p>서명된 계약서 PDF를 만들고 있습니다. 잠시 기다려 주세요…</p><div id="esSv"></div>
-      ${kv([['담당 영업사원', r.staff], ['연락처', r.phone]])}<p style="font-size:13.5px;color:#555">본인서명사실확인서(주민센터 발급) 원본은 서명일부터 ${CERT_DAYS}일 이내에 담당 영업사원에게 제출해 주세요.</p><div class="tip" id="esTip"></div></div>`
+      ${kv([['담당 영업사원', r.staff], ['연락처', r.phone]])}${ADDK() || EXTK() ? '' : `<p style="font-size:13.5px;color:#555">본인서명사실확인서(주민센터 발급) 원본은 서명일부터 ${CERT_DAYS}일 이내에 담당 영업사원에게 제출해 주세요.</p>`}<div class="tip" id="esTip"></div></div>`
       + bar(`<button type="button" class="btn ghost" id="esResave">PDF 다시 저장</button><button type="button" class="btn" id="esSendP" disabled>담당자에게 PDF 보내기</button>`);
-    $('esResave').onclick = () => { window.__lastPdf = null; ADDK() ? esAddPdf() : $('btnPdf').click(); wait(); };
+    $('esResave').onclick = () => { window.__lastPdf = null; EXTK() ? esExtPdf() : ADDK() ? esAddPdf() : $('btnPdf').click(); wait(); };
     $('esSendP').onclick = async () => { const lp = window.__lastPdf; if (!lp) return;
       const f = new File([lp.blob], lp.name, { type: 'application/pdf' });
       try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: lp.name }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
@@ -4222,6 +4289,77 @@ return tinf_uncompress;
     } catch (e) { console.error(e); status('stPdf', '추가운전자 신청서 PDF를 만들지 못했습니다.', 'err'); }
     if (!ES.cust) setTimeout(() => { ES.kind = ''; reset(); paintBox(); }, 1500);
   }
+  // ---------- Change Free 연장 · 교체 · 반납 신청서 (계약 후 언제든 별도 작성) ----------
+  css.textContent += '#esOv .exk{display:grid;gap:8px;margin:6px 0 4px}#esOv .exk button{min-height:56px;border-radius:14px;border:1.5px solid #d0d5dd;background:#fff;font-size:17px;font-weight:700;color:#344054;text-align:left;padding:10px 14px;line-height:1.35}#esOv .exk button small{display:block;font-size:13px;font-weight:500;color:#667085;margin-top:2px}#esOv .exk button.on{background:#111827;border-color:#111827;color:#fff}#esOv .exk button.on small{color:#d0d5dd}#esOv .g2 select{width:100%;box-sizing:border-box;font-size:16px;padding:9px;border:1.5px solid #ccc;border-radius:8px;margin-top:3px;background:#fff}';
+  const EX_DESC = ['현 기 종료일 다음날부터 12개월 연장 (최대 2회)', '현 기 종료일에 반납하고 신차로 교체', '현 기 종료일에 위약금 없이 반납', '1기 월대여료로 개월형 기간까지 계속 사용 (확인용)', '연장 미신청 상태에서 위약금 없이 해지 (1개월 전 통보)'];
+  window.esExtForm = () => { if (TYPE !== 'cf') { try { setType('cf'); } catch (e) {} } scrExtForm(); };
+  function scrExtForm(msg) {
+    ES.kind = ''; const v = V(), I = extInfo(v), ki = EXT_KINDS.indexOf(v.exKind), g = filledV(v.gName);
+    if (!v.exDate) VALS[TYPE].exDate = today();
+    const inp = (k, l, t, ph) => `<label>${l}<input data-k="${k}" ${t ? `type="${t}"` : ''} ${t === 'tel' ? 'inputmode="tel"' : t === 'money' ? 'inputmode="numeric"' : ''} placeholder="${ph || ''}" value="${esc2(t === 'money' && filledV(v[k]) ? num(v[k]).toLocaleString('ko-KR') : v[k] || '')}"></label>`;
+    const sel = (k, l, opts) => `<label>${l}<select data-k="${k}" data-re="1">${opts.map(([val, t]) => `<option value="${esc2(val)}" ${String(v[k] || '') === String(val) ? 'selected' : ''}>${esc2(t)}</option>`).join('')}</select></label>`;
+    const extRows = ki === 0 ? (I.phase === 3 ? [['연장', '3기는 더 연장할 수 없습니다 (연장은 최대 2회)']] : I.ext ? [['연장 회차', `${I.ext.round}회차 (${I.ext.round + 1}기)`], ['연장기간', `${I.ext.from} ~ ${I.ext.to}`], ['연장 월대여료 (VAT 포함)', won(I.ext.rent) || '아래 2기 · 3기 월대여료를 입력하세요']] : []) : [];
+    document.body.style.overflow = 'hidden'; ov.hidden = false;
+    ov.innerHTML = `<div class="in"><button class="x" id="esX">닫기</button><h2>연장 · 교체 · 반납 신청서</h2>
+      <p>Change Free 계약의 기가 끝날 때 쓰는 신청서입니다. 작성한 계약서를 불러오면 고객 · 차량 · 개월형 · 인도일 · 월대여료가 채워집니다.</p>
+      <label class="btn ghost" style="display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;margin:6px 0 10px">계약서 불러오기 (저장한 PDF · 종이 계약서 사진)<input type="file" id="esExLoad" multiple accept="image/*,.pdf" hidden></label><div class="tip" id="esExLd" ${msg ? 'style="color:#1d7a3a"' : ''}>${esc2(msg || '')}</div>
+      <h3 class="sh">고객 · 계약 정보</h3>
+      <div class="g2">${inp('custName', '임차인(고객명)')}${inp('phone', '임차인 연락처', 'tel', '010-0000-0000')}${inp('plate', '차량번호')}${inp('model', '대여차종')}${sel('cfTerm', '계약 개월형', [['', '고르세요'], ['36개월형', '36개월형'], ['48개월형', '48개월형'], ['60개월형', '60개월형']])}
+        ${inp('delivery', '계약일(인도일)', 'date')}${sel('exPhase', '현재 기수', [['', I.auto ? `자동 (${I.auto}기)` : '자동'], ['1', '1기'], ['2', '2기'], ['3', '3기']])}${inp('rent2', '2기 월대여료 (원)', 'money')}${inp('rent3', '3기 월대여료 (원)', 'money')}</div>
+      ${kv([['현재 기수', I.phase ? `${I.phase}기` : ''], ['현 기 종료일', I.curEnd]])}
+      <h3 class="sh">신청 구분 (1개 선택)</h3>
+      <div class="exk">${EXT_KINDS.map((t, i) => `<button type="button" data-xk="${i}" class="${i === ki ? 'on' : ''}">${esc2(t)}<small>${esc2(EX_DESC[i])}</small></button>`).join('')}</div>
+      ${extRows.length ? kv(extRows) : ''}
+      ${ki === 1 || ki === 2 || ki === 4 ? `<div class="g2" style="margin-top:8px">${ki === 1 ? inp('exCar', '희망 차종', '', '예) 쏘렌토 하이브리드') : ki === 2 ? inp('exRetDate', '반납 희망일', 'date') : inp('exEndDate', '해지 희망일 (1개월 전까지 제출)', 'date')}</div>` : ''}
+      <div class="g2" style="margin-top:8px">${inp('exDate', '신청일', 'date')}</div>
+      ${g ? `<p style="background:#fff7e0;border-radius:8px;padding:8px 10px;font-size:14px">연대보증인(${esc2(v.gName)})이 있는 계약입니다. 연장 · 교체 신청은 연대보증인도 서명해야 하므로 <b>지류로만</b> 작성합니다.</p>` : ''}
+      <p style="font-size:13px;color:#555">${OFF || g ? '신청서를 출력해 <b>임차인이 확인 사항에 체크하고 서명</b>합니다. 받은 신청서는 본사로 보내 주세요.' : '전자 서명은 임차인이 링크나 이 화면에서 신청 내용과 확인 사항 6가지를 확인하고 서명합니다.'}</p><div class="tip" id="esTip"></div></div>`
+      + (OFF || g ? `<div class="bar"><button type="button" class="btn" id="esExPaper" style="width:100%">신청서 PDF 저장 (종이에 서명)</button></div>` : `<div class="bar" style="flex-direction:column;gap:8px"><div style="font-size:13px;color:#555;align-self:flex-start">서명 방식</div><button type="button" class="btn ghost" id="esExPaper" style="width:100%">지류 출력 — 신청서 PDF 저장 (종이에 서명)</button><div style="display:flex;gap:8px;width:100%"><button type="button" class="btn ghost" id="esExLink" style="flex:1">전자 서명 — 임차인에게 링크</button><button type="button" class="btn" id="esExHere" style="flex:1">전자 서명 — 이 화면에서</button></div></div>`);
+    const save = () => { ov.querySelectorAll('[data-k]').forEach(i => { let x = i.value.trim(); if (/^rent[23]$/.test(i.dataset.k)) x = x.replace(/[^\d]/g, ''); VALS[TYPE][i.dataset.k] = x; }); try { syncForm(); } catch (e) {} };
+    const re = () => { const y = ov.scrollTop; save(); scrExtForm(); ov.scrollTop = y; };
+    ov.querySelectorAll('[data-re], input[type=date][data-k]').forEach(i => i.onchange = re);
+    ov.querySelectorAll('[data-xk]').forEach(b => b.onclick = () => { save(); VALS[TYPE].exKind = EXT_KINDS[+b.dataset.xk]; re(); });
+    const ok = e => { save(); const v2 = V(), I2 = extInfo(v2), k2 = EXT_KINDS.indexOf(v2.exKind), tip = t => { $('esTip').textContent = t; $('esTip').scrollIntoView({ block: 'center' }); return false; };
+      const miss = [['custName', '임차인'], ['plate', '차량번호'], ['cfTerm', '계약 개월형'], ['delivery', '계약일(인도일)'], ...(e ? [['phone', '임차인 연락처']] : [])].filter(([k]) => !filledV(v2[k]));
+      if (miss.length) return tip(`${miss.map(x => x[1]).join(', ')}을(를) 입력해 주세요.`);
+      if (e && k2 < 0) return tip('신청 구분을 골라 주세요.');
+      if (k2 === 0 && I2.phase === 3) return tip('3기는 더 연장할 수 없습니다. 반납 · 교체 · 해지 중에서 골라 주세요.');
+      if (e && k2 === 0 && !filledV(I2.ext && I2.ext.rent)) return tip(`${I2.ext ? I2.ext.round + 1 : 2}기 월대여료를 입력해 주세요.`);
+      if (e && k2 === 2 && !filledV(v2.exRetDate)) return tip('반납 희망일을 입력해 주세요.');
+      if (e && k2 === 4 && !filledV(v2.exEndDate)) return tip('해지 희망일을 입력해 주세요.');
+      return true; };
+    $('esX').onclick = () => { save(); close(); };
+    $('esExLoad').onchange = async e => {
+      const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return; save();
+      const tip = $('esExLd'), before = JSON.stringify(VALS[TYPE]); tip.style.color = ''; tip.textContent = '계약서를 불러오는 중입니다…';
+      try { await addFiles(fs); } catch (x) {}
+      if (TYPE !== 'cf') { tip.textContent = 'Change Free 계약서가 아닙니다. 연장 · 교체 · 반납 신청서는 Change Free 계약만 작성합니다.'; try { setType('cf'); } catch (x) {} return; }
+      if (JSON.stringify(VALS[TYPE]) === before && fs.some(f => /^image\//.test(f.type)) && $('btnHw')) {
+        tip.textContent = '종이 계약서 사진을 AI로 읽는 중입니다… (1분 정도 걸릴 수 있습니다)'; try { await $('btnHw').onclick(); } catch (x) {}
+      }
+      if (JSON.stringify(VALS[TYPE]) !== before) scrExtForm('계약서를 불러왔습니다. 고객 · 차량 · 월대여료를 확인하세요.');
+      else tip.textContent = '계약서를 불러오지 못했습니다. 이 작성기로 저장한 계약서 PDF나 종이 계약서 전체 사진을 올려 주세요.';
+    };
+    $('esExPaper').onclick = async () => { if (!ok(false)) return; close(); ES.kind = 'ext'; await esExtPdf(true); };
+    if (OFF || g) return;
+    $('esExHere').onclick = () => { if (!ok(true)) return; ES.kind = 'ext'; start(); };
+    $('esExLink').onclick = async () => { if (!ok(true)) return; close(); ES.kind = 'ext'; await makeLink('ext'); };
+  }
+  async function esExtPdf(paper) {
+    try {
+      const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true }), { book, checks } = current(), c = document.createElement('canvas');
+      await renderPage(TYPE, extIdx(), c, 2, book, checks);
+      pdf.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297, undefined, 'FAST'); if (!paper) await window.esAudit(pdf, book);
+      const v = V(), clean = x => String(x || '').replace(/[\\/:*?"<>|\s]/g, '').trim();
+      const name = `에이원렌탈연장신청서_${clean(v.custName) || '고객'}_${clean(v.plate) || '차량'}_${today().replace(/-/g, '').slice(2)}${paper ? '' : '_전자서명'}.pdf`;
+      const blob = pdf.output('blob'); window.__lastPdf = { blob, name, at: Date.now() }; const dl = await downloads();
+      if (dl === undefined) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+      else if (dl) { try { await dl.save({ filename: name, data: blob }); } catch (e) { if (!(e && e.code === 'declined')) offerFile(blob, name); } }
+      else offerFile(blob, name);
+      status('stPdf', `${name} 저장했습니다.${paper ? ' 출력해 임차인이 확인 사항에 체크하고 서명하게 한 뒤 본사로 보내 주세요.' : ' 본사로 보내 주세요.'}`, 'ok');
+    } catch (e) { console.error(e); status('stPdf', '연장 · 교체 · 반납 신청서 PDF를 만들지 못했습니다.', 'err'); }
+    if (!ES.cust) setTimeout(() => { ES.kind = ''; reset(); paintBox(); }, 1500);
+  }
   // ---------- 담당 영업사원 확인 후 다음 서명자에게 (영업사원 로그인 필요) ----------
   if (OFF && /^#[er]=/.test(location.hash)) {   // 정식판: 예전 전자서명 링크는 안내만
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -4276,7 +4414,7 @@ return tinf_uncompress;
       }
       if (o.ps) { const imgs = {}; for (const [w, p] of Object.entries(o.ps)) if (p && p.st) imgs[w] = await strokesImg(p.st); ES.pendingPs = { prev: o.ps, imgs }; }
       await new Promise(r => setTimeout(r, 900));
-      if (!ADDK() && blockIfMissing()) { try { document.querySelectorAll('.modal,.ov,[role=dialog]').forEach(m => { if (m !== ov) m.hidden = true; }); } catch (e) {} return fail('계약서에 비어 있는 항목이 있어 서명을 진행할 수 없습니다. 담당 영업사원에게 연락해 주세요.'); }
+      if (!ADDK() && !EXTK() && blockIfMissing()) { try { document.querySelectorAll('.modal,.ov,[role=dialog]').forEach(m => { if (m !== ov) m.hidden = true; }); } catch (e) {} return fail('계약서에 비어 있는 항목이 있어 서명을 진행할 수 없습니다. 담당 영업사원에게 연락해 주세요.'); }
       start();
     })();
   }
