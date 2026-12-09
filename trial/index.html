@@ -1517,7 +1517,8 @@ const rcWarn = () => { if (MODE !== 'receipt') return ''; const m = rcMissing(),
 // claude.ai 저장 기능을 못 쓰는 화면(로그인 안 한 휴대폰·카톡 브라우저 등): [파일 받기] → 공유 → 새 창 → 내려받기
 async function shareOrOpen(blob, name) {
   const file = new File([blob], name, { type: blob.type || 'application/pdf' });
-  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); return 'shared'; } }
+  const pc = !/Android|iPhone|iPad|iPod|Mobile|SamsungBrowser/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || ''));   // PC는 윈도 공유창 대신 바로 내려받기
+  try { if (!pc && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); return 'shared'; } }
   catch (e) { if (e && e.name === 'AbortError') return 'cancel'; }
   const url = URL.createObjectURL(blob);
   try { const w = window.open(url, '_blank'); if (w) { setTimeout(() => URL.revokeObjectURL(url), 120000); return 'opened'; } } catch (e) {}
@@ -2960,7 +2961,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       const txt = `[TANDA ${MODE === 'receipt' ? '인수증' : '계약서'} 작성 내용] 고객 ${V.custName || '-'} · ${V.model || '-'} · 담당 ${V.staff || '-'}\n본사: 계약서 작성기 [계약서] › 심사코드 칸에 이 메시지를 붙여넣으면 PDF로 출력됩니다.\n<<${PFX}${code}>>`;
       let ok = false; try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {}
       const ta = $('wcText'); ta.value = txt;
-      if (ok) { ta.style.display = 'none'; status('stW', '복사했습니다. 카톡 본사 대화방에 붙여넣어 보내세요.', 'ok'); }
+      if (ok) { ta.style.display = 'none'; status('stW', '복사했습니다. 카톡 본사 대화방에 붙여넣어 보내세요.', 'ok'); if (window.__esPop) window.__esPop.popup('작성 내용을 복사했습니다', window.__esPop.pasteHow('본사')); }
       else { ta.style.display = 'block'; ta.focus(); ta.select(); status('stW', '자동 복사가 막혀 있습니다. 위 칸의 글을 모두 선택해 복사(휴대폰은 길게 눌러 전체 선택)한 뒤 카톡으로 보내세요.', 'err'); }
     } catch (e) { console.error(e); status('stW', '작성 내용을 만들지 못했습니다. 새로고침 후 다시 해 주세요.', 'err'); }
   };
@@ -3616,6 +3617,58 @@ return tinf_uncompress;
     const c = $('esCancel'); if (c) c.onclick = () => { reset(); paintBox(); status('stPdf', '전자서명을 취소했습니다. 종이 서명용으로 저장됩니다.', ''); };
   }
   const esc2 = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // ---------- 복사 · 보내기 (PC는 공유창 대신 복사 + 안내, 휴대폰은 공유창) ----------
+  const IS_PC = !/Android|iPhone|iPad|iPod|Mobile|SamsungBrowser/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || ''));
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent:
+    '#esPop{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}#esPop[hidden]{display:none}'
+    + '#esPop .bx{background:#fff;border-radius:14px;max-width:460px;width:100%;padding:22px 20px 18px;box-shadow:0 10px 40px rgba(0,0,0,.3);font-size:16px;line-height:1.6;color:#111}'
+    + '#esPop h3{margin:0 0 8px;font-size:21px}#esPop .ok{color:#127a3a}#esPop b.ok,#esPop b.bad{display:block}#esPop .bad{color:#b00010}#esPop ol{margin:8px 0 0;padding-left:22px}#esPop li{margin:3px 0}'
+    + '#esPop .fn{background:#f2f2f2;border-radius:8px;padding:8px 10px;margin:10px 0 0;font-size:14px;word-break:break-all}'
+    + '#esPop .bb{display:flex;gap:8px;margin-top:16px}#esPop button{flex:1;min-height:50px;border-radius:10px;border:0;font:inherit;font-size:17px;font-weight:700;cursor:pointer;background:#111827;color:#fff}#esPop button.g{background:#fff;color:#111;border:1.5px solid #bbb}' }));
+  const pop = document.createElement('div'); pop.id = 'esPop'; pop.hidden = true; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true'); document.body.appendChild(pop);
+  function popup(title, html, cls = 'ok', extra) {
+    pop.innerHTML = `<div class="bx"><h3 class="${cls}">${esc2(title)}</h3><div>${html}</div><div class="bb">${extra ? `<button type="button" class="g" id="esPopX">${esc2(extra[0])}</button>` : ''}<button type="button" id="esPopOk">확인</button></div></div>`;
+    pop.hidden = false; $('esPopOk').focus();
+    const close = () => { pop.hidden = true; document.removeEventListener('keydown', key); }, key = e => { if (e.key === 'Escape') close(); };
+    $('esPopOk').onclick = close; pop.onclick = e => { if (e.target === pop) close(); }; document.addEventListener('keydown', key);
+    if (extra) $('esPopX').onclick = () => extra[1]();
+  }
+  window.__esPop = { popup: (...a) => popup(...a), pasteHow: (...a) => pasteHow(...a) };
+  async function copyText(t, ta) {
+    try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+    const el = ta || Object.assign(document.createElement('textarea'), { value: t }); if (!ta) { el.style.cssText = 'position:fixed;left:-9999px'; document.body.appendChild(el); }
+    el.focus(); el.select(); try { el.setSelectionRange(0, 999999); } catch (e) {} let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} if (!ta) el.remove(); return ok;
+  }
+  const pasteHow = to => IS_PC ? `<ol><li>PC 카카오톡에서 <b>${esc2(to)}</b> 대화방을 엽니다.</li><li>입력칸을 누르고 <b>Ctrl + V</b>로 붙여넣은 뒤 보냅니다.</li></ol>` : `<p style="margin:6px 0 0">카카오톡 · 문자에서 <b>${esc2(to)}</b> 대화방을 열고 입력칸을 길게 눌러 <b>붙여넣기</b> 한 뒤 보내세요.</p>`;
+  async function copyMsg(t, to, ta, inEl) {   // inEl: 팝업 안에서 쓸 때 그 안의 안내 칸
+    const ok = await copyText(t, ta);
+    const title = ok ? '메시지를 복사했습니다' : '자동 복사가 막혀 있습니다', body = ok ? pasteHow(to) : `<p style="margin:0">메시지 칸의 글을 ${IS_PC ? '전체 선택(Ctrl + A) → 복사(Ctrl + C)' : '길게 눌러 전체 선택 → 복사'}해 주세요.</p>`;
+    if (inEl) { inEl.innerHTML = `<b class="${ok ? 'ok' : 'bad'}" style="font-size:18px">${title}</b>${body}`; inEl.style.display = 'block'; return; }
+    popup(title, body, ok ? 'ok' : 'bad');
+  }
+  async function sendMsg(t, to, ta, inEl) {   // 카톡 등으로 보내기
+    if (!IS_PC && navigator.share) { try { await navigator.share({ text: t }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    return copyMsg(t, to, ta, inEl);   // PC: 윈도 공유창은 카카오톡 PC를 찾지 못해 「설치」로 넘어가므로 복사 + 붙여넣기 안내
+  }
+  function linkPop(msg, to, smsHref, smsLab) {   // 링크 상자가 화면에 안 보이는 경우(첫 화면 메뉴에서 만든 링크 등) 팝업으로 보여 줌
+    pop.innerHTML = `<div class="bx"><h3 class="ok">링크를 만들었습니다</h3><p style="margin:0 0 6px;font-size:14.5px">${esc2(to)}에게 아래 메시지를 보내 주세요.</p>
+      <textarea id="esPopTx" readonly style="width:100%;height:110px;font-size:13px;box-sizing:border-box;border:1.5px solid #ccc;border-radius:8px;padding:6px"></textarea>
+      ${smsHref ? `<a href="${smsHref}" style="display:block;text-align:center;text-decoration:none;margin-top:8px;min-height:48px;line-height:48px;border-radius:10px;background:#111827;color:#fff;font-weight:700;font-size:16px">${esc2(smsLab)}</a>` : ''}
+      <div class="bb" style="margin-top:8px"><button type="button" class="g" id="esPopCp">메시지 복사</button><button type="button" class="g" id="esPopSh">${IS_PC ? '카톡으로 보내는 방법' : '카톡 등으로 보내기'}</button></div>
+      <div id="esPopSt" style="display:none;margin-top:10px;background:#e8f3ec;border-radius:10px;padding:10px 12px"></div>
+      <div class="bb"><button type="button" id="esPopOk">닫기</button></div></div>`;
+    pop.hidden = false; $('esPopTx').value = msg;
+    const close = () => { pop.hidden = true; }; $('esPopOk').onclick = close; pop.onclick = e => { if (e.target === pop) close(); };
+    $('esPopCp').onclick = () => copyMsg(msg, to, $('esPopTx'), $('esPopSt')); $('esPopSh').onclick = () => sendMsg(msg, to, $('esPopTx'), $('esPopSt'));
+  }
+  async function sendPdf(lp, to) {
+    if (!lp) return;
+    if (!IS_PC) { const f = new File([lp.blob], lp.name, { type: 'application/pdf' });
+      try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: lp.name }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+      return popup('카카오톡에서 파일로 보내 주세요', `<ol><li>카카오톡 <b>${esc2(to)}</b> 대화방을 엽니다.</li><li>[+] → [파일]을 누르고 다운로드 폴더의 아래 PDF를 고릅니다.</li></ol><div class="fn">${esc2(lp.name)}</div>`, 'ok'); }
+    popup('PC 카카오톡으로 PDF를 보내 주세요', `<ol><li>PC 카카오톡에서 <b>${esc2(to)}</b> 대화방을 엽니다.</li><li>대화방 아래 <b>파일 보내기(클립)</b>를 누르고 <b>다운로드</b> 폴더에서 아래 PDF를 고릅니다.<br><span style="font-size:14px;color:#555">또는 다운로드 폴더의 PDF를 대화방 창으로 끌어다 놓아도 됩니다.</span></li></ol><div class="fn">${esc2(lp.name)}</div>`,
+      'ok', ['파일 이름 복사', async () => { const ok = await copyText(lp.name); $('esPopX').textContent = ok ? '복사했습니다' : '복사 안 됨'; }]);
+  }
   function reset() { try { SEEN.clear(); ZOOM = false; PEN = false; } catch (e) {} Object.assign(ES, { iss: {}, lic: [], on: false, done: false, sig: {}, img: {}, at: {}, ink: {}, photos: [], st: {}, dev: {}, prev: null, snap: '', ts: '', hash: '', mode: '' }); if (!ES.cust) ES.who = 'c'; try { ES.used.clear(); ES.gu.clear(); ES.ad.clear(); ES.ex.clear(); } catch (e) {} ES.checks.clear(); try { scheduleRender(); } catch (e) {} }
   const _sf = syncForm; syncForm = function () { const r = _sf.apply(this, arguments); try { if (ES.done && ES.snap !== JSON.stringify(VALS[TYPE])) { reset(); status('stPdf', '계약 내용이 바뀌어 전자서명이 취소됐습니다. 다시 서명받으세요.', 'err'); } paintBox(); } catch (e) {} return r; };
   const _rs = $('btnReset').onclick; $('btnReset').onclick = function () { reset(); return _rs && _rs.apply(this, arguments); };
@@ -4194,11 +4247,13 @@ return tinf_uncompress;
     const msg = ext ? msgExt : add ? msgAdd : RCPT() && !add ? `[에이원렌탈 차량 인수증] ${v.custName || ''} 고객님, 차량을 받으시면서 아래 링크를 눌러 인수증을 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 인수증 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}` : add ? `[에이원렌탈 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자(${v.adName || ''}) 등록 신청서입니다. 아래 링크를 눌러 확인하고 서명해 주세요. 서명 후 추가운전자에게 서명 링크를 보내게 됩니다. (링크 유효 14일)\n${url}` : `[에이원렌탈 전자계약] ${v.custName || ''} 고객님, 아래 링크를 눌러 장기렌트 계약서를 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 계약서 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}`;
     lb.hidden = false;
     lb.innerHTML = `<b>고객에게 보낼 서명 링크</b><textarea id="esLinkTx" readonly style="width:100%;height:96px;margin:6px 0;font-size:12px;box-sizing:border-box">${esc2(msg)}</textarea>
-      ${String(v.phone || '').replace(/\D/g, '').length >= 10 ? `<a class="btn" id="esSmsL" href="sms:${String(v.phone).replace(/\D/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}" style="display:block;text-align:center;text-decoration:none;margin-bottom:6px">${esc2(v.custName || '고객')}님(${esc2(v.phone)})에게 문자로 보내기</a>` : ''}<div style="display:flex;gap:6px"><button type="button" class="btn ghost" id="esCopy" style="flex:1">메시지 복사</button><button type="button" class="btn ghost" id="esShareL" style="flex:1">카톡 등으로 보내기</button></div><div style="margin-top:4px;font-size:12.5px;color:#b45309">카톡으로 보내면 링크가 길어 열리지 않는 경우가 있습니다. <b>문자로 보내기</b>를 권합니다.</div>
+      ${String(v.phone || '').replace(/\D/g, '').length >= 10 ? `<a class="btn" id="esSmsL" href="sms:${String(v.phone).replace(/\D/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}" style="display:block;text-align:center;text-decoration:none;margin-bottom:6px">${esc2(v.custName || '고객')}님(${esc2(v.phone)})에게 문자로 보내기</a>` : ''}<div style="display:flex;gap:6px"><button type="button" class="btn ghost" id="esCopy" style="flex:1">메시지 복사</button><button type="button" class="btn ghost" id="esShareL" style="flex:1">${IS_PC ? '카톡으로 보내는 방법' : '카톡 등으로 보내기'}</button></div><div style="margin-top:4px;font-size:12.5px;color:#b45309">카톡으로 보내면 링크가 길어 열리지 않는 경우가 있습니다. <b>문자로 보내기</b>를 권합니다.</div>
       <div id="esLinkSt" style="margin-top:6px;color:#555">고객 휴대폰에서 링크를 열면 계약서 확인 · 서명 화면이 바로 나옵니다. 계약 내용을 바꾸면 링크를 다시 만들어 보내세요.</div>`;
     const tx = $('esLinkTx'), st2 = t => { $('esLinkSt').textContent = t; };
-    $('esCopy').onclick = async () => { try { await navigator.clipboard.writeText(msg); st2('복사했습니다. 카톡 고객 대화방에 붙여넣어 보내세요.'); } catch (e) { tx.focus(); tx.select(); tx.setSelectionRange(0, 99999); let ok2 = false; try { ok2 = document.execCommand('copy'); } catch (e2) {} st2(ok2 ? '복사했습니다. 카톡 고객 대화방에 붙여넣어 보내세요.' : '자동 복사가 막혀 있습니다. 위 글을 길게 눌러 전체 선택 → 복사해 주세요.'); } };
-    $('esShareL').onclick = async () => { if (!navigator.share) { $('esCopy').click(); st2('이 브라우저에서는 바로 보내기가 안 됩니다. 복사한 메시지를 카톡 고객 대화방에 붙여넣어 보내세요.'); return; } try { await navigator.share({ text: msg }); st2('보냈습니다. 고객이 링크를 열었는지 확인해 주세요.'); } catch (e) { if (e && e.name === 'AbortError') return; $('esCopy').click(); } };
+    const who = `${v.custName || '고객'} 고객님`;
+    $('esCopy').onclick = async () => { await copyMsg(msg, who, tx); st2('메시지를 복사했습니다. 카톡 · 문자 대화방에 붙여넣어 보내세요.'); };
+    $('esShareL').onclick = async () => { await sendMsg(msg, who, tx); };
+    if (!lb.offsetParent) { const sl = $('esSmsL'); linkPop(msg, who, sl ? sl.getAttribute('href') : '', sl ? sl.textContent : ''); }
     lb.scrollIntoView({ block: 'nearest' });
   }
   async function handoff(nx) {   // 다음 서명자에게: 바로 문자 · 카톡 / 담당 영업사원을 거쳐
@@ -4220,9 +4275,8 @@ return tinf_uncompress;
       <details style="margin-top:8px" ${nx === 'g' ? 'hidden' : ''}><summary>링크 직접 복사</summary><textarea id="esNxTx" readonly style="width:100%;height:90px;font-size:12px;box-sizing:border-box">${esc2(toNext)}</textarea><button type="button" class="btn ghost" id="esCopyN" style="width:100%">메시지 복사</button></details>
       <div class="tip" id="esTip"></div></div>` + bar(`<button type="button" class="btn ghost" id="esPrev">◀ 돌아가기</button>`);
     ov.scrollTop = 0;
-    const share = async t => { try { await navigator.share({ text: t }); } catch (e) { if (e && e.name === 'AbortError') return; try { await navigator.clipboard.writeText(t); $('esTip').textContent = '메시지를 복사했습니다. 카톡 대화방에 붙여넣어 보내세요.'; } catch (x) { $('esTip').textContent = '아래 「링크 직접 복사」를 열어 글을 길게 눌러 복사해 주세요.'; } } };
-    $('esShareN').onclick = () => share(toNext); $('esShareS').onclick = () => share(toStaff);
-    $('esCopyN').onclick = async () => { try { await navigator.clipboard.writeText(toNext); $('esTip').textContent = '복사했습니다.'; } catch (e) { $('esNxTx').select(); } };
+    $('esShareN').onclick = () => sendMsg(toNext, `${nm}님`); $('esShareS').onclick = () => sendMsg(toStaff, `담당 ${r.staff || '영업사원'}`);
+    $('esCopyN').onclick = () => copyMsg(toNext, `${nm}님`, $('esNxTx'));
     $('esPrev').onclick = scrFinal;
   }
   async function scrSaved() {
@@ -4232,12 +4286,9 @@ return tinf_uncompress;
       ${kv([['담당 영업사원', r.staff], ['연락처', r.phone]])}${ADDK() || EXTK() ? '' : `<p style="font-size:13.5px;color:#555">본인서명사실확인서(주민센터 발급) 원본은 서명일부터 ${CERT_DAYS}일 이내에 담당 영업사원에게 제출해 주세요.</p>`}<div class="tip" id="esTip"></div></div>`
       + bar(`<button type="button" class="btn ghost" id="esResave">PDF 다시 저장</button><button type="button" class="btn" id="esSendP" disabled>담당자에게 PDF 보내기</button>`);
     $('esResave').onclick = () => { window.__lastPdf = null; EXTK() ? esExtPdf() : ADDK() ? esAddPdf() : $('btnPdf').click(); wait(); };
-    $('esSendP').onclick = async () => { const lp = window.__lastPdf; if (!lp) return;
-      const f = new File([lp.blob], lp.name, { type: 'application/pdf' });
-      try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: lp.name }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-      $('esTip').textContent = '이 휴대폰에서는 바로 보내기가 안 됩니다. 카카오톡 담당자 대화방에서 [+] → [파일]로 저장된 PDF를 첨부해 보내 주세요.'; };
+    $('esSendP').onclick = () => sendPdf(window.__lastPdf, `담당 ${r.staff || '영업사원'}`);
     async function wait() { for (let i = 0; i < 240 && !window.__lastPdf; i++) await new Promise(r2 => setTimeout(r2, 250));
-      const lp = window.__lastPdf; $('esSv').innerHTML = lp ? `<p style="background:#e8f3ec;border-radius:8px;padding:10px 12px"><b>${esc2(lp.name)}</b><br>이 휴대폰의 다운로드(파일) 폴더에 저장했습니다. 아래 <b>[담당자에게 PDF 보내기]</b>를 눌러 카카오톡으로 담당 영업사원에게 보내 주세요.</p>` : '<p style="color:#b00010">PDF를 만들지 못했습니다. [PDF 다시 저장]을 눌러 주세요.</p>';
+      const lp = window.__lastPdf; $('esSv').innerHTML = lp ? `<p style="background:#e8f3ec;border-radius:8px;padding:10px 12px"><b>${esc2(lp.name)}</b><br>${IS_PC ? '이 PC의 <b>다운로드</b> 폴더에 저장했습니다. 아래 <b>[담당자에게 PDF 보내기]</b>를 누르면 PC 카카오톡으로 보내는 방법이 나옵니다.' : '이 휴대폰의 다운로드(파일) 폴더에 저장했습니다. 아래 <b>[담당자에게 PDF 보내기]</b>를 눌러 카카오톡으로 담당 영업사원에게 보내 주세요.'}</p>` : '<p style="color:#b00010">PDF를 만들지 못했습니다. [PDF 다시 저장]을 눌러 주세요.</p>';
       $('esSendP').disabled = !lp; ov.querySelector('h2 + p').hidden = true; }
     wait();
   }
@@ -4390,7 +4441,7 @@ return tinf_uncompress;
         const code = await linkPack(o), url = GHB + '?v=' + Date.now().toString(36) + '#e=' + code;
         const msg = `[에이원렌탈 전자계약] ${nm || ''}님, ${v.custName || ''}님의 장기렌트 ${o.ch.kind === 'add' ? '추가운전자 등록 신청서' : '계약'}에 ${ROLE[nx]}${nx === 'g' ? '으로' : '로'} 서명이 필요합니다. 아래 링크를 눌러 내용을 확인하고 서명해 주세요. (담당 ${me} · 링크 유효 14일)\n${url}`;
         $('esVfTx').value = msg; $('esVfSms').href = `sms:${ph.replace(/[^\d]/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}`; $('esVfBtns').hidden = false;
-        $('esVfShare').onclick = async () => { try { await navigator.share({ text: msg }); } catch (x) { try { await navigator.clipboard.writeText(msg); $('esTip').textContent = '복사했습니다. 카톡 대화방에 붙여넣어 보내세요.'; } catch (y) { $('esVfTx').select(); } } };
+        $('esVfShare').onclick = () => sendMsg(msg, `${nm || ''}님`, $('esVfTx'));
       };
     })();
   }
