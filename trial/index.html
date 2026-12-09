@@ -774,6 +774,7 @@ const UI = {
       ['insUM', '무보험차상해', 'select', { opts: ['가입', '비가입'], def: '가입' }], ['insER', '긴급출동', 'select', { opts: ['가입', '비가입'], def: '가입' }],
       ['deduct', '자차손해면책 (고객부담금)', 'text', { def: '50만원' }], ['insEmp', '임직원특약', 'radio', { opts: ['가입', '비가입'] }]]],
     ['정비서비스', [['product', '정비상품', 'radio', { opts: ['Platinum', 'Standard', 'Select', 'Self'], def: 'Self', full: 1 }]]],
+    ['특약', [['mainDriver', '주운전자 성명 (Change Free 특약 제11조 · 비우면 임차인 본인, 법인은 입력)', 'text', { full: 1 }]]],
     ['추가운전자 등록 신청서 (출력 서류에서 고를 때)', [['adName', '추가운전자 성명', 'text'], ['adBirth', '생년월일', 'date'], ['adRel', '임차인과의 관계', 'text', { ph: '예) 배우자, 자녀, 직원' }], ['adPhone', '휴대폰번호', 'text'], ['adLicense', '운전면허번호', 'text'], ['adFrom', '등록 희망일', 'date'], ['adAddr', '주소', 'text', { full: 1 }], ['adDate', '신청일 (비우면 오늘)', 'date']]],
     ['차량 인수 (인도 시 작성)', [['plate', '차량번호', 'text'], ['vin', '차대번호', 'text'], ['odo', '주행거리 (km)', 'num'], ['charge', '주유·충전량 (%)', 'num'], ['place', '인도장소', 'text', { full: 1 }]]]]
 };
@@ -784,10 +785,17 @@ function cbIdx(type, sheet, pred) { return LAYOUT[type].checkboxes.map((c, i) =>
 function isCorp(V) { const b = String(V.bizNo || '').replace(/\D/g, ''); if (b.length === 10 && +b.slice(3, 5) >= 81 && +b.slice(3, 5) <= 88) return true; return /법인|㈜|\(주\)|주식회사|유한회사/.test(String(V.custName || '')); }
 function mainDriverOf(V) { const m = String(V.mainDriver || '').trim(); return m || (isCorp(V) ? '' : String(V.custName || '').trim()); }
 // 9. 특약사항 조항 (전자서명 동의 항목 · 계약서 동의/미동의 체크)
-function spItems(V) { const md = mainDriverOf(V) || '(주운전자 성명)';
+function spItems(V, type) {
+  if ((type || TYPE) === 'cf') { const m = LAYOUT.cf.model; return [...['B90', 'B91', 'B92', 'B93', 'B94', 'B95', 'B96'].map(r => String(m['계약서!' + r] || '').trim()), ...EXTRA.cf.items.filter(it => !it.note).map(it => typeof it.text === 'function' ? it.text({ ...V, mainDriver: mainDriverOf(V) || '(주운전자 성명)' }) : it.text)].filter(Boolean); }
+  const md = mainDriverOf(V) || '(주운전자 성명)';
   return [String(LAYOUT.gen.model['계약서!A70'] || '').replace(/\[\s+\]/, `[ ${md} ]`), String(LAYOUT.gen.model['계약서!A71'] || ''),
     '제3조 (보증금 특별 조건) 본 보증금은 3항 렌트 계약 조건에 기재된 금액으로 하며, 8항 FMS 의무장착 및 4항 매월 선납 자동이체(CMS)를 조건으로 합니다. 보증금은 계약 종료 시 약관 제3조 제1항에 따라 채무를 공제한 후 반환합니다.',
     EXTRA.gen.items[0].text]; }
+// CF 계약서 3쪽(cf_p03)의 블랙박스 ①~③ · FMS ①~④ 동의/미동의 칸은 그림 글자 → 좌표로 체크 (원본 이미지 좌표, 동의 x 901 · 미동의 x 975)
+const CF_VCB = { img: 'cf_p03.webp', x: { '동의': 901, '미동의': 975 }, s: 12,
+  bb: [{ ref: 'B68', y: 760 }, { ref: 'B70', y: 869 }, { ref: 'B72', y: 1018 }], fms: [{ ref: 'B77', y: 1233 }, { ref: 'B79', y: 1437 }, { ref: 'B81', y: 1540 }, { ref: 'B83', y: 1640 }] };
+window.CF_VCB = CF_VCB;
+function cfAgreed(V) { const ag = V.spAg || [], n = spItems(V, 'cf').length; return ag.length >= n && ag.slice(0, n).every(a => a === '동의'); }
 window.isCorpV = isCorp;   // spItems · mainDriverOf는 전역 함수라 window에서 바로 보임
 const CBX = {
   gen: { cover: cbIdx('gen', '표지', () => true), subsidy: cbIdx('gen', '계약서', c => ['없음', '적용'].includes(c.caption)),
@@ -1142,10 +1150,11 @@ const EXTRA = {   // 특약 추가 조항(자동차 검사) — 원본 이미지
   gen: { page: 2, clear: [[56, 1640, 1185, 1700]], items: [
     { rect: [61, 1640, 1179, 1694], text: '제4조 (자동차 검사) 임차인은 임대인의 안내에 따라 검사 유효기간 내에 한국교통안전공단 검사소(이용이 어려운 경우 지정 민간 검사소)에서 자동차 검사(정기·종합)를 받아야 하며, 검사결과표와 임대인 명의 세금계산서를 제출하면 임대인이 한국교통안전공단 검사 수수료 한도에서 검사비를 환급합니다. 부적합 판정에 따른 정비비·재검사 비용과 임차인의 사정으로 검사가 지연되어 부과된 과태료는 임차인이 부담합니다.' },
     { rect: [61, 1694, 1179, 1714], text: '제5조 (적용) 본 특약은 자동차 장기대여 약관(이하 "약관")에 우선하며, 본 특약에서 정하지 않은 사항은 약관에 따릅니다.' }] },
-  cf: { page: 3, sz: 8.5, clear: [[115, 777, 1040, 897]], items: [
-    { rect: [120, 778, 1036, 801], text: '제8조 (산정 기준일)  해지일은 [ 차량 반납일 ]로 하며, 해지 통보는 1개월전 [ 서면 ]으로 합니다.' },
-    { rect: [120, 804, 1036, 827], text: '제9조 (중요 내용의 표시)  의무사용기간, 연장 조건, 중도해지수수료 기준, 연장 미신청 시 이용·해지 조건은 계약 조건 표에 표시하며 임차인에게 설명합니다.' },
-    { rect: [120, 831, 1036, 897], text: '제10조 (자동차 검사)  임차인은 임대인의 안내에 따라 검사 유효기간 내에 한국교통안전공단 검사소(이용이 어려운 경우 지정 민간 검사소)에서 자동차 검사(정기·종합)를 받아야 하며, 검사결과표와 임대인 명의 세금계산서를 제출하면 임대인이 한국교통안전공단 검사 수수료 한도에서 검사비를 환급합니다. 부적합 판정에 따른 정비비·재검사 비용과 임차인의 사정으로 검사가 지연되어 부과된 과태료는 임차인이 부담합니다.' }] }
+  cf: { page: 3, sz: 7.4, clear: [[115, 775, 1040, 897]], items: [
+    { rect: [120,  776,  1036,  793], text: '제8조 (산정 기준일)  해지일은 [ 차량 반납일 ]로 하며, 해지 통보는 1개월전 [ 서면 ]으로 합니다.' },
+    { rect: [120,  793,  1036,  810], text: '제9조 (중요 내용의 표시)  의무사용기간, 연장 조건, 중도해지수수료 기준, 연장 미신청 시 이용·해지 조건은 계약 조건 표에 표시하며 임차인에게 설명합니다.' },
+    { rect: [120,  810,  1036,  862], text: '제10조 (자동차 검사)  임차인은 임대인의 안내에 따라 검사 유효기간 내에 한국교통안전공단 검사소(이용이 어려운 경우 지정 민간 검사소)에서 자동차 검사(정기·종합)를 받아야 하며, 검사결과표와 임대인 명의 세금계산서를 제출하면 임대인이 한국교통안전공단 검사 수수료 한도에서 검사비를 환급합니다. 부적합 판정에 따른 정비비·재검사 비용과 임차인의 사정으로 검사가 지연되어 부과된 과태료는 임차인이 부담합니다.' },
+    { rect: [120,  862,  1036,  897], text: V => `제11조 (주운전자)  주운전자는 [ ${mainDriverOf(V) || '                    '} ]로 하며, 운전자 범위와 운전가능연령은 5항 보험 조건에 따릅니다. 운전자 범위 외의 자가 운전하여 발생한 사고는 보험 보상이 되지 않으며 그 손해는 임차인이 부담합니다.` }] }
 };
 // 일반 계약서 3쪽: 2쪽의 '6. 정비서비스'를 맨 위로 옮기고, 블랙박스·FMS 특약의 동의/미동의 사이 빈 줄을 줄여 다시 배치 (원본 이미지 좌표)
 const FLOW = { gen: { page: 2, top: 60, blocks: [
@@ -1636,8 +1645,10 @@ async function renderPage(type, pi, canvas, k, book, checks) {
     drawField(ctx, { rect: DRV_POS.name, style: st }, String(V.custName || ''), pg, k);
     drawField(ctx, { rect: DRV_POS.birth, style: st }, String(V.custBirth || ''), pg, k);
   }
-  if (ex) ex.items.forEach(it => drawField(ctx, { rect: it.rect, style: ex.sz ? { ...EXTRA_STYLE, sz: ex.sz } : EXTRA_STYLE }, it.text, pg, k));
+  if (ex) ex.items.forEach(it => drawField(ctx, { rect: it.rect, style: ex.sz ? { ...EXTRA_STYLE, sz: ex.sz } : EXTRA_STYLE }, typeof it.text === 'function' ? it.text(VALS[type] || {}) : it.text, pg, k));
   L.checkboxes.forEach((c, i) => { if (c.page === pi && checks.has(i) && (c.box || c.rect)) drawCheck(ctx, mv(c.box || squareFrom(c.rect, pg)), k); });
+  if (type === 'cf' && pg.img === CF_VCB.img) { const V = VALS[type] || {};   // 전자서명에서 고른 블랙박스 · FMS 동의
+    [['spBB', CF_VCB.bb], ['spFMS', CF_VCB.fms]].forEach(([key, rows]) => rows.forEach((r, i) => { const a = (V[key] || [])[i], x = CF_VCB.x[a]; if (x) drawCheck(ctx, mv([x, r.y, x + CF_VCB.s, r.y + CF_VCB.s]), k); })); }
   if (pg.sheet === '표지') drawStaffLine(ctx, type, pg, k, VALS[type]);
   if (fit) ctx.restore();
   const pn = type === TYPE ? pageNo(pi) : null;
@@ -3610,8 +3621,10 @@ return tinf_uncompress;
     const ok = true;
     box.classList.toggle('off', !ok); { const sk = document.querySelector('.sticky'); if (sk) box.classList.toggle('wzh', sk.classList.contains('wzh')); }
     let h; const SW = (OFF || guarPaper()) ? 'paper' : (window.SIGNWAY || ''), doc = RCPT() ? '인수증' : '계약서';
+    { const l0 = $('esLinkBox'); if (l0 && SW !== 'e') l0.hidden = true; }   // 지류 출력으로 바꾸면 서명 링크 안내를 숨김
     const head = (t, chg = true) => (OFF || t === '전자 서명 완료') ? `<div class="esH"><span>서명 방식</span><b>${t}</b></div>` : '';   // 서명 방식은 같은 화면 위쪽에서 고름
     const pdfBtn = $('btnPdf'); if (pdfBtn) pdfBtn.style.display = (SW === 'paper' || ES.done) ? '' : 'none';
+    { const lb0 = document.getElementById('esLinkBox'); if (lb0 && SW !== 'e') lb0.hidden = true; }   // 지류 출력을 고르면 서명 링크 안내를 숨김
     if (ES.done) h = head('전자 서명 완료', false) + `<div class="esS">${esc2(people().map(x => x[1]).join(', '))} · ${ES.ts}<br>[PDF 저장]을 누르면 서명된 ${doc}가 저장됩니다.${RCPT() || ADDK() || EXTK() ? '' : `<br><b>고객의 본인서명사실확인서 원본을 받아 서명일부터 ${CERT_DAYS}일 이내 본사로 보내 주세요.</b>`}</div><div class="esL"><button type="button" class="lnk" id="esAgain">다시 서명받기</button><button type="button" class="lnk" id="esCancel">전자서명 취소</button></div>`;
     else if (SW === 'paper') h = head('지류 출력', !OFF && !guarPaper()) + `<div class="esS">${guarPaper() ? (window.paperOnlyWhy() === '법인 계약' ? '법인 계약은 지류로만 작성합니다. 출력한 계약서에 법인인감으로 날인하고, 법인인감증명서를 함께 받아 주세요.' : '연대보증인이 있어 지류로만 작성합니다. 임차인과 연대보증인이 출력한 계약서에 직접 서명하고, 연대보증인의 본인서명사실확인서를 함께 받아 주세요.') : `[${RCPT() ? '인수증 PDF 저장' : 'PDF 저장'}] 후 출력해 고객이 종이에 서명합니다.`}</div>`;
     else if (SW === 'e') h = head('전자 서명') + `<div class="esB"><button type="button" class="btn" id="esLink">고객 휴대폰으로 링크 보내기</button>${ON_GH() ? '<button type="button" class="btn ghost" id="esGo">이 화면에서 서명받기</button>' : '<a class="btn ghost" id="esGoGh" target="_blank" rel="noopener" href="#" style="text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center">이 화면에서 서명받기 (새 창)</a>'}</div>`
@@ -3719,6 +3732,13 @@ return tinf_uncompress;
     [ADD_SHEET]: '추가운전자 등록 신청서', [USED_SHEET]: '중고차량 상태 고지 및 확인서', '연장신청서': '연장 신청서', '청구스케쥴': '청구 스케줄', '위약금': '중도해지 위약금표',
     '인수증': '차량 인수증', '인수증별첨': '차량 외부상태 확인서 (별첨)', [CERT_SHEET]: '계약사실확인원' };
   let STEPS = [], base = new Set(), cur = 0, ZOOM = false, PEN = false, SEEN = new Set();
+  const spKey = st => st.sp === 'bb' ? 'spBB' : st.sp === 'fms' ? 'spFMS' : 'spAg';
+  function spList(st, v) {   // 가상 동의 항목 글
+    if (st.sp === 'bb') return window.CF_VCB.bb.map(r => String(LAYOUT.cf.model['계약서!' + r.ref] || '').trim());
+    if (st.sp === 'fms') { let bk = null; try { bk = current().book; } catch (e) {} const val = ref => String((bk && bk.value('계약서', ref)) || LAYOUT.cf.model['계약서!' + ref] || '').trim(); return window.CF_VCB.fms.map((r, i) => (i === 0 ? [val('B76'), val(r.ref)].filter(Boolean).join('\n') : val(r.ref))).filter(Boolean); }
+    return window.spItems(v, TYPE);
+  }
+  const ITEM_ST = ['cons', 'spc', 'used', 'guar', 'exchk', 'adchk'];   // 항목마다 직접 동의 · 확인을 고르는 단계 — 따로 「확인했습니다」 체크 없음
   const CONS_SHEETS = { '계약서': '계약서 동의 항목', '확인서': '계약 주요 내용 확인', '신용정보동의': '개인(신용)정보 동의', '개인정보동의': '개인(신용)정보 동의', '인수증': '차량 인수 확인' };
   const DOCDESC = { [GUAR_SHEET]: '연대보증인이 종이에 직접 서명하는 서류입니다(전자서명 불가). 임차인은 내용만 확인하면 됩니다.', [DRV_SHEET]: '임차인이 차량을 운전할 자격(운전면허 등)을 갖췄음을 확인하는 서류입니다.', '발주서': '회사가 고객님의 차량을 구매(발주)할 때 쓰는 매매계약서입니다. 차량 · 옵션 · 가격을 확인해 주세요.',
     '원상회복': '차량을 반납할 때 차량 상태에 따라 원상회복 비용과 감가를 정산하는 기준입니다.', '친환경특약': '전기 · 수소차 보조금과 관련된 특약입니다.', '자동결제신청': '매월 대여료를 효성CMS로 자동출금하기 위한 신청서입니다. 은행 · 계좌번호 · 예금주를 확인해 주세요.',
@@ -3759,12 +3779,13 @@ return tinf_uncompress;
     if (RCPT()) STEPS.push({ k: 'rinfo', title: '차량 · 인수 정보', pis: by['인수증'] || [] });
     else { const ct = by['계약서'] || [];
       STEPS.push({ k: 'cust', title: '계약자 정보', pis: ct }, { k: 'car', title: '대여 차량', pis: ct }, { k: 'cond', title: '대여 조건', pis: ct }, { k: 'pay', title: '대여료 결제', pis: by['자동결제신청'] || ct }, { k: 'ins', title: '보험', pis: ct }, { k: 'mnt', title: '정비 · 차량 관리', pis: ct });
+      if (TYPE === 'cf' && window.CF_VCB) STEPS.push({ k: 'spc', sp: 'bb', title: '블랙박스 동의', pis: ct }, { k: 'spc', sp: 'fms', title: (V().loc === '제조사 앱' ? '위치정보(제조사 앱)' : 'FMS') + ' 특약 동의', pis: ct });
       if (by[USED_SHEET]) { STEPS.push({ k: 'used', title: '중고차량 상태 확인', pis: by[USED_SHEET] }); used.add(USED_SHEET); } }
     const cs = {};
     for (const pi of pis) { const sh = L.pages[pi].sheet, t = CONS_SHEETS[sh]; if (!t || !groups(pi, base).length) continue;
       if (sh === '계약서') { for (const [pt, tt] of [['bb', '블랙박스 동의'], ['fms', 'FMS 특약 동의']]) { const kk = t + pt; if (!cs[kk]) { cs[kk] = { k: 'cons', title: tt, part: pt, pis: [] }; STEPS.push(cs[kk]); } cs[kk].pis.push(pi); } used.add(sh); continue; }
       if (!cs[t]) { cs[t] = { k: 'cons', title: t, pis: [] }; STEPS.push(cs[t]); } cs[t].pis.push(pi); used.add(sh); }
-    if (!RCPT() && TYPE === 'gen' && by['계약서'] && window.spItems) STEPS.push({ k: 'spc', title: '특약사항 동의', pis: by['계약서'] });
+    if (!RCPT() && (TYPE === 'gen' || TYPE === 'cf') && by['계약서'] && window.spItems) STEPS.push({ k: 'spc', title: TYPE === 'cf' ? 'Change Free 특약 동의' : '특약사항 동의', pis: by['계약서'] });
     if (!RCPT() && by['약관']) { STEPS.push({ k: 'terms', title: '자동차 장기대여 약관', pis: by['약관'] }); used.add('약관'); }
     if (RCPT() && by['인수증별첨']) { STEPS.push({ k: 'damage', title: '외관 손상 확인', pis: by['인수증별첨'] }); used.add('인수증별첨'); }
     const rest = Object.keys(by).filter(sh => !used.has(sh));
@@ -4058,11 +4079,12 @@ return tinf_uncompress;
       + '<p style="font-size:13.5px;color:#555">운전자 범위는 계약서 5항 보험 조건에 따릅니다.</p>'; seenTx = adEdit() ? '입력한 추가운전자 정보가 맞습니다.' : '등록 정보가 맞습니다.'; }
     if (st.k === 'adchk') { body = '<p>아래 내용을 하나씩 읽고 [확인]을 눌러 주세요.</p>' + itemsHtml(AD_ITEMS, ES.ad, 'ad')
       + (needLic() ? `<h3 class="sh">추가운전자 운전면허증 사진</h3><p style="font-size:14px;color:#444">운전면허증 <b>앞면</b>을 찍어 올려 주세요. <b>주민등록번호 뒷자리는 손가락이나 종이로 가리고</b> 찍어 주세요. 사진은 회사 서버에 저장되지 않고 이 신청서 PDF 안에만 들어갑니다.</p><div class="iph" id="esLic"></div>` : ''); seenTx = '추가운전자 등록 조건과 개인정보 수집 · 이용 · 제공에 동의합니다.'; }
-    if (st.k === 'spc') { const v4 = V(), ag = v4.spAg || [], corp = window.isCorpV(v4), md = String(v4.mainDriver || '').trim() || (corp ? '' : v4.custName || '');
-      body = `<p>계약서 9. 특약사항입니다. 한 조항씩 읽고 <b>[동의]</b> 또는 <b>[미동의]</b>를 골라 주세요.</p>
-        <h3 class="sh">주운전자 (제1조)</h3><label style="display:block;font-size:15px">주로 운전하실 분의 성명${corp ? ' (법인은 실제 운전할 임직원)' : ''}<input id="esMd" value="${esc2(md)}" style="width:100%;box-sizing:border-box;font-size:17px;padding:10px;margin-top:4px;border:1.5px solid #ccc;border-radius:8px"></label>`
-        + window.spItems({ ...v4, mainDriver: md }).map((t, i) => `<div class="ci${ag[i] ? '' : ' need'}"><div class="tx">${esc2(t)}</div><div class="ob"><span>제${i + 1}조</span><button type="button" data-sp="${i}" data-a="동의" class="${ag[i] === '동의' ? 'yes' : ''}">${ag[i] === '동의' ? '✓ 동의' : '동의'}</button><button type="button" data-sp="${i}" data-a="미동의" class="${ag[i] === '미동의' ? 'yes' : ''}">${ag[i] === '미동의' ? '✓ 미동의' : '미동의'}</button></div></div>`).join('');
-      seenTx = '특약사항을 모두 읽고 동의 여부를 직접 골랐습니다.'; }
+    if (st.k === 'spc') { const v4 = V(), K = spKey(st), ag = v4[K] || [], cfT = TYPE === 'cf', corp = window.isCorpV(v4), md = String(v4.mainDriver || '').trim() || (corp ? '' : v4.custName || ''), isSp = !st.sp || st.sp === 'sp';
+      const lead = st.sp === 'bb' ? '7. 블랙박스 특약' : st.sp === 'fms' ? '8. 위치관리(FMS) 특약' : cfT ? '8. Change Free 특약' : '9. 특약사항', unit = isSp ? '조항' : '항목';
+      body = `<p>계약서 ${lead}입니다. 한 ${unit}씩 읽고 <b>[동의]</b> 또는 <b>[미동의]</b>를 골라 주세요. 모두 고르면 이 단계가 끝납니다.</p>`
+        + (isSp ? `<h3 class="sh">주운전자 (${cfT ? '제11조' : '제1조'})</h3><label style="display:block;font-size:15px">주로 운전하실 분의 성명${corp ? ' (법인은 실제 운전할 임직원)' : ''}<input id="esMd" value="${esc2(md)}" style="width:100%;box-sizing:border-box;font-size:17px;padding:10px;margin-top:4px;border:1.5px solid #ccc;border-radius:8px"></label>` : '')
+        + spList(st, { ...v4, mainDriver: md }).map((t, i) => `<div class="ci${ag[i] ? '' : ' need'}"><div class="tx">${esc2(t)}</div><div class="ob"><span>${isSp ? `제${i + 1}조` : `${'①②③④⑤⑥'[i] || i + 1}`}</span><button type="button" data-sp="${i}" data-a="동의" class="${ag[i] === '동의' ? 'yes' : ''}">${ag[i] === '동의' ? '✓ 동의' : '동의'}</button><button type="button" data-sp="${i}" data-a="미동의" class="${ag[i] === '미동의' ? 'yes' : ''}">${ag[i] === '미동의' ? '✓ 미동의' : '미동의'}</button></div></div>`).join('');
+      seenTx = '모두 읽고 동의 여부를 직접 골랐습니다.'; }
     if (st.k === 'used') { body = `<p>중고차량은 신차와 조건이 다릅니다. 아래 5가지를 하나씩 읽고 <b>[확인]</b>을 눌러 주세요.</p>` + USED_ITEMS.map((t, i) => `<div class="ci${ES.used.has(i) ? '' : ' need'}"><div class="tx">${i + 1}. ${esc2(t)}</div><div class="ob"><span>${i + 1}. 확인 여부</span><button type="button" data-u="${i}" class="${ES.used.has(i) ? 'yes' : ''}">${ES.used.has(i) ? '✓ 확인' : '확인'}</button></div></div>`).join(''); seenTx = '중고차량 상태와 조건을 모두 확인했습니다.'; }
     if (st.k === 'terms') { body = '<p>약관 원문입니다. 화면을 내려 끝까지 읽어 주세요. 손가락 두 개로 벌리면 크게 볼 수 있습니다.</p><div id="esTerms"></div>'; seenTx = '자동차 장기대여 약관을 모두 읽고 이해했습니다.'; }
     if (st.k === 'docs') body = st.docs.map((d, i) => `<div class="dc"><b>${esc2(d.title)}</b><p>${esc2(DOCDESC[d.sh] || '')}</p><details data-doc="${i}"><summary>원문 보기 (${d.pis.length}쪽)</summary><div></div></details><label class="ag" style="margin:6px 0 0"><input type="checkbox" data-dck="${i}" ${SEEN.has(n + ':' + i) ? 'checked' : ''}> <span>확인했습니다</span></label></div>`).join('');
@@ -4072,7 +4094,7 @@ return tinf_uncompress;
     const hasOrig = st.pis.length && !['terms', 'docs', 'damage'].includes(st.k);
     ov.innerHTML = `<div class="in">${chips(n)}<h2 style="margin-top:4px">${n + 1}/${STEPS.length} · ${esc2(st.title)}</h2>${body}<div id="esCons"></div>
       ${hasOrig || st.k === 'damage' ? `<details id="esOrig"><summary>서류 원문 보기${st.k === 'damage' ? ' · 그림에 직접 표시' : ''}</summary><p style="font-size:13px">${st.k === 'damage' ? '<button type="button" class="btn ghost" id="esPen" style="padding:4px 10px;font-size:13px">손으로 표시</button> <button type="button" class="btn ghost" id="esUndo" style="padding:4px 10px;font-size:13px">되돌리기</button> ' : ''}<button type="button" class="btn ghost" id="esZoom" style="padding:4px 10px;font-size:13px">${ZOOM ? '화면 맞춤' : '크게 보기'}</button></p><div id="esPgs"></div></details>` : ''}
-      ${st.k === 'docs' ? '' : `<label class="ag" id="esSeenL"><input type="checkbox" id="esSeen" ${SEEN.has(n) ? 'checked' : ''}> <span>${esc2(seenTx)}</span></label>`}
+      ${st.k === 'docs' || ITEM_ST.includes(st.k) ? '' : `<label class="ag" id="esSeenL"><input type="checkbox" id="esSeen" ${SEEN.has(n) ? 'checked' : ''}> <span>${esc2(seenTx)}</span></label>`}
       <div class="tip" id="esTip"></div></div>`
       + bar(`<button type="button" class="btn ghost" id="esPrev">◀ 이전</button><button type="button" class="btn" id="esNext">${last ? '서명하러 가기 ▶' : '다음 ▶'}</button>`);
     ov.scrollTop = 0; wireChips(n);
@@ -4081,7 +4103,7 @@ return tinf_uncompress;
     if (st.k === 'cons') await consList($('esCons'), st);
     for (const [key, set] of [['gu', ES.gu], ['ad', ES.ad], ['ex', ES.ex]]) ov.querySelectorAll(`[data-${key}]`).forEach(b => b.onclick = () => { const i = +b.dataset[key]; set.has(i) ? set.delete(i) : set.add(i); const y = ov.scrollTop; scrStep(n).then(() => { ov.scrollTop = y; }); });
     if (st.k === 'spc') { const md = $('esMd'); if (md) md.oninput = () => { V().mainDriver = md.value.trim(); };
-      ov.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { const v5 = V(); if (md) v5.mainDriver = md.value.trim(); v5.spAg = [...(v5.spAg || [])]; v5.spAg[+b.dataset.sp] = b.dataset.a; const y = ov.scrollTop; scrStep(n).then(() => { ov.scrollTop = y; }); }); }
+      ov.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { const v5 = V(), K = spKey(st); if (md) v5.mainDriver = md.value.trim(); v5[K] = [...(v5[K] || [])]; v5[K][+b.dataset.sp] = b.dataset.a; const y = ov.scrollTop; scrStep(n).then(() => { ov.scrollTop = y; }); }); }
     if (st.k === 'used') ov.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { const i = +b.dataset.u; ES.used.has(i) ? ES.used.delete(i) : ES.used.add(i); const y = ov.scrollTop; scrStep(n).then(() => { ov.scrollTop = y; }); });
     if (st.k === 'terms') await termsView($('esTerms'), st.pis);
     if (st.k === 'docs') ov.querySelectorAll('[data-doc]').forEach(dt => dt.ontoggle = () => { const box2 = dt.querySelector('div'); if (dt.open && !box2.childElementCount) showPages(box2, st.docs[+dt.dataset.doc].pis); });
@@ -4115,9 +4137,9 @@ return tinf_uncompress;
       if (st.k === 'exchk' && ES.ex.size < EX_ITEMS.length) return tip(`확인하지 않은 항목이 ${EX_ITEMS.length - ES.ex.size}개 있습니다.`);
       if (st.k === 'adchk' && ES.ad.size < AD_ITEMS.length) return tip(`확인하지 않은 항목이 ${AD_ITEMS.length - ES.ad.size}개 있습니다.`);
       if (st.k === 'adchk' && needLic() && !(ES.lic || []).length) return tip('추가운전자 운전면허증 사진을 올려 주세요.');
-      if (st.k === 'spc') { const v6 = V(), md = $('esMd'); if (md) v6.mainDriver = md.value.trim(); if (!String(v6.mainDriver || '').trim()) return tip('주운전자 성명을 적어 주세요.');
-        const left = window.spItems(v6).filter((_, i) => !(v6.spAg || [])[i]).length; if (left) return tip(`동의 여부를 고르지 않은 조항이 ${left}개 있습니다.`);
-        if ((v6.spAg || []).includes('미동의')) return tip('특약사항에 동의하지 않으면 계약할 수 없습니다. 담당 영업사원에게 문의해 주세요.'); }
+      if (st.k === 'spc') { const v6 = V(), md = $('esMd'), K = spKey(st); if (md) v6.mainDriver = md.value.trim(); if (md && !String(v6.mainDriver || '').trim()) return tip('주운전자 성명을 적어 주세요.');
+        const left = spList(st, v6).filter((_, i) => !(v6[K] || [])[i]).length; if (left) return tip(`동의 여부를 고르지 않은 항목이 ${left}개 있습니다. 빨간 테두리 항목을 골라 주세요.`);
+        if ((v6[K] || []).includes('미동의')) return tip(`${st.title.replace(/ 동의$/, '')}에 동의하지 않으면 계약할 수 없습니다. 담당 영업사원에게 문의해 주세요.`); }
       if (st.k === 'used' && ES.used.size < USED_ITEMS.length) return tip(`확인하지 않은 항목이 ${USED_ITEMS.length - ES.used.size}개 있습니다.`);
       const req = reqNo(st); if (req) return tip(`「${req}」은(는) 필수 항목입니다. 동의하지 않으면 ${RCPT() ? '인수를 진행할 수 없습니다. 담당자에게 알려 주세요' : '계약할 수 없습니다'}.`);
       if (chanMiss(st)) return tip('광고성 정보 수신에 동의하셨다면 받을 채널(문자·알림톡 / 전화 / 이메일)을 하나 이상 골라 주세요.');
@@ -4126,7 +4148,7 @@ return tinf_uncompress;
         const dl = dmgPh(), bad = dl.findIndex(p => !p.part || !p.dmg); if (bad >= 0) return tip(`사진 ${bad + 1}의 부위 번호와 손상 내용을 골라 주세요.`); const nm2 = dl.findIndex(p => (p.part === '기타' || p.part === '실내' || p.dmg === '기타') && !String(p.memo || '').trim()); if (nm2 >= 0) return tip(`사진 ${nm2 + 1}에 어떤 이상인지 설명을 적어 주세요.`); }
       if (st.k === 'docs') { const un = st.docs.findIndex((_, i) => !ov.querySelector(`[data-dck="${i}"]`).checked); st.docs.forEach((_, i) => { if (ov.querySelector(`[data-dck="${i}"]`).checked) SEEN.add(n + ':' + i); });
         if (un >= 0) return tip(`「${st.docs[un].title}」의 확인 체크를 해 주세요.`); }
-      else if (!$('esSeen').checked) return tip('확인 체크를 해 주세요.');
+      else if (!ITEM_ST.includes(st.k) && !$('esSeen').checked) return tip('확인 체크를 해 주세요.');
       SEEN.add(n); PEN = false; last ? scrSign() : scrStep(n + 1);
     };
   }
@@ -4243,6 +4265,9 @@ return tinf_uncompress;
     const nos = noList();
     y += 44; f(800, 19); ctx.fillStyle = '#111'; ctx.fillText('동의 선택', S(84), S(y));
     y += 30; f(400, 15); ctx.fillStyle = '#222'; ctx.fillText(nos.length ? `'동의하지 않음' 선택: ${nos.join(', ')}` : '모든 동의 항목에 동의함', S(84), S(y));
+    { const part = (k, lab) => { const a = v[k] || []; return a.length ? `${lab} ${a.every(x => x === '동의') ? '모두 동의' : a.map((x, i) => `${i + 1}:${x}`).join(' ')}` : ''; };
+      const sp = [part('spAg', TYPE === 'cf' ? 'Change Free 특약(제1~11조)' : '특약사항(제1~4조)'), part('spBB', '블랙박스 1~3항'), part('spFMS', '위치관리 특약 1~4조')].filter(Boolean);
+      if (sp.length) { y += 26; ctx.fillText(`조항별 선택: ${sp.join(' · ')}${window.mainDriverOf ? ` · 주운전자 ${window.mainDriverOf(v) || '-'}` : ''}`, S(84), S(y)); } }
     const nInk = Object.values(ES.ink).reduce((a, b) => a + b.length, 0); if (nInk) { y += 26; ctx.fillText(`고객이 손으로 표시한 곳: ${nInk}획`, S(84), S(y)); }
     if (ES.photos && ES.photos.length) { y += 26; ctx.fillText(`손상 · 이상 사진: ${ES.photos.length}장 (앞 쪽에 첨부)`, S(84), S(y)); }
     y += 50; f(800, 19); ctx.fillStyle = '#111'; ctx.fillText('진행 방식 · 보완 서류', S(84), S(y));
