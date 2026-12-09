@@ -4282,6 +4282,7 @@ return tinf_uncompress;
   async function scrSaved() {
     ov.hidden = false; document.body.style.overflow = 'hidden';
     const r = ES.remote || {};
+    if (IS_PC) return scrSavedPC(r);
     ov.innerHTML = `<div class="in"><h2>서명을 마쳤습니다</h2><p>서명된 계약서 PDF를 만들고 있습니다. 잠시 기다려 주세요…</p><div id="esSv"></div>
       ${kv([['담당 영업사원', r.staff], ['연락처', r.phone]])}${ADDK() || EXTK() ? '' : `<p style="font-size:13.5px;color:#555">본인서명사실확인서(주민센터 발급) 원본은 서명일부터 ${CERT_DAYS}일 이내에 담당 영업사원에게 제출해 주세요.</p>`}<div class="tip" id="esTip"></div></div>`
       + bar(`<button type="button" class="btn ghost" id="esResave">PDF 다시 저장</button><button type="button" class="btn" id="esSendP" disabled>담당자에게 PDF 보내기</button>`);
@@ -4290,6 +4291,28 @@ return tinf_uncompress;
     async function wait() { for (let i = 0; i < 240 && !window.__lastPdf; i++) await new Promise(r2 => setTimeout(r2, 250));
       const lp = window.__lastPdf; $('esSv').innerHTML = lp ? `<p style="background:#e8f3ec;border-radius:8px;padding:10px 12px"><b>${esc2(lp.name)}</b><br>${IS_PC ? '이 PC의 <b>다운로드</b> 폴더에 저장했습니다. 아래 <b>[담당자에게 PDF 보내기]</b>를 누르면 PC 카카오톡으로 보내는 방법이 나옵니다.' : '이 휴대폰의 다운로드(파일) 폴더에 저장했습니다. 아래 <b>[담당자에게 PDF 보내기]</b>를 눌러 카카오톡으로 담당 영업사원에게 보내 주세요.'}</p>` : '<p style="color:#b00010">PDF를 만들지 못했습니다. [PDF 다시 저장]을 눌러 주세요.</p>';
       $('esSendP').disabled = !lp; ov.querySelector('h2 + p').hidden = true; }
+    wait();
+  }
+  // PC: 공유 버튼 대신 「저장 → 저장된 폴더 → 파일을 카톡 · 문자로 보내기」 순서 안내
+  async function scrSavedPC(r) {
+    const certNote = ADDK() || EXTK() ? '' : `<p style="font-size:14px;color:#555;margin:10px 0 0">본인서명사실확인서(주민센터 발급) 원본은 서명일부터 ${CERT_DAYS}일 이내에 담당 영업사원에게 제출해 주세요.</p>`;
+    const stp = (n, t, body) => `<div style="border:1.5px solid #d6d6d6;border-radius:12px;padding:12px 14px;margin:10px 0"><div style="font-size:18px;font-weight:800;margin-bottom:4px"><span style="display:inline-flex;width:28px;height:28px;border-radius:50%;background:#111827;color:#fff;align-items:center;justify-content:center;font-size:15px;margin-right:6px">${n}</span>${t}</div><div style="font-size:15.5px;line-height:1.65">${body}</div></div>`;
+    const pick = !!window.showSaveFilePicker;
+    ov.innerHTML = `<div class="in"><h2>서명을 마쳤습니다</h2><p id="esMk">서명된 PDF를 만들고 있습니다. 잠시 기다려 주세요…</p>
+      ${stp(1, 'PDF 저장', `<div id="esSv">PDF를 만드는 중…</div>${pick ? `<button type="button" class="btn" id="esSaveAs" style="width:100%;margin-top:8px;min-height:50px;font-size:17px" disabled>바탕화면 등 위치를 골라 저장하기</button>` : ''}`)}
+      ${stp(2, '저장된 폴더 열기', `키보드에서 <b style="font-size:17px">Ctrl + J</b>를 누르면 다운로드 목록이 열립니다. 방금 저장한 PDF 옆의 <b>폴더 열기</b>(폴더 모양)를 누르세요.${pick ? '<br><span style="font-size:14px;color:#555">위 버튼으로 바탕화면에 저장했다면 바탕화면에서 바로 찾을 수 있습니다.</span>' : ''}`)}
+      ${stp(3, '담당 영업사원에게 파일 보내기', `저장한 PDF 파일을 <b>카카오톡</b> 또는 <b>문자</b>로 담당 영업사원에게 보내 주세요.<br><span style="font-size:14px;color:#555">PC 카카오톡: 담당자 대화방을 열고 PDF 파일을 대화창으로 끌어다 놓거나, 대화방 아래 파일 보내기(클립)를 누르세요.</span>
+        <div style="background:#f4f4f4;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:17px"><div>담당 영업사원 <b>${esc2(r.staff || '-')}</b></div><div>연락처 <b>${esc2(r.phone || '-')}</b></div></div>`)}
+      ${certNote}<div class="tip" id="esTip"></div></div>`
+      + bar(`<button type="button" class="btn ghost" id="esResave">PDF 다시 만들기</button>`);
+    const fill = lp => { $('esSv').innerHTML = lp ? `PC의 <b>다운로드</b> 폴더에 저장했습니다.<div style="background:#e8f3ec;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:14.5px;word-break:break-all"><b>${esc2(lp.name)}</b></div>` : '<span style="color:#b00010">PDF를 만들지 못했습니다. 아래 [PDF 다시 만들기]를 눌러 주세요.</span>';
+      const sa = $('esSaveAs'); if (sa) sa.disabled = !lp; $('esMk').hidden = !!lp; };
+    async function wait() { for (let i = 0; i < 240 && !window.__lastPdf; i++) await new Promise(r2 => setTimeout(r2, 250)); fill(window.__lastPdf); }
+    $('esResave').onclick = () => { window.__lastPdf = null; $('esMk').hidden = false; $('esSv').textContent = 'PDF를 만드는 중…'; EXTK() ? esExtPdf() : ADDK() ? esAddPdf() : $('btnPdf').click(); wait(); };
+    if ($('esSaveAs')) $('esSaveAs').onclick = async () => { const lp = window.__lastPdf; if (!lp) return;
+      try { const h = await window.showSaveFilePicker({ suggestedName: lp.name, startIn: 'desktop', types: [{ description: 'PDF', accept: { 'application/pdf': ['.pdf'] } }] });
+        const w = await h.createWritable(); await w.write(lp.blob); await w.close(); popup('저장했습니다', `<p style="margin:0">고른 위치에 <b>${esc2(h.name)}</b>로 저장했습니다. 이 파일을 카카오톡 또는 문자로 담당 영업사원 <b>${esc2(r.staff || '')}</b>(${esc2(r.phone || '')})에게 보내 주세요.</p>`); }
+      catch (e) { if (e && e.name === 'AbortError') return; popup('위치를 골라 저장하지 못했습니다', '<p style="margin:0">이미 다운로드 폴더에 저장되어 있습니다. <b>Ctrl + J</b>로 다운로드 목록을 열어 주세요.</p>', 'bad'); } };
     wait();
   }
   // ---------- 추가운전자 등록 신청서 (계약 후 언제든 별도 작성) ----------
