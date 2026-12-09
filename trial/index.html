@@ -3650,6 +3650,20 @@ return tinf_uncompress;
     if (!IS_PC && navigator.share) { try { await navigator.share({ text: t }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
     return copyMsg(t, to, ta, inEl);   // PC: 윈도 공유창은 카카오톡 PC를 찾지 못해 「설치」로 넘어가므로 복사 + 붙여넣기 안내
   }
+  async function sendLinkPop(msg, name, phone, ta, made) {
+    const ok = await copyText(msg, ta), dg = String(phone || '').replace(/\D/g, '');
+    const smsHref = dg.length >= 10 ? `sms:${dg}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}` : '';
+    const how = IS_PC
+      ? `<ol><li>PC 카카오톡에서 <b>${esc2(name)}</b> 대화방을 엽니다.</li><li>입력칸을 누르고 <b>Ctrl + V</b>로 붙여넣은 뒤 보냅니다.</li></ol><p style="font-size:14px;color:#555;margin:6px 0 0">문자로 보내려면 휴대폰에서 이 작성기를 열고 같은 버튼을 누르세요. 카카오톡에서 링크가 열리지 않으면 문자로 다시 보내 주세요.</p>`
+      : `<ol><li><b>문자</b>(권장) 또는 카카오톡에서 <b>${esc2(name)}</b> 대화방을 엽니다.</li><li>입력칸을 <b>길게 눌러 붙여넣기</b> 한 뒤 보냅니다.</li></ol>`;
+    pop.innerHTML = `<div class="bx"><h3 class="${ok ? 'ok' : 'bad'}">${made ? '링크를 만들고 ' : ''}${ok ? '메시지를 복사했습니다' : '자동 복사가 막혀 있습니다'}</h3>
+      <div style="background:#f4f4f4;border-radius:10px;padding:10px 12px;font-size:17px;margin-bottom:6px"><div>받는 사람 <b>${esc2(name)}</b></div><div>연락처 <b>${esc2(phone || '연락처 없음')}</b></div></div>
+      ${ok ? how : `<p style="margin:0">아래 메시지를 ${IS_PC ? '전체 선택(Ctrl + A) → 복사(Ctrl + C)' : '길게 눌러 전체 선택 → 복사'}한 뒤 받는 사람 대화방에 붙여넣어 보내 주세요.</p><textarea readonly style="width:100%;height:100px;font-size:12px;box-sizing:border-box;margin-top:6px">${esc2(msg)}</textarea>`}
+      ${!IS_PC && smsHref ? `<a href="${smsHref}" style="display:block;text-align:center;text-decoration:none;margin-top:10px;min-height:50px;line-height:50px;border-radius:10px;background:#E60012;color:#fff;font-weight:700;font-size:17px">문자 앱 바로 열기</a>` : ''}
+      <div class="bb"><button type="button" id="esPopOk">확인</button></div></div>`;
+    pop.hidden = false; $('esPopOk').focus();
+    const close = () => { pop.hidden = true; }; $('esPopOk').onclick = close; pop.onclick = e => { if (e.target === pop) close(); };
+  }
   function linkPop(msg, to, smsHref, smsLab) {   // 링크 상자가 화면에 안 보이는 경우(첫 화면 메뉴에서 만든 링크 등) 팝업으로 보여 줌
     pop.innerHTML = `<div class="bx"><h3 class="ok">링크를 만들었습니다</h3><p style="margin:0 0 6px;font-size:14.5px">${esc2(to)}에게 아래 메시지를 보내 주세요.</p>
       <textarea id="esPopTx" readonly style="width:100%;height:110px;font-size:13px;box-sizing:border-box;border:1.5px solid #ccc;border-radius:8px;padding:6px"></textarea>
@@ -4246,14 +4260,15 @@ return tinf_uncompress;
     const msgExt = `[에이원렌탈 연장 · 교체 · 반납 신청] ${v.custName || ''} 고객님, Change Free ${v.exKind || '연장 · 교체 · 반납'} 신청서입니다. 아래 링크를 눌러 신청 내용과 확인 사항을 확인하고 서명해 주세요. 서명이 끝나면 저장된 신청서 PDF를 담당자에게 보내 주세요. (링크 유효 14일)\n${url}`;
     const msg = ext ? msgExt : add ? msgAdd : RCPT() && !add ? `[에이원렌탈 차량 인수증] ${v.custName || ''} 고객님, 차량을 받으시면서 아래 링크를 눌러 인수증을 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 인수증 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}` : add ? `[에이원렌탈 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자(${v.adName || ''}) 등록 신청서입니다. 아래 링크를 눌러 확인하고 서명해 주세요. 서명 후 추가운전자에게 서명 링크를 보내게 됩니다. (링크 유효 14일)\n${url}` : `[에이원렌탈 전자계약] ${v.custName || ''} 고객님, 아래 링크를 눌러 장기렌트 계약서를 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 계약서 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}`;
     lb.hidden = false;
-    lb.innerHTML = `<b>고객에게 보낼 서명 링크</b><textarea id="esLinkTx" readonly style="width:100%;height:96px;margin:6px 0;font-size:12px;box-sizing:border-box">${esc2(msg)}</textarea>
-      ${String(v.phone || '').replace(/\D/g, '').length >= 10 ? `<a class="btn" id="esSmsL" href="sms:${String(v.phone).replace(/\D/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}" style="display:block;text-align:center;text-decoration:none;margin-bottom:6px">${esc2(v.custName || '고객')}님(${esc2(v.phone)})에게 문자로 보내기</a>` : ''}<div style="display:flex;gap:6px"><button type="button" class="btn ghost" id="esCopy" style="flex:1">메시지 복사</button><button type="button" class="btn ghost" id="esShareL" style="flex:1">${IS_PC ? '카톡으로 보내는 방법' : '카톡 등으로 보내기'}</button></div><div style="margin-top:4px;font-size:12.5px;color:#b45309">카톡으로 보내면 링크가 길어 열리지 않는 경우가 있습니다. <b>문자로 보내기</b>를 권합니다.</div>
+    const cName = v.custName || '고객', cPh = String(v.phone || '');
+    lb.innerHTML = `<b style="font-size:15px">고객에게 보낼 서명 링크</b>
+      <div style="background:#f4f4f4;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:15px">받는 사람 <b>${esc2(cName)}</b> 고객님 · <b>${esc2(cPh || '연락처 없음')}</b></div>
+      <button type="button" class="btn" id="esSendL" style="width:100%;min-height:50px;font-size:17px">${esc2(cName)} 고객님 휴대폰으로 링크 보내기</button>
+      <details style="margin-top:6px"><summary style="font-size:13px;color:#555">보낼 메시지 보기</summary><textarea id="esLinkTx" readonly style="width:100%;height:96px;margin:6px 0;font-size:12px;box-sizing:border-box">${esc2(msg)}</textarea></details>
       <div id="esLinkSt" style="margin-top:6px;color:#555">고객 휴대폰에서 링크를 열면 계약서 확인 · 서명 화면이 바로 나옵니다. 계약 내용을 바꾸면 링크를 다시 만들어 보내세요.</div>`;
-    const tx = $('esLinkTx'), st2 = t => { $('esLinkSt').textContent = t; };
-    const who = `${v.custName || '고객'} 고객님`;
-    $('esCopy').onclick = async () => { await copyMsg(msg, who, tx); st2('메시지를 복사했습니다. 카톡 · 문자 대화방에 붙여넣어 보내세요.'); };
-    $('esShareL').onclick = async () => { await sendMsg(msg, who, tx); };
-    if (!lb.offsetParent) { const sl = $('esSmsL'); linkPop(msg, who, sl ? sl.getAttribute('href') : '', sl ? sl.textContent : ''); }
+    const tx = $('esLinkTx');
+    $('esSendL').onclick = async () => { await sendLinkPop(msg, `${cName} 고객님`, cPh, tx); $('esLinkSt').textContent = '링크 메시지를 복사했습니다. 고객 대화방에 붙여넣어 보내세요.'; };
+    if (!lb.offsetParent) sendLinkPop(msg, `${cName} 고객님`, cPh, tx, true);
     lb.scrollIntoView({ block: 'nearest' });
   }
   async function handoff(nx) {   // 다음 서명자에게: 바로 문자 · 카톡 / 담당 영업사원을 거쳐
@@ -4455,16 +4470,16 @@ return tinf_uncompress;
       ov.innerHTML = `<div class="in"><button class="x" id="esX">닫기</button><h2>${ROLE[nx]} 서명 링크 보내기</h2>
         ${kv([['임차인', v.custName], ['차량', carName(v)], ['서명 완료', done], [`다음: ${ROLE[nx]}`, `${nm || ''} · ${ph}`]])}
         <label class="ag"><input type="checkbox" id="esVf"> <span>${chk}</span></label>
-        <div id="esVfBtns" hidden><a class="btn" id="esVfSms" style="display:block;text-align:center;text-decoration:none;margin:6px 0">${esc2(nm || '')}님에게 문자 보내기</a><button type="button" class="btn ghost" id="esVfShare" style="width:100%;margin:6px 0">카톡 등으로 보내기</button>
-        <textarea id="esVfTx" readonly style="width:100%;height:90px;font-size:12px;box-sizing:border-box"></textarea></div><div class="tip" id="esTip"></div></div>`;
+        <div id="esVfBtns" hidden><div style="background:#f4f4f4;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:15px">받는 사람 <b>${esc2(nm || '')}</b>님 · <b>${esc2(ph || '연락처 없음')}</b></div><button type="button" class="btn" id="esVfShare" style="width:100%;min-height:50px;font-size:17px;margin:6px 0">${esc2(nm || '')}님 휴대폰으로 링크 보내기</button>
+        <details><summary style="font-size:13px;color:#555">보낼 메시지 보기</summary><textarea id="esVfTx" readonly style="width:100%;height:90px;font-size:12px;box-sizing:border-box"></textarea></details></div><div class="tip" id="esTip"></div></div>`;
       $('esX').onclick = close;
       $('esVf').onchange = async e => {
         if (!e.target.checked) { $('esVfBtns').hidden = true; return; }
         o.ch.vf = [...(o.ch.vf || []), { by: me, role: nx, at: new Date().toISOString() }];
         const code = await linkPack(o), url = GHB + '?v=' + Date.now().toString(36) + '#e=' + code;
         const msg = `[에이원렌탈 전자계약] ${nm || ''}님, ${v.custName || ''}님의 장기렌트 ${o.ch.kind === 'add' ? '추가운전자 등록 신청서' : '계약'}에 ${ROLE[nx]}${nx === 'g' ? '으로' : '로'} 서명이 필요합니다. 아래 링크를 눌러 내용을 확인하고 서명해 주세요. (담당 ${me} · 링크 유효 14일)\n${url}`;
-        $('esVfTx').value = msg; $('esVfSms').href = `sms:${ph.replace(/[^\d]/g, '')}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}`; $('esVfBtns').hidden = false;
-        $('esVfShare').onclick = () => sendMsg(msg, `${nm || ''}님`, $('esVfTx'));
+        $('esVfTx').value = msg; $('esVfBtns').hidden = false;
+        $('esVfShare').onclick = () => sendLinkPop(msg, `${nm || ''}님`, ph, $('esVfTx'));
       };
     })();
   }
