@@ -780,6 +780,15 @@ const UI = {
 
 // checkbox lookup helpers
 function cbIdx(type, sheet, pred) { return LAYOUT[type].checkboxes.map((c, i) => [c, i]).filter(([c]) => c.sheet === sheet && pred(c)).sort((a, b) => (a[0].box || a[0].rect)[0] - (b[0].box || b[0].rect)[0]).map(x => x[1]); }
+// 주운전자: 입력값, 없으면 개인 · 개인사업자는 임차인 본인 (법인은 직접 입력)
+function isCorp(V) { const b = String(V.bizNo || '').replace(/\D/g, ''); if (b.length === 10 && +b.slice(3, 5) >= 81 && +b.slice(3, 5) <= 88) return true; return /법인|㈜|\(주\)|주식회사|유한회사/.test(String(V.custName || '')); }
+function mainDriverOf(V) { const m = String(V.mainDriver || '').trim(); return m || (isCorp(V) ? '' : String(V.custName || '').trim()); }
+// 9. 특약사항 조항 (전자서명 동의 항목 · 계약서 동의/미동의 체크)
+function spItems(V) { const md = mainDriverOf(V) || '(주운전자 성명)';
+  return [String(LAYOUT.gen.model['계약서!A70'] || '').replace(/\[\s+\]/, `[ ${md} ]`), String(LAYOUT.gen.model['계약서!A71'] || ''),
+    '제3조 (보증금 특별 조건) 본 보증금은 3항 렌트 계약 조건에 기재된 금액으로 하며, 8항 FMS 의무장착 및 4항 매월 선납 자동이체(CMS)를 조건으로 합니다. 보증금은 계약 종료 시 약관 제3조 제1항에 따라 채무를 공제한 후 반환합니다.',
+    EXTRA.gen.items[0].text]; }
+window.isCorpV = isCorp;   // spItems · mainDriverOf는 전역 함수라 window에서 바로 보임
 const CBX = {
   gen: { cover: cbIdx('gen', '표지', () => true), subsidy: cbIdx('gen', '계약서', c => ['없음', '적용'].includes(c.caption)),
     invoice: cbIdx('gen', '계약서', c => ['발행', '미발행'].includes(c.caption)), emp: cbIdx('gen', '계약서', c => c.link === '$J$46' || c.link === '$K$46'),
@@ -811,7 +820,7 @@ function apply(type, V) {
     S('계약서!C25', has(V.deposit) ? num(V.deposit) : null); S('계약서!F25', has(V.prepay) ? num(V.prepay) : null);
     S('계약서!C26', has(V.km) ? `연 ${won(V.km)}km` : null);
     const row = PRODUCTS[V.product] || PRODUCTS.Self; S('계약서!A53', V.product || 'Self'); ['C', 'D', 'E', 'F', 'G', 'H'].forEach((c, i) => S(`계약서!${c}53`, row[i]));
-    S('계약서!A70', String(LAYOUT.gen.model['계약서!A70']).replace(/\[\s+\]/, has(V.mainDriver) ? `[  ${V.mainDriver}  ]` : '[                              ]'));
+    { const md = mainDriverOf(V); S('계약서!A70', String(LAYOUT.gen.model['계약서!A70']).replace(/\[\s+\]/, md ? `[  ${md}  ]` : '[                              ]')); }
     o['계약서!J46'] = V.insEmp === '가입'; o['계약서!K46'] = V.insEmp === '비가입';
     const cb = CBX.gen;
     if (V.carNew) checks.add(cb.cover[V.carNew === '신차' ? 0 : 1]);
@@ -1165,11 +1174,15 @@ function fieldHeight(ctx, f, text, pg, k) {   // drawField와 같은 규칙으�
 }
 async function drawFlow(ctx, type, fl, k, book, checks) {
   const L = LAYOUT[type], pg = L.pages[fl.page], dyn = new Set(fl.blocks.filter(b => b.t).map(b => b.t));
-  let y = fl.top;
+  let y = fl.top, cbN = 0; const ag = (VALS[type] || {}).spAg || [];
   for (const b of fl.blocks) {
     if (b.cb) {
       const c = FLOW_CB, im = await loadImg(L.pages[c.s].img), w = L.pages[c.s].w;
-      ctx.drawImage(im, 0, c.y0, w, c.y1 - c.y0, 0, y * k, w * k, (c.y1 - c.y0) * k); y += (c.y1 - c.y0) + b.g; continue;
+      ctx.drawImage(im, 0, c.y0, w, c.y1 - c.y0, 0, y * k, w * k, (c.y1 - c.y0) * k);
+      const a = ag[cbN++];   // 전자서명에서 고른 특약 동의/미동의
+      if (a) { const bxs = L.checkboxes.filter(x => x.page === c.s && (x.box || x.rect)).map(x => x.box || squareFrom(x.rect, L.pages[c.s])).filter(bx => bx[1] >= c.y0 - 2 && bx[3] <= c.y1 + 2).sort((p, q) => p[0] - q[0]);
+        const bx = bxs[a === '동의' ? 0 : 1]; if (bx) drawCheck(ctx, [bx[0], bx[1] - c.y0 + y, bx[2], bx[3] - c.y0 + y], k); }
+      y += (c.y1 - c.y0) + b.g; continue;
     }
     if (b.t) {
       const f = L.fields.find(x => x.page === fl.page && x.sheet === '계약서' && x.ref === b.t); if (!f) continue;
@@ -3751,6 +3764,7 @@ return tinf_uncompress;
     for (const pi of pis) { const sh = L.pages[pi].sheet, t = CONS_SHEETS[sh]; if (!t || !groups(pi, base).length) continue;
       if (sh === '계약서') { for (const [pt, tt] of [['bb', '블랙박스 동의'], ['fms', 'FMS 특약 동의']]) { const kk = t + pt; if (!cs[kk]) { cs[kk] = { k: 'cons', title: tt, part: pt, pis: [] }; STEPS.push(cs[kk]); } cs[kk].pis.push(pi); } used.add(sh); continue; }
       if (!cs[t]) { cs[t] = { k: 'cons', title: t, pis: [] }; STEPS.push(cs[t]); } cs[t].pis.push(pi); used.add(sh); }
+    if (!RCPT() && TYPE === 'gen' && by['계약서'] && window.spItems) STEPS.push({ k: 'spc', title: '특약사항 동의', pis: by['계약서'] });
     if (!RCPT() && by['약관']) { STEPS.push({ k: 'terms', title: '자동차 장기대여 약관', pis: by['약관'] }); used.add('약관'); }
     if (RCPT() && by['인수증별첨']) { STEPS.push({ k: 'damage', title: '외관 손상 확인', pis: by['인수증별첨'] }); used.add('인수증별첨'); }
     const rest = Object.keys(by).filter(sh => !used.has(sh));
@@ -4044,6 +4058,11 @@ return tinf_uncompress;
       + '<p style="font-size:13.5px;color:#555">운전자 범위는 계약서 5항 보험 조건에 따릅니다.</p>'; seenTx = adEdit() ? '입력한 추가운전자 정보가 맞습니다.' : '등록 정보가 맞습니다.'; }
     if (st.k === 'adchk') { body = '<p>아래 내용을 하나씩 읽고 [확인]을 눌러 주세요.</p>' + itemsHtml(AD_ITEMS, ES.ad, 'ad')
       + (needLic() ? `<h3 class="sh">추가운전자 운전면허증 사진</h3><p style="font-size:14px;color:#444">운전면허증 <b>앞면</b>을 찍어 올려 주세요. <b>주민등록번호 뒷자리는 손가락이나 종이로 가리고</b> 찍어 주세요. 사진은 회사 서버에 저장되지 않고 이 신청서 PDF 안에만 들어갑니다.</p><div class="iph" id="esLic"></div>` : ''); seenTx = '추가운전자 등록 조건과 개인정보 수집 · 이용 · 제공에 동의합니다.'; }
+    if (st.k === 'spc') { const v4 = V(), ag = v4.spAg || [], corp = window.isCorpV(v4), md = String(v4.mainDriver || '').trim() || (corp ? '' : v4.custName || '');
+      body = `<p>계약서 9. 특약사항입니다. 한 조항씩 읽고 <b>[동의]</b> 또는 <b>[미동의]</b>를 골라 주세요.</p>
+        <h3 class="sh">주운전자 (제1조)</h3><label style="display:block;font-size:15px">주로 운전하실 분의 성명${corp ? ' (법인은 실제 운전할 임직원)' : ''}<input id="esMd" value="${esc2(md)}" style="width:100%;box-sizing:border-box;font-size:17px;padding:10px;margin-top:4px;border:1.5px solid #ccc;border-radius:8px"></label>`
+        + window.spItems({ ...v4, mainDriver: md }).map((t, i) => `<div class="ci${ag[i] ? '' : ' need'}"><div class="tx">${esc2(t)}</div><div class="ob"><span>제${i + 1}조</span><button type="button" data-sp="${i}" data-a="동의" class="${ag[i] === '동의' ? 'yes' : ''}">${ag[i] === '동의' ? '✓ 동의' : '동의'}</button><button type="button" data-sp="${i}" data-a="미동의" class="${ag[i] === '미동의' ? 'yes' : ''}">${ag[i] === '미동의' ? '✓ 미동의' : '미동의'}</button></div></div>`).join('');
+      seenTx = '특약사항을 모두 읽고 동의 여부를 직접 골랐습니다.'; }
     if (st.k === 'used') { body = `<p>중고차량은 신차와 조건이 다릅니다. 아래 5가지를 하나씩 읽고 <b>[확인]</b>을 눌러 주세요.</p>` + USED_ITEMS.map((t, i) => `<div class="ci${ES.used.has(i) ? '' : ' need'}"><div class="tx">${i + 1}. ${esc2(t)}</div><div class="ob"><span>${i + 1}. 확인 여부</span><button type="button" data-u="${i}" class="${ES.used.has(i) ? 'yes' : ''}">${ES.used.has(i) ? '✓ 확인' : '확인'}</button></div></div>`).join(''); seenTx = '중고차량 상태와 조건을 모두 확인했습니다.'; }
     if (st.k === 'terms') { body = '<p>약관 원문입니다. 화면을 내려 끝까지 읽어 주세요. 손가락 두 개로 벌리면 크게 볼 수 있습니다.</p><div id="esTerms"></div>'; seenTx = '자동차 장기대여 약관을 모두 읽고 이해했습니다.'; }
     if (st.k === 'docs') body = st.docs.map((d, i) => `<div class="dc"><b>${esc2(d.title)}</b><p>${esc2(DOCDESC[d.sh] || '')}</p><details data-doc="${i}"><summary>원문 보기 (${d.pis.length}쪽)</summary><div></div></details><label class="ag" style="margin:6px 0 0"><input type="checkbox" data-dck="${i}" ${SEEN.has(n + ':' + i) ? 'checked' : ''}> <span>확인했습니다</span></label></div>`).join('');
@@ -4061,6 +4080,8 @@ return tinf_uncompress;
     if ($('esZoom')) $('esZoom').onclick = async () => { ZOOM = !ZOOM; $('esZoom').textContent = ZOOM ? '화면 맞춤' : '크게 보기'; await showPages($('esPgs'), st.pis, PEN); };
     if (st.k === 'cons') await consList($('esCons'), st);
     for (const [key, set] of [['gu', ES.gu], ['ad', ES.ad], ['ex', ES.ex]]) ov.querySelectorAll(`[data-${key}]`).forEach(b => b.onclick = () => { const i = +b.dataset[key]; set.has(i) ? set.delete(i) : set.add(i); const y = ov.scrollTop; scrStep(n).then(() => { ov.scrollTop = y; }); });
+    if (st.k === 'spc') { const md = $('esMd'); if (md) md.oninput = () => { V().mainDriver = md.value.trim(); };
+      ov.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { const v5 = V(); if (md) v5.mainDriver = md.value.trim(); v5.spAg = [...(v5.spAg || [])]; v5.spAg[+b.dataset.sp] = b.dataset.a; const y = ov.scrollTop; scrStep(n).then(() => { ov.scrollTop = y; }); }); }
     if (st.k === 'used') ov.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { const i = +b.dataset.u; ES.used.has(i) ? ES.used.delete(i) : ES.used.add(i); const y = ov.scrollTop; scrStep(n).then(() => { ov.scrollTop = y; }); });
     if (st.k === 'terms') await termsView($('esTerms'), st.pis);
     if (st.k === 'docs') ov.querySelectorAll('[data-doc]').forEach(dt => dt.ontoggle = () => { const box2 = dt.querySelector('div'); if (dt.open && !box2.childElementCount) showPages(box2, st.docs[+dt.dataset.doc].pis); });
@@ -4094,6 +4115,9 @@ return tinf_uncompress;
       if (st.k === 'exchk' && ES.ex.size < EX_ITEMS.length) return tip(`확인하지 않은 항목이 ${EX_ITEMS.length - ES.ex.size}개 있습니다.`);
       if (st.k === 'adchk' && ES.ad.size < AD_ITEMS.length) return tip(`확인하지 않은 항목이 ${AD_ITEMS.length - ES.ad.size}개 있습니다.`);
       if (st.k === 'adchk' && needLic() && !(ES.lic || []).length) return tip('추가운전자 운전면허증 사진을 올려 주세요.');
+      if (st.k === 'spc') { const v6 = V(), md = $('esMd'); if (md) v6.mainDriver = md.value.trim(); if (!String(v6.mainDriver || '').trim()) return tip('주운전자 성명을 적어 주세요.');
+        const left = window.spItems(v6).filter((_, i) => !(v6.spAg || [])[i]).length; if (left) return tip(`동의 여부를 고르지 않은 조항이 ${left}개 있습니다.`);
+        if ((v6.spAg || []).includes('미동의')) return tip('특약사항에 동의하지 않으면 계약할 수 없습니다. 담당 영업사원에게 문의해 주세요.'); }
       if (st.k === 'used' && ES.used.size < USED_ITEMS.length) return tip(`확인하지 않은 항목이 ${USED_ITEMS.length - ES.used.size}개 있습니다.`);
       const req = reqNo(st); if (req) return tip(`「${req}」은(는) 필수 항목입니다. 동의하지 않으면 ${RCPT() ? '인수를 진행할 수 없습니다. 담당자에게 알려 주세요' : '계약할 수 없습니다'}.`);
       if (chanMiss(st)) return tip('광고성 정보 수신에 동의하셨다면 받을 채널(문자·알림톡 / 전화 / 이메일)을 하나 이상 골라 주세요.');
