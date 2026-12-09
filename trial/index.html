@@ -4261,14 +4261,12 @@ return tinf_uncompress;
     const msg = ext ? msgExt : add ? msgAdd : RCPT() && !add ? `[에이원렌탈 차량 인수증] ${v.custName || ''} 고객님, 차량을 받으시면서 아래 링크를 눌러 인수증을 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 인수증 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}` : add ? `[에이원렌탈 추가운전자 등록] ${v.custName || ''} 고객님, 추가운전자(${v.adName || ''}) 등록 신청서입니다. 아래 링크를 눌러 확인하고 서명해 주세요. 서명 후 추가운전자에게 서명 링크를 보내게 됩니다. (링크 유효 14일)\n${url}` : `[에이원렌탈 전자계약] ${v.custName || ''} 고객님, 아래 링크를 눌러 장기렌트 계약서를 항목별로 확인하고 서명해 주세요. 서명이 끝나면 저장된 계약서 PDF를 이 대화방으로 보내 주세요. (링크 유효 14일 · 카톡에서 열리지 않으면 「다른 브라우저로 열기」)\n${url}`;
     lb.hidden = false;
     const cName = v.custName || '고객', cPh = String(v.phone || '');
-    lb.innerHTML = `<b style="font-size:15px">고객에게 보낼 서명 링크</b>
+    lb.innerHTML = `<b style="font-size:15px">고객에게 보낸 서명 링크</b>
       <div style="background:#f4f4f4;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:15px">받는 사람 <b>${esc2(cName)}</b> 고객님 · <b>${esc2(cPh || '연락처 없음')}</b></div>
-      <button type="button" class="btn" id="esSendL" style="width:100%;min-height:50px;font-size:17px">${esc2(cName)} 고객님 휴대폰으로 링크 보내기</button>
       <details style="margin-top:6px"><summary style="font-size:13px;color:#555">보낼 메시지 보기</summary><textarea id="esLinkTx" readonly style="width:100%;height:96px;margin:6px 0;font-size:12px;box-sizing:border-box">${esc2(msg)}</textarea></details>
-      <div id="esLinkSt" style="margin-top:6px;color:#555">고객 휴대폰에서 링크를 열면 계약서 확인 · 서명 화면이 바로 나옵니다. 계약 내용을 바꾸면 링크를 다시 만들어 보내세요.</div>`;
+      <div id="esLinkSt" style="margin-top:6px;color:#555">링크 메시지를 복사했습니다. 고객 대화방에 붙여넣어 보내 주세요. 다시 복사하려면 [고객 휴대폰으로 링크 보내기]를 한 번 더 누르세요. 계약 내용을 바꾸면 그 버튼으로 새 링크를 보내세요.</div>`;
     const tx = $('esLinkTx');
-    $('esSendL').onclick = async () => { await sendLinkPop(msg, `${cName} 고객님`, cPh, tx); $('esLinkSt').textContent = '링크 메시지를 복사했습니다. 고객 대화방에 붙여넣어 보내세요.'; };
-    if (!lb.offsetParent) sendLinkPop(msg, `${cName} 고객님`, cPh, tx, true);
+    sendLinkPop(msg, `${cName} 고객님`, cPh, tx, true);   // 한 번 누르면 링크 만들기 → 복사 → 안내 팝업까지
     lb.scrollIntoView({ block: 'nearest' });
   }
   async function handoff(nx) {   // 다음 서명자에게: 바로 문자 · 카톡 / 담당 영업사원을 거쳐
