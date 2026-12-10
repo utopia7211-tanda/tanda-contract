@@ -2505,8 +2505,11 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     const nm = String(V.custName || '');
     if (k === 'pub' || /협회|조합|재단|사단|학교|교회|성당|사찰|종교|단체|위원회|공단|공사|시청|구청|군청|도청|교육청/.test(nm)) return '공공기관 · 단체 계약';
     if (k === 'corp') return '법인 계약';
-    const dep = +String(V.deposit || '').replace(/[^\d]/g, ''), pr = +String(V.price || '').replace(/[^\d]/g, '');
-    if (pr > 0 && dep / pr < 0.1) return '보증금 10% 미만 개인 계약';
+    // 보증금율 = 보증금 ÷ 차량 매입가 (심사코드의 비율 · 계약서에서 보증금을 바꾸면 그만큼 다시 계산). 심사코드가 없으면 소비자가로 어림
+    const N = x => +String(x == null ? '' : x).replace(/[^\d.]/g, '');
+    const dep = N(V.deposit), dr = V.rvDepR === '' || V.rvDepR == null ? NaN : +V.rvDepR, d0 = N(V.rvDep), pr = N(V.price);
+    const r = isFinite(dr) ? (d0 > 0 ? dr * dep / d0 : dr) : (pr > 0 ? dep / pr : NaN);
+    if (isFinite(r) && r < 0.1 - 1e-9) return '보증금 10% 미만 개인 계약';
     return ''; };
   const guarOnly = () => !!window.paperOnlyWhy();
   function paintSign() {
@@ -3632,7 +3635,7 @@ return tinf_uncompress;
     const pdfBtn = $('btnPdf'); if (pdfBtn) pdfBtn.style.display = (SW === 'paper' || ES.done) ? '' : 'none';
     { const lb0 = document.getElementById('esLinkBox'); if (lb0 && SW !== 'e') lb0.hidden = true; }   // 지류 출력을 고르면 서명 링크 안내를 숨김
     if (ES.done) h = head('전자 서명 완료', false) + `<div class="esS">${esc2(people().map(x => x[1]).join(', '))} · ${ES.ts}<br>[PDF 저장]을 누르면 서명된 ${doc}가 저장됩니다.${RCPT() || ADDK() || EXTK() ? '' : `<br><b>고객의 본인서명사실확인서 원본을 받아 서명일부터 ${CERT_DAYS}일 이내 본사로 보내 주세요.</b>`}</div><div class="esL"><button type="button" class="lnk" id="esAgain">다시 서명받기</button><button type="button" class="lnk" id="esCancel">전자서명 취소</button></div>`;
-    else if (SW === 'paper') h = head('지류 출력', !OFF && !guarPaper()) + `<div class="esS">${guarPaper() ? ({ '법인 계약': '법인 계약은 대면 계약(지류)으로만 작성합니다. 고객을 직접 만나 출력한 계약서에 법인인감으로 날인받고, 법인인감증명서를 함께 받아 주세요.', '공공기관 · 단체 계약': '공공기관 · 단체 계약은 대면 계약(지류)으로만 작성합니다. 담당자를 직접 만나 출력한 계약서에 기관(단체) 직인으로 날인받고, 인감증명서 등 증빙을 함께 받아 주세요.', '보증금 10% 미만 개인 계약': '보증금이 차량 소비자가의 10% 미만인 개인 계약은 대면 계약(지류)으로만 작성합니다. 고객을 직접 만나 신분증으로 본인을 확인하고, 출력한 계약서에 직접 서명받아 주세요.' }[window.paperOnlyWhy()] || '연대보증인이 있어 대면 계약(지류)으로만 작성합니다. 임차인과 연대보증인이 출력한 계약서에 직접 서명하고, 연대보증인의 본인서명사실확인서를 함께 받아 주세요.') : `[${RCPT() ? '인수증 PDF 저장' : 'PDF 저장'}] 후 출력해 고객이 종이에 서명합니다.`}</div>`;
+    else if (SW === 'paper') h = head('지류 출력', !OFF && !guarPaper()) + `<div class="esS">${guarPaper() ? ({ '법인 계약': '법인 계약은 대면 계약(지류)으로만 작성합니다. 고객을 직접 만나 출력한 계약서에 법인인감으로 날인받고, 법인인감증명서를 함께 받아 주세요.', '공공기관 · 단체 계약': '공공기관 · 단체 계약은 대면 계약(지류)으로만 작성합니다. 담당자를 직접 만나 출력한 계약서에 기관(단체) 직인으로 날인받고, 인감증명서 등 증빙을 함께 받아 주세요.', '보증금 10% 미만 개인 계약': '보증금이 차량 매입가의 10% 미만인 개인 계약은 대면 계약(지류)으로만 작성합니다. 고객을 직접 만나 신분증으로 본인을 확인하고, 출력한 계약서에 직접 서명받아 주세요.' }[window.paperOnlyWhy()] || '연대보증인이 있어 대면 계약(지류)으로만 작성합니다. 임차인과 연대보증인이 출력한 계약서에 직접 서명하고, 연대보증인의 본인서명사실확인서를 함께 받아 주세요.') : `[${RCPT() ? '인수증 PDF 저장' : 'PDF 저장'}] 후 출력해 고객이 종이에 서명합니다.`}</div>`;
     else if (SW === 'e') h = head('전자 서명') + `<div class="esB"><button type="button" class="btn" id="esLink">고객 휴대폰으로 링크 보내기</button>${ON_GH() ? '<button type="button" class="btn ghost" id="esGo">이 화면에서 서명받기</button>' : '<a class="btn ghost" id="esGoGh" target="_blank" rel="noopener" href="#" style="text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center">이 화면에서 서명받기 (새 창)</a>'}</div>`
       + `<div class="esG"><b>전자 서명 전 꼭 확인</b><ol><li>링크는 <b>문자로</b> 보내세요. 카톡은 링크가 길어 열리지 않을 수 있습니다.</li>${RCPT() ? '' : '<li><b>연대보증인이 있는 계약 · 법인 · 공공기관 · 단체 계약 · 보증금 10% 미만 개인 계약</b>은 대면 계약(지류)으로만 합니다.</li>'}<li>서명 링크는 <b>14일</b>이 지나면 열리지 않습니다.</li>${RCPT() ? '' : `<li>서명이 끝나면 고객의 <b>본인서명사실확인서 원본</b>을 받아 <b>서명일부터 ${CERT_DAYS}일 이내</b> 본사로 보내 주세요.</li>`}</ol>${ON_GH() ? '' : '<div class="esS">이 화면(claude)에서는 서명한 PDF를 저장할 수 없을 수 있어, [이 화면에서 서명받기]는 새 창(GitHub 작성기)에서 엽니다.</div>'}</div>`;
     else h = `<div class="esS" style="font-size:14px">위에서 서명 방식을 고르세요.</div>`;
