@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script>window.ESIGN_OFF = true;</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>에이원렌탈 계약서</title>
@@ -327,7 +326,7 @@ html:has(body.wiz),body.wiz{height:100%;overflow:hidden;background:#f4f4f2}
 // ---------- 탄다 제출서류 기준 (심사 · 계약) — 견적기 · 심사 페이지 · 계약서 작성기 공통 (261115) ----------
 var TANDA_DOCS = (function () {
   'use strict';
-  const KINDS = [['emp', '급여소득자'], ['biz', '개인사업자'], ['free', '프리랜서'], ['corp', '법인사업자'], ['pub', '공공기관·비영리법인']];
+  const KINDS = [['emp', '급여소득자'], ['biz', '개인사업자'], ['free', '프리랜서'], ['corp', '법인사업자'], ['pub', '공공기관·비영리법인·단체']];
   const KN = Object.fromEntries(KINDS);
   // 항목: [이름, 업로드 서류 이름과 맞춰 볼 정규식(없으면 수동 체크), 보조 설명]
   const I = (t, re, sub) => ({ t, re: re || null, sub: sub || '' });
@@ -2501,11 +2500,17 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   // 지류로만 하는 계약: 연대보증인이 있는 계약 · 법인 계약 (계약서만 — 인수증 · 추가운전자는 전자 서명 가능)
   window.paperOnlyWhy = () => { if (MODE !== 'contract') return ''; const V = VALS[TYPE] || {};
     if (String(V.gName || '').trim()) return '연대보증인이 있는 계약';
-    let k = ''; try { k = dkKind(); } catch (e) {} return (k === 'corp' || k === 'pub') ? '법인 계약' : ''; };
+    let k = ''; try { k = dkKind(); } catch (e) {}
+    const nm = String(V.custName || '');
+    if (k === 'pub' || /협회|조합|재단|사단|학교|교회|성당|사찰|종교|단체|위원회|공단|공사|시청|구청|군청|도청|교육청/.test(nm)) return '공공기관 · 단체 계약';
+    if (k === 'corp') return '법인 계약';
+    const dep = +String(V.deposit || '').replace(/[^\d]/g, ''), pr = +String(V.price || '').replace(/[^\d]/g, '');
+    if (pr > 0 && dep / pr < 0.1) return '보증금 10% 미만 개인 계약';
+    return ''; };
   const guarOnly = () => !!window.paperOnlyWhy();
   function paintSign() {
     const rc = MODE === 'receipt', g = guarOnly(); if (g && window.SIGNWAY === 'e') window.SIGNWAY = '';
-    signCard.innerHTML = menuHtml([['paper', '지류 출력', `${rc ? '인수증' : '계약서'}를 PDF로 저장해 출력하고, 고객이 종이에 서명합니다`], ['e', '전자 서명', g ? `${window.paperOnlyWhy()}은 전자 서명을 할 수 없습니다` : `고객이 이 화면이나 휴대폰 링크로 ${rc ? '인수증을 확인하고' : '계약서를 확인 · 동의하고'} 전자서명합니다`]], 'data-sw');
+    signCard.innerHTML = menuHtml([['paper', '지류 출력', `${rc ? '인수증' : '계약서'}를 PDF로 저장해 출력하고, 고객이 종이에 서명합니다`], ['e', '전자 서명', g ? `${window.paperOnlyWhy()}은 대면 계약(지류)으로만 작성합니다` : `고객이 이 화면이나 휴대폰 링크로 ${rc ? '인수증을 확인하고' : '계약서를 확인 · 동의하고'} 전자서명합니다`]], 'data-sw');
     signCard.querySelectorAll('[data-sw]').forEach(x => { x.classList.toggle('sel', x.dataset.sw === window.SIGNWAY); if (x.dataset.sw === 'e' && g) x.classList.add('dis'); });
   }
   window.wzGoSign = window.wzGoSave = () => { const S = steps(), i = S.findIndex(x => x.save); if (i >= 0) go(i); };
@@ -3626,9 +3631,9 @@ return tinf_uncompress;
     const pdfBtn = $('btnPdf'); if (pdfBtn) pdfBtn.style.display = (SW === 'paper' || ES.done) ? '' : 'none';
     { const lb0 = document.getElementById('esLinkBox'); if (lb0 && SW !== 'e') lb0.hidden = true; }   // 지류 출력을 고르면 서명 링크 안내를 숨김
     if (ES.done) h = head('전자 서명 완료', false) + `<div class="esS">${esc2(people().map(x => x[1]).join(', '))} · ${ES.ts}<br>[PDF 저장]을 누르면 서명된 ${doc}가 저장됩니다.${RCPT() || ADDK() || EXTK() ? '' : `<br><b>고객의 본인서명사실확인서 원본을 받아 서명일부터 ${CERT_DAYS}일 이내 본사로 보내 주세요.</b>`}</div><div class="esL"><button type="button" class="lnk" id="esAgain">다시 서명받기</button><button type="button" class="lnk" id="esCancel">전자서명 취소</button></div>`;
-    else if (SW === 'paper') h = head('지류 출력', !OFF && !guarPaper()) + `<div class="esS">${guarPaper() ? (window.paperOnlyWhy() === '법인 계약' ? '법인 계약은 지류로만 작성합니다. 출력한 계약서에 법인인감으로 날인하고, 법인인감증명서를 함께 받아 주세요.' : '연대보증인이 있어 지류로만 작성합니다. 임차인과 연대보증인이 출력한 계약서에 직접 서명하고, 연대보증인의 본인서명사실확인서를 함께 받아 주세요.') : `[${RCPT() ? '인수증 PDF 저장' : 'PDF 저장'}] 후 출력해 고객이 종이에 서명합니다.`}</div>`;
+    else if (SW === 'paper') h = head('지류 출력', !OFF && !guarPaper()) + `<div class="esS">${guarPaper() ? ({ '법인 계약': '법인 계약은 대면 계약(지류)으로만 작성합니다. 고객을 직접 만나 출력한 계약서에 법인인감으로 날인받고, 법인인감증명서를 함께 받아 주세요.', '공공기관 · 단체 계약': '공공기관 · 단체 계약은 대면 계약(지류)으로만 작성합니다. 담당자를 직접 만나 출력한 계약서에 기관(단체) 직인으로 날인받고, 인감증명서 등 증빙을 함께 받아 주세요.', '보증금 10% 미만 개인 계약': '보증금이 차량 소비자가의 10% 미만인 개인 계약은 대면 계약(지류)으로만 작성합니다. 고객을 직접 만나 신분증으로 본인을 확인하고, 출력한 계약서에 직접 서명받아 주세요.' }[window.paperOnlyWhy()] || '연대보증인이 있어 대면 계약(지류)으로만 작성합니다. 임차인과 연대보증인이 출력한 계약서에 직접 서명하고, 연대보증인의 본인서명사실확인서를 함께 받아 주세요.') : `[${RCPT() ? '인수증 PDF 저장' : 'PDF 저장'}] 후 출력해 고객이 종이에 서명합니다.`}</div>`;
     else if (SW === 'e') h = head('전자 서명') + `<div class="esB"><button type="button" class="btn" id="esLink">고객 휴대폰으로 링크 보내기</button>${ON_GH() ? '<button type="button" class="btn ghost" id="esGo">이 화면에서 서명받기</button>' : '<a class="btn ghost" id="esGoGh" target="_blank" rel="noopener" href="#" style="text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center">이 화면에서 서명받기 (새 창)</a>'}</div>`
-      + `<div class="esG"><b>전자 서명 전 꼭 확인</b><ol><li>링크는 <b>문자로</b> 보내세요. 카톡은 링크가 길어 열리지 않을 수 있습니다.</li>${RCPT() ? '' : '<li><b>연대보증인이 있는 계약 · 법인 계약</b>은 지류로만 합니다.</li>'}<li>서명 링크는 <b>14일</b>이 지나면 열리지 않습니다.</li>${RCPT() ? '' : `<li>서명이 끝나면 고객의 <b>본인서명사실확인서 원본</b>을 받아 <b>서명일부터 ${CERT_DAYS}일 이내</b> 본사로 보내 주세요.</li>`}</ol>${ON_GH() ? '' : '<div class="esS">이 화면(claude)에서는 서명한 PDF를 저장할 수 없을 수 있어, [이 화면에서 서명받기]는 새 창(GitHub 작성기)에서 엽니다.</div>'}</div>`;
+      + `<div class="esG"><b>전자 서명 전 꼭 확인</b><ol><li>링크는 <b>문자로</b> 보내세요. 카톡은 링크가 길어 열리지 않을 수 있습니다.</li>${RCPT() ? '' : '<li><b>연대보증인이 있는 계약 · 법인 · 공공기관 · 단체 계약 · 보증금 10% 미만 개인 계약</b>은 대면 계약(지류)으로만 합니다.</li>'}<li>서명 링크는 <b>14일</b>이 지나면 열리지 않습니다.</li>${RCPT() ? '' : `<li>서명이 끝나면 고객의 <b>본인서명사실확인서 원본</b>을 받아 <b>서명일부터 ${CERT_DAYS}일 이내</b> 본사로 보내 주세요.</li>`}</ol>${ON_GH() ? '' : '<div class="esS">이 화면(claude)에서는 서명한 PDF를 저장할 수 없을 수 있어, [이 화면에서 서명받기]는 새 창(GitHub 작성기)에서 엽니다.</div>'}</div>`;
     else h = `<div class="esS" style="font-size:14px">위에서 서명 방식을 고르세요.</div>`;
     if (false) h += `<div style="margin-top:8px;padding:8px 10px;background:#fff4e5;border-radius:8px;font-size:13px"><b>연대보증인은 전자서명이 안 됩니다.</b> 출력한 「연대보증 약정서」에 연대보증인이 직접 서명하고, 본인서명사실확인서와 함께 우편으로 받아 주세요. (보증은 서면 서명이 있어야 효력이 생깁니다 · 민법 제428조의2)</div>`;
     if (box._h === h) return; box._h = h; box.innerHTML = h;
@@ -3718,7 +3723,7 @@ return tinf_uncompress;
   function close() { ov.hidden = true; ov.innerHTML = ''; document.body.style.overflow = ''; }
   function start() {
     if (OFF) return;
-    if (guarPaper()) { status('stPdf', `${window.paperOnlyWhy()}은 전자서명을 할 수 없습니다. 지류로 출력해 서명받으세요.`, 'err'); return; }
+    if (guarPaper()) { status('stPdf', `${window.paperOnlyWhy()}은 대면 계약(지류)으로만 작성합니다. 출력해 직접 서명받으세요.`, 'err'); return; }
     if (!ADDK() && !EXTK() && blockIfMissing()) return;
     reset(); SEEN.clear(); ZOOM = false; PEN = false; ES.on = true; ES.mode = MODE;
     if (ES.pendingCh) { const p = ES.pendingCh; ES.who = p.who; ES.prev = p.prev; p.c.forEach(i => ES.checks.add(i)); p.u.forEach(i => ES.used.add(i)); if (p.who !== 'd') (p.a || []).forEach(i => ES.ad.add(i)); for (const [w, x] of Object.entries(p.imgs)) { ES.sig[w] = x.url; ES.img[w] = x.im; ES.at[w] = p.prev[w].at; ES.st[w] = p.prev[w].st; ES.dev[w] = p.prev[w].dev; } }
@@ -4284,7 +4289,7 @@ return tinf_uncompress;
   // 저장할 때 내용이 바뀌었으면 서명 취소
   $('btnPdf').addEventListener('click', () => { if (ES.done && ES.snap !== JSON.stringify(VALS[TYPE])) { reset(); paintBox(); } }, true);
   // ---------- 고객 휴대폰 서명 링크 (영업사원 · 고객 모두 Claude 회원이 아님 → GitHub 페이지에서 열림) ----------
-  const GHB = 'https://utopia7211-tanda.github.io/tanda-contract/trial/';
+  const GHB = 'https://utopia7211-tanda.github.io/tanda-contract/';
   function linkExpired(o) {   // 링크는 처음 만든 날부터 14일 · 단, 견적 심사 유효기간이 먼저 끝나면 그날까지
     if (o.at && Date.now() - Date.parse(o.at) > 14 * 864e5) return 'link';
     const rv = o.v && o.v.rvValid, m = String(rv || '').match(/(\d{4})[-.](\d{1,2})[-.](\d{1,2})/);
@@ -4295,7 +4300,7 @@ return tinf_uncompress;
   { const sk = document.querySelector('.sticky'); if (sk) new MutationObserver(() => lb.classList.toggle('wzh', sk.classList.contains('wzh'))).observe(sk, { attributes: true, attributeFilter: ['class'] }); }
   async function makeLink(kind) {
     if (OFF) return;
-    if (!kind && guarPaper()) { status('stPdf', `${window.paperOnlyWhy()}은 전자서명 링크를 만들 수 없습니다. 지류로 출력해 서명받으세요.`, 'err'); return; }
+    if (!kind && guarPaper()) { status('stPdf', `${window.paperOnlyWhy()}은 대면 계약(지류)으로만 작성합니다. 전자서명 링크를 만들 수 없습니다.`, 'err'); return; }
     const add = kind === 'add' || kind === 'ext', ext = kind === 'ext';
     if (!add && blockIfMissing()) { const why = (($('stPdf') || {}).textContent || '').replace(/^저장 안 됨 — /, ''); lb.hidden = false; lb.innerHTML = `<b style="color:#c5221f">링크를 만들 수 없습니다</b><div style="margin-top:4px">${esc2(why || '필수 항목이 비어 있습니다.')}</div><div style="margin-top:4px;color:#555">빨간색으로 표시된 칸을 채운 뒤 다시 눌러 주세요.</div>`; lb.scrollIntoView({ block: 'nearest' }); return; }
     if (RCPT() && !add && !ES.preS) {   // 인수증 링크: 인도자(영업사원 · 회사) 서명을 먼저 받아 링크에 넣음
