@@ -1873,7 +1873,25 @@ const genSerial = () => { const d = new Date(); return String(Math.floor((d.getH
 const b64u = str => btoa(String.fromCharCode(...new TextEncoder().encode(str)));
 const unb64u = b => new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0)));
 // 심사 보고서 번호·승인 조건·이행 확인은 고객이 받는 PDF에서 보이지 않게 암호화해 따로 저장 (작성기로 다시 열 때만 복원)
-const RV_KEYS = ['rvNo', 'rvValid', 'rvCond', 'rvChk', 'rvDepR', 'rvDep'];
+const RV_KEYS = ['rvNo', 'rvValid', 'rvCond', 'rvChk', 'rvDepR', 'rvDep', 'rec'];
+// 누적 기록(rec): 심사코드로 받은 견적·심사 기록에 계약·인도 기록을 이어 붙임 — 고객이 받는 PDF에는 보이지 않게 봉인
+function recStamp(V, book) {
+  const r = (V.rec && typeof V.rec === 'object') ? V.rec : (V.rec = { ver: 1, id: {}, h: [] });
+  r.id = r.id || {}; r.h = Array.isArray(r.h) ? r.h : [];
+  const stage = (n, d) => { const i = r.h.findIndex(x => x[0] === n); if (i >= 0) r.h[i] = [n, d]; else r.h.push([n, d]); };
+  let no = ''; try { no = String(book.value('표지', 'F26') || '').trim(); } catch (e) {}
+  const es = window.ESIGN || {}, now = today();
+  if (MODE === 'receipt') {
+    r.d = { d: V.delivery || '', km: V.odo || '', plate: V.plate || '', vin: V.vin || '', reg: V.firstReg || '', sign: es.done && es.mode === 'receipt' ? '전자서명' : '대면 지류' };
+    if (V.plate) r.id.car = V.plate;
+    stage('인도', V.delivery || now);
+  } else {
+    if (no) r.id.c = no;
+    r.c = { no, d: V.writeDate || now, kind: TYPE === 'cf' ? 'Change Free' : isUsed() ? '중고' : '일반', sign: es.done && es.mode !== 'receipt' ? '전자서명' : '대면 지류', at: es.done ? (es.ts || '') : '', plan: V.delivery || '', bill: V.pay1Date || '' };
+    stage('계약', V.writeDate || now);
+  }
+  return r;
+}
 const rvStrip = V => { const o = { ...V }; RV_KEYS.forEach(k => delete o[k]); return o; };
 const rvKey = async () => crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', new TextEncoder().encode('TANDA-A1RENTAL-RV-INTERNAL-v1')), 'AES-GCM', false, ['encrypt', 'decrypt']);
 async function rvSeal(V) {
@@ -1983,7 +2001,7 @@ function importReview(o) {
   normSet(set);
   if (!set.staff) for (const k of ['staff', 'staffOrg', 'staffPhone']) VALS[TYPE][k] = '';   // 심사 SA 정보가 없으면 담당자 빈칸
   REVIEWED = { type: TYPE, vals: {}, docs: Array.isArray(o.docs) ? o.docs : [], at: o.at || '' };
-  Object.assign(VALS[TYPE], { rvNo: o.rn || '', rvValid: o.rv || '', rvCond: o.note || '', rvChk: {}, rvDepR: typeof o.dr === 'number' ? o.dr : '', rvDep: o.v && o.v.deposit != null ? o.v.deposit : '' });
+  Object.assign(VALS[TYPE], { rec: o.r && typeof o.r === 'object' ? JSON.parse(JSON.stringify(o.r)) : '', rvNo: o.rn || '', rvValid: o.rv || '', rvCond: o.note || '', rvChk: {}, rvDepR: typeof o.dr === 'number' ? o.dr : '', rvDep: o.v && o.v.deposit != null ? o.v.deposit : '' });
   if (o.rv && today() > o.rv) (o.warn = o.warn || []).push(`심사 보고서 유효기간 지남(${o.rn || ''} ~${o.rv}) — 재심사 필요`);
   DK.kind = TANDA_DOCS.KN[o.k] ? o.k : null; DK.g = !!o.g; DK.man.clear();
   for (const k of ['price', 'subsidyAmt', 'rent', 'rent1', 'rent2', 'rent3', 'deposit', 'prepay', 'term', 'km']) if (set[k] != null) { const n = Math.round(+String(set[k]).replace(/[^\d.]/g, '')); if (isFinite(n)) set[k] = n; else delete set[k]; }
@@ -2412,6 +2430,7 @@ $('btnPdf').onclick = async () => {
     }
     if (window.esAudit) await window.esAudit(pdf, book);
     const V = VALS[TYPE]; const clean = s => String(s || '').replace(/[\\/:*?"<>|]/g, '').trim();
+    try { recStamp(V, book); } catch (e) {}
     const rvSealed = await rvSeal(V);
     const name = `${TYPE === 'cf' ? 'CF' : isUsed() ? '에이원렌탈중고' : '에이원렌탈'}${MODE === 'receipt' ? '인수증' : '계약서'}_${clean(V.custName) || '고객'}_${clean(V.model)}_${(V.writeDate || today()).replace(/-/g, '').slice(2)}${window.ESIGN && ESIGN.done ? '_전자서명' : ''}.pdf`;
     try { pdf.setProperties({ title: name.replace(/\.pdf$/, ''), subject: 'TANDA 계약서 작성기', creator: 'A1렌탈 TANDA', keywords: 'TANDA1:' + b64u(JSON.stringify({ t: TYPE, v: rvStrip(VALS[TYPE]) })) + (rvSealed ? ' TANDA1R:' + rvSealed : '') }); } catch (e) {}
