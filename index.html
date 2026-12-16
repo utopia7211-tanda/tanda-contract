@@ -2062,6 +2062,7 @@ function importReview(o) {
   if (o.v.used) Object.assign(o.v, { carNew: '중고차', usedBuy: '반납형', product: 'Self', odo: o.v.usedKm });   // 중고 장기렌트 심사코드
   for (const [k, v] of Object.entries(o.v)) if (uiKeys(TYPE).has(k) && v !== null && v !== undefined && v !== '') set[k] = v;
   normSet(set);
+  delete set.invoice; VALS[TYPE].invAuto = true;   // 세금계산서는 사업자번호 기준으로 다시 정함 (개인사업자·법인 '발행', 개인 빈칸) — 예전 심사코드의 '미발행'도 바로잡음 (2026.12.16)
   {   // 연대보증인: 심사에서 보증인 없이 승인했으면(빈칸 · '없음' 등) 보증인 칸을 비우고 요구하지 않음 (2026.12.16)
     const GK = ['gName', 'gBirth', 'gLicense', 'gPhone', 'gRel', 'gAddr'];
     if (set.gName != null && notGName(set.gName)) GK.forEach(k => delete set[k]);
