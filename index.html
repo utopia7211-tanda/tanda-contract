@@ -2046,6 +2046,11 @@ function importReview(o) {
   if (o.v.used) Object.assign(o.v, { carNew: '중고차', usedBuy: '반납형', product: 'Self', odo: o.v.usedKm });   // 중고 장기렌트 심사코드
   for (const [k, v] of Object.entries(o.v)) if (uiKeys(TYPE).has(k) && v !== null && v !== undefined && v !== '') set[k] = v;
   normSet(set);
+  {   // 연대보증인: 심사에서 보증인 없이 승인했으면(빈칸 · '없음' 등) 보증인 칸을 비우고 요구하지 않음 (2026.12.16)
+    const GK = ['gName', 'gBirth', 'gLicense', 'gPhone', 'gRel', 'gAddr'];
+    if (set.gName != null && /^(없음|없슴|무|해당없음|해당|미입보|미해당|-|－|x|n\/?a)$/i.test(String(set.gName).trim())) GK.forEach(k => delete set[k]);
+    if (!filledV(set.gName)) { GK.forEach(k => { delete set[k]; VALS[TYPE][k] = ''; }); o.g = 0; }
+  }
   if (!set.staff) for (const k of ['staff', 'staffOrg', 'staffPhone']) VALS[TYPE][k] = '';   // 심사 SA 정보가 없으면 담당자 빈칸
   REVIEWED = { type: TYPE, vals: {}, docs: Array.isArray(o.docs) ? o.docs : [], at: o.at || '' };
   Object.assign(VALS[TYPE], { rec: o.r && typeof o.r === 'object' ? JSON.parse(JSON.stringify(o.r)) : '', rvNo: o.rn || '', rvValid: o.rv || '', rvCond: o.note || '', rvChk: {}, rvDepR: typeof o.dr === 'number' ? o.dr : '', rvDep: o.v && o.v.deposit != null ? o.v.deposit : '' });
