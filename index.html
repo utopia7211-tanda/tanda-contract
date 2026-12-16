@@ -756,7 +756,7 @@ const UI = {
   gen: [...COMMON_TOP.slice(0, 1).map(g => [g[0], [...g[1], ['carNew', '계약 구분', 'radio', { opts: ['신차', '중고차'], def: '신차' }]]]), ...COMMON_TOP.slice(1),
     ['중고차 정보 (계약 구분이 중고차일 때)', [['firstReg', '최초등록일', 'date'], ['usedKm', '계약 시 주행거리 (km)', 'num'],
       ['usedBuy', '만기 처리', 'radio', { opts: ['반납형'], def: '반납형' }]]],
-    ['렌트 계약 조건', [['term', '계약기간 (개월)', 'select', { opts: [12, 24, 36, 48, 60], def: 60 }], ['rent', '월 대여료 (VAT 포함, 원)', 'money'],
+    ['렌트 계약 조건', [['term', '계약기간 (개월)', 'select', { opts: [6, 12, 24, 36, 48, 60], def: 60 }], ['rent', '월 대여료 (VAT 포함, 원)', 'money'],
       ['delivery', '인도일', 'date'], ['expiry', '만료일 (자동)', 'date'], ['deposit', '보증금 (원)', 'money'], ['prepay', '선납금 (원)', 'money', { def: 0 }],
       ['depMode', '보증금 납부', 'radio', { opts: ['인도 전 완납', '2회 분납'], def: '인도 전 완납', full: 1 }], ['dep1', '1회차 금액 (분납 시 · 비우면 1/2)', 'money'],
       ['dep1When', '1회차 납부 기한 (분납 시)', 'radio', { opts: ['차량 인도 전까지', '날짜 지정'], def: '차량 인도 전까지' }], ['dep1Date', '1회차 납부일 (날짜 지정 시 예정일)', 'date'],
