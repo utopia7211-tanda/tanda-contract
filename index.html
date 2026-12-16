@@ -1005,8 +1005,8 @@ function buildForm() {
   }
   syncForm(); markLoaded(); for (const k of Object.keys(RULES)) checkField(k);
 }
-// 세금계산서: 사업자등록번호가 있으면(개인사업자·법인) '발행', 없으면 '미발행'이 기본 — 직접 고르면 그 값을 유지 (2026.12.16)
-function autoInvoice(V) { if (!V) return; if (!filledV(V.invoice) || V.invAuto) { V.invoice = filledV(V.bizNo) ? '발행' : '미발행'; V.invAuto = true; } }
+// 세금계산서: 사업자등록번호가 있으면(개인사업자·법인) '발행', 없으면(개인) 빈칸이 기본 — 직접 고르면 그 값을 유지 (2026.12.16)
+function autoInvoice(V) { if (!V) return; if (!filledV(V.invoice) || V.invAuto) { V.invoice = filledV(V.bizNo) ? '발행' : ''; V.invAuto = true; } }
 function syncForm() {
   cleanG(VALS[TYPE]); autoInvoice(VALS[TYPE]);   // '없음' 보증인 정리
   const V = VALS[TYPE];
