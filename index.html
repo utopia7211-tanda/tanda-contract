@@ -1005,8 +1005,10 @@ function buildForm() {
   }
   syncForm(); markLoaded(); for (const k of Object.keys(RULES)) checkField(k);
 }
+// 세금계산서: 사업자등록번호가 있으면(개인사업자·법인) '발행', 없으면 '미발행'이 기본 — 직접 고르면 그 값을 유지 (2026.12.16)
+function autoInvoice(V) { if (!V) return; if (!filledV(V.invoice) || V.invAuto) { V.invoice = filledV(V.bizNo) ? '발행' : '미발행'; V.invAuto = true; } }
 function syncForm() {
-  cleanG(VALS[TYPE]);   // '없음' 보증인 정리
+  cleanG(VALS[TYPE]); autoInvoice(VALS[TYPE]);   // '없음' 보증인 정리
   const V = VALS[TYPE];
   { const fe = document.querySelector('#form .f[data-k="empPromo"]'); if (fe) fe.style.display = V.empPromo === '적용' ? '' : 'none'; }
   { const fl = document.querySelector('#form .f[data-k="lowPromo"]'); if (fl) fl.style.display = V.carNew === '중고차' ? 'none' : ''; }   // 한정 특가 특약: 신차 계약이면 항상 보임(직접 '적용' 선택 가능) — 한정 특가 심사코드는 자동 '적용'   // 임직원 특별 상품 특약: 임직원 상품 코드로 '적용'된 계약에만 보임 (일반 고객은 숨김)
@@ -1024,6 +1026,8 @@ function autoLoc(V) { if (!V.locManual && V.maker) V.loc = APP_MAKERS.test(V.mak
 function setVal(k, v, noSync) {
   const V = VALS[TYPE]; V[k] = v; AUTOFILLED.delete(TYPE + ':' + k);
   if (k === 'loc') V.locManual = true;
+  if (k === 'invoice') V.invAuto = false;
+  if (k === 'bizNo' && V.invAuto !== false) noSync = false;   // 사업자번호를 넣거나 지우면 세금계산서 기본값도 바로 바뀜
   if (k === 'maker') { const before = V.loc; autoLoc(V); if (V.loc !== before) noSync = false; }
   if (['staff', 'staffOrg', 'staffPhone'].includes(k)) { try { const st = JSON.parse(localStorage.getItem(STORE) || '{}'); st[k] = v; localStorage.setItem(STORE, JSON.stringify(st)); } catch (e) {} }
   if (TYPE === 'gen' && (k === 'delivery' || k === 'term')) { V.expiry = calcExpiry(V.delivery, V.term); }
@@ -1763,6 +1767,7 @@ function carryOver(from, to) {
     if (!keep.has(k) || k === 'writeDate') continue;
     const v = A[k]; if (v === undefined || v === null || v === '' || v === D[k]) continue;
     B[k] = v; if (AUTOFILLED.has(from + ':' + k)) AUTOFILLED.add(to + ':' + k);
+    if (k === 'invoice') B.invAuto = A.invAuto;   // 세금계산서 자동 기본값 여부도 함께
   }
 }
 function setType(t) {
