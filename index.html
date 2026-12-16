@@ -1006,6 +1006,7 @@ function buildForm() {
   syncForm(); markLoaded(); for (const k of Object.keys(RULES)) checkField(k);
 }
 function syncForm() {
+  cleanG(VALS[TYPE]);   // '없음' 보증인 정리
   const V = VALS[TYPE];
   { const fe = document.querySelector('#form .f[data-k="empPromo"]'); if (fe) fe.style.display = V.empPromo === '적용' ? '' : 'none'; }
   { const fl = document.querySelector('#form .f[data-k="lowPromo"]'); if (fl) fl.style.display = V.carNew === '중고차' ? 'none' : ''; }   // 한정 특가 특약: 신차 계약이면 항상 보임(직접 '적용' 선택 가능) — 한정 특가 심사코드는 자동 '적용'   // 임직원 특별 상품 특약: 임직원 상품 코드로 '적용'된 계약에만 보임 (일반 고객은 숨김)
@@ -1971,11 +1972,19 @@ function loadContract(o, name) {
   syncSheetsDefault(); syncForm(); markLoaded(); scheduleRender();
   status('stAi', `계약서 PDF(${name})에 저장된 계약 정보를 그대로 불러왔습니다. 파란 테두리 = 계약서 값, 고치면 '계약서와 다름'으로 표시됩니다.`, 'ok');
 }
+// 연대보증인 칸 정리: 성명이 비었거나 '없음' 등이면 보증인 없는 계약 — 다른 보증인 칸도 비움 (2026.12.16)
+const NO_G = /^(없음|없슴|무|해당없음|해당|미입보|미해당|-|－|x|n\/?a)$/i;
+function cleanG(V) {
+  if (!V) return V; const nm = String(V.gName == null ? '' : V.gName).trim();
+  if (nm && NO_G.test(nm)) { ['gName', 'gBirth', 'gLicense', 'gPhone', 'gRel', 'gAddr'].forEach(k => { if (filledV(V[k])) V[k] = ''; }); if (typeof DK !== 'undefined') DK.g = false; }
+  return V;
+}
 function needKeys(V) {
+  cleanG(V);
   if (MODE === 'receipt') return ['writeDate', 'custName', 'model', 'delivery', 'plate', ...(TYPE === 'cf' ? ['cfTerm', 'rent1'] : ['term', 'rent']), 'deposit'];
   const k = [...NEED[TYPE], 'writeDate'];   // 계약 담당자는 비어 있어도 됨(표지에 손으로 기입)
   if (filledV(V.bizNo)) k.push('ceo');
-  if (['gName', 'gBirth', 'gLicense', 'gPhone', 'gRel', 'gAddr'].some(x => filledV(V[x]))) k.push('gName', 'gBirth', 'gPhone', 'gRel', 'gAddr', 'gResid');
+  if (filledV(V.gName)) k.push('gName', 'gBirth', 'gPhone', 'gRel', 'gAddr', 'gResid');   // 연대보증인 성명이 있을 때만 보증인 칸 필수
   if (['ec2Name', 'ec2Rel', 'ec2Phone'].some(x => filledV(V[x]))) k.push('ec2Name', 'ec2Rel', 'ec2Phone');
   if (V.subsidy === '적용') k.push('subsidyAmt');
   return k;
