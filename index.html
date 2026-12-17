@@ -2591,6 +2591,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
   const ESIGN_EXC = { 'R261217-7819': '2026-12-24' };
   window.paperOnlyWhy = () => { if (MODE !== 'contract') return ''; const V = VALS[TYPE] || {};
     if (String(V.gName || '').trim()) return '연대보증인이 있는 계약';
+    if (window.__noEs) return '전자계약 권한이 없는 영업사원';
     if (+V.rvEs === -1) return '심사에서 지류 계약으로 정한 계약';
     if (+V.rvEs === 1) return '';   // 심사에서 전자계약 허용 (법인 · 단체 · 보증금 10% 미만도 전자서명 가능, 연대보증인 계약은 지류)
     let k = ''; try { k = dkKind(); } catch (e) {}
@@ -2996,7 +2997,11 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     x.addEventListener('click', () => { clearSaved(); ME = null; badge(); lockInputs(); show(''); });
     b.append(s, x);
   }
-  function apply(p) { ME = p; badge(); syncForm(); try { scheduleRender(); } catch (e) {} }
+  function apply(p) { window.__noEs = Array.isArray(p.a) && p.a.indexOf('c_es') < 0; if (Array.isArray(p.a) && p.a.indexOf('c_ct') < 0) { ov.hidden = true; (function (t) { var o = document.getElementById('tPermBlk'); if (o) o.remove(); var d = document.createElement('div'); d.id = 'tPermBlk';
+      d.style.cssText = 'position:fixed;inset:0;z-index:10000;background:#eceef1;display:flex;align-items:center;justify-content:center;padding:16px';
+      d.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:380px;width:100%;padding:26px 22px;box-shadow:0 10px 40px rgba(0,0,0,.25);font-size:16px;color:#1a1a1a;line-height:1.6"><b style="font-size:20px">' + t + ' 권한이 없습니다</b><p style="margin:10px 0 16px;color:#555">본부(1899-5875)에 문의하세요.</p><button type="button" style="width:100%;padding:13px;border:0;border-radius:10px;background:#111;color:#fff;font-size:16px;font-weight:700;cursor:pointer">다른 사람으로 로그인</button></div>';
+      d.querySelector('button').onclick = function () { try { localStorage.removeItem('tanda_staff_v1'); sessionStorage.removeItem('tanda_staff_v1'); } catch (e) {} location.reload(); };
+      document.body.appendChild(d); })('계약서 작성'); return; } ME = p; badge(); syncForm(); try { scheduleRender(); } catch (e) {} }   // 접근권한 (2026.12.17)
   window.__sgCred = () => getSaved();   // PDF 저장 화면(GitHub)으로 로그인 상태 넘기기
   window.__sgLogin = async c => { if (!c || !c.n || !c.p) return false; const r = await lookup(c.n, c.p); if (r.err) return false; putSaved({ n: c.n, p: c.p }, MOBILE); ov.hidden = true; msg(''); apply(r.prof); return true; };
   function show(t) { ov.hidden = false; msg(t); setTimeout(() => { const n = document.getElementById('sgName'); if (n) n.focus(); }, 50); }
