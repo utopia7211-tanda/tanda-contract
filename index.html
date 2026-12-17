@@ -1926,7 +1926,7 @@ const genSerial = () => { const d = new Date(); return String(Math.floor((d.getH
 const b64u = str => btoa(String.fromCharCode(...new TextEncoder().encode(str)));
 const unb64u = b => new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0)));
 // 심사 보고서 번호·승인 조건·이행 확인은 고객이 받는 PDF에서 보이지 않게 암호화해 따로 저장 (작성기로 다시 열 때만 복원)
-const RV_KEYS = ['rvNo', 'rvValid', 'rvCond', 'rvChk', 'rvDepR', 'rvDep', 'rvEs', 'rec'];
+const RV_KEYS = ['rvNo', 'rvValid', 'rvCond', 'rvChk', 'rvDepR', 'rvDep', 'rvEs', 'rvOwn', 'rec'];
 // 누적 기록(rec): 심사코드로 받은 견적·심사 기록에 계약·인도 기록을 이어 붙임 — 고객이 받는 PDF에는 보이지 않게 봉인
 function recStamp(V, book) {
   const r = (V.rec && typeof V.rec === 'object') ? V.rec : (V.rec = { ver: 1, id: {}, h: [] });
@@ -2093,7 +2093,7 @@ function importReview(o) {
 }
 async function tryReviewCode(s) {
   s = s == null ? $('codeIn').value : s;
-  try { importReview(await openReviewCode(s)); }
+  try { const o = await openReviewCode(s); const why = window.__ownerWhy ? window.__ownerWhy(o) : ''; if (why) return status('stCode', why, 'err'); importReview(o); if (window.__ownSig) { VALS[TYPE].rvOwn = window.__ownSig(); syncForm(); } }   // 담당 영업사원만 (2026.12.18)
   catch (e) {
     const msg = { quote: '견적서의 심사코드입니다. 계약서 작성기에는 심사 담당이 심사 페이지의 [계약서] 버튼으로 보낸 계약용 심사코드(<<TANDA1C:…>>)를 붙여넣어야 합니다. 심사 담당에게 계약용 코드를 받으세요.', expired: '유효기간(7일)이 지난 심사코드입니다. 심사 담당자에게 새 코드를 받으세요. (저장해 둔 계약서 PDF는 기한 없이 열립니다)', old: '예전 형식(PIN) 심사코드입니다. 심사 담당자에게 새 코드를 받으세요.' }[e.message];
     status('stCode', msg || '심사코드를 읽지 못했습니다. 카톡의 심사코드 메시지를 길게 눌러 복사한 뒤 다시 붙여넣으세요.', 'err');
@@ -3003,6 +3003,26 @@ document.fonts && document.fonts.ready.then(scheduleRender);
       d.querySelector('button').onclick = function () { try { localStorage.removeItem('tanda_staff_v1'); sessionStorage.removeItem('tanda_staff_v1'); } catch (e) {} location.reload(); };
       document.body.appendChild(d); })('계약서 작성'); return; } ME = p; badge(); syncForm(); try { scheduleRender(); } catch (e) {} }   // 접근권한 (2026.12.17)
   window.__sgCred = () => getSaved();   // PDF 저장 화면(GitHub)으로 로그인 상태 넘기기
+  // 심사 담당 영업사원만 그 건의 계약서를 작성 (2026.12.18) — 심사코드의 담당자(이름 · 연락처)와 로그인한 사람을 비교
+  const dg = s => String(s || '').replace(/\D/g, ''), nmOf = s => String(s || '').trim().split(/\s+/)[0] || '';
+  const myPh = () => [dg(ME && ME.p), dg((getSaved() || {}).p)].filter(Boolean);
+  window.__ownSig = () => ME ? String(ME.n || '').replace(/\s/g, '') : '';
+  window.__ownerWhy = o => {
+    if (!ME) return '먼저 로그인한 뒤 심사코드를 붙여넣으세요.';
+    const v = (o && o.v) || {}, nm = nmOf(v.staff).replace(/\s/g, ''), ph = dg(v.staffPhone);
+    if (!nm) return '이 심사코드에는 담당 영업사원이 정해져 있지 않아 영업용 계약서 작성기에서 열 수 없습니다. 본부(1899-5875)에 담당자 지정을 요청하세요.';
+    const me = String(ME.n || '').replace(/\s/g, '');
+    if (nm === me && (!ph || myPh().includes(ph))) return '';
+    if (nm === me) return '담당 영업사원 이름은 같지만 심사에 적힌 연락처가 로그인한 번호와 다릅니다. 본부(1899-5875)에 심사의 담당자 연락처 확인을 요청하세요.';
+    return `이 심사건은 담당 영업사원(${nm.slice(0, 1)}${'*'.repeat(Math.max(1, nm.length - 2))}${nm.length > 2 ? nm.slice(-1) : ''})만 계약서를 작성할 수 있습니다. 담당자가 바뀌었으면 본부(1899-5875)에 심사코드 재발급을 요청하세요.`;
+  };
+  window.__ownOk = () => { const V = VALS[TYPE] || {}; if (V.rvHq === '1') return true; return !!(String(V.rvNo || '').trim() && ME && V.rvOwn && V.rvOwn === window.__ownSig()); };
+  document.addEventListener('click', e => {   // 심사코드 없이 직접 입력한 계약서는 저장 · 전송 · 서명 막기 (계약서 단계만, 인수증은 그대로)
+    const b = e.target.closest && e.target.closest('#btnPdf, #btnGh, #btnWCopy, #esLink, #esGo, #esGoGh'); if (!b || MODE !== 'contract' || window.__ownOk()) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const t = '영업용 계약서 작성기에서는 담당 영업사원이 본사 심사코드를 불러온 계약만 저장 · 전송 · 서명할 수 있습니다. 위 「심사코드」 칸에 본사에서 받은 심사코드를 붙여넣어 주세요.';
+    try { status('stCode', t, 'err'); status('stPdf', t, 'err'); } catch (x) {} try { $('codeIn').scrollIntoView({ block: 'center' }); } catch (x) {}
+  }, true);
   window.__sgLogin = async c => { if (!c || !c.n || !c.p) return false; const r = await lookup(c.n, c.p); if (r.err) return false; putSaved({ n: c.n, p: c.p }, MOBILE); ov.hidden = true; msg(''); apply(r.prof); return true; };
   function show(t) { ov.hidden = false; msg(t); setTimeout(() => { const n = document.getElementById('sgName'); if (n) n.focus(); }, 50); }
   const ERR = {
