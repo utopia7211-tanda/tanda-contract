@@ -3017,7 +3017,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     if (nm === me) return '담당 영업사원 이름은 같지만 심사에 적힌 연락처가 로그인한 번호와 다릅니다. 본부(1899-5875)에 심사의 담당자 연락처 확인을 요청하세요.';
     return `이 심사건은 담당 영업사원(${nm.slice(0, 1)}${'*'.repeat(Math.max(1, nm.length - 2))}${nm.length > 2 ? nm.slice(-1) : ''})만 계약서를 작성할 수 있습니다. 담당자가 바뀌었으면 본부(1899-5875)에 심사코드 재발급을 요청하세요.`;
   };
-  window.__ownOk = () => { const V = VALS[TYPE] || {}; if (V.rvHq === '1') return true; return !!(String(V.rvNo || '').trim() && ME && V.rvOwn && V.rvOwn === window.__ownSig()); };
+  window.__ownOk = () => { const V = VALS[TYPE] || {}, E = window.ESIGN; if (V.rvHq === '1') return true; if (E && (E.cust || E.on || E.done || E.remote)) return true; /* 고객 서명 링크 · 서명 진행 중에는 막지 않음 (고객은 로그인하지 않음) */ return !!(String(V.rvNo || '').trim() && ME && V.rvOwn && V.rvOwn === window.__ownSig()); };
   document.addEventListener('click', e => {   // 심사코드 없이 직접 입력한 계약서는 저장 · 전송 · 서명 막기 (계약서 단계만, 인수증은 그대로)
     const b = e.target.closest && e.target.closest('#btnPdf, #btnGh, #btnWCopy, #esLink, #esGo, #esGoGh'); if (!b || MODE !== 'contract' || window.__ownOk()) return;
     e.preventDefault(); e.stopImmediatePropagation();
