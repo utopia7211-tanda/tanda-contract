@@ -492,6 +492,7 @@ const LAYOUT = { gen: window.LAYOUT_gen, cf: window.LAYOUT_cf };
     for (const f of L.fields) if (f.page >= at) f.page += 1;
     for (const c of L.checkboxes) if (c.page >= at) c.page += 1;
     if (!L.sheets.includes(DRV_SHEET)) L.sheets.splice(L.sheets.indexOf('확인서') + 1, 0, DRV_SHEET);
+    [348, 442, 526, 610].forEach(y => L.checkboxes.push({ sheet: DRV_SHEET, page: at, caption: '확인함', rect: [1059, y, 1074, y + 15], box: [1059, y, 1074, y + 15], drv: 1 }));   // 확인 1~4 (전자서명에서 고객이 확인 · 2026.12.18)
   }
 })();
 // 인수증 모드 추가 서류: 계약사실확인원(세로) · 사고대응가이드(가로 9쪽) — 맨 뒤에 붙임(기존 칸 번호 영향 없음)
@@ -3184,7 +3185,7 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     P('p14', [['h', 445, 1084, 868, 0, { sig: [860, 1066, 1052, 1124], name: [445, 1066, 772, 1124] }]]),
     P('p16', [['c', 562, 997, 880, 39], ['g', 562, 1043, 880, 39]]),
     P('p18', [['c', 562, 806, 880, 39], ['g', 562, 852, 880, 39]]),
-    P('drv', [['c', null, 886, 878, 23]]),
+    P('drv', [['c', null, 886, 878, 23, { sig: [948, 864, 1128, 920] }]]),   // 서명(인) 오른쪽 칸 (2026.12.18)
     { 'cf_p21.webp': [['c', 334, 1334, 802, 21], ['g', 335, 1387, 802, 21]] },
     { 'used_notice.webp': [['c', null, 1219, 769, 87]] },
     { 'empf.webp': [['c', null, 1110, 807, 81]], 'lowf.webp': [['c', null, 1110, 807, 81]], 'emerg.webp': [['c', null, 1410, 807, 81]], 'emerg1.webp': [['c', null, 1253, 807, 81]],
@@ -3689,6 +3690,9 @@ return tinf_uncompress;
     if (ES.done && /_p20\.webp$/.test(pg.img || '')) {   // 별첨 확인일시
       const m = ES.ts.match(/(\d+)-(\d+)-(\d+) (\d+):(\d+)/); if (m) { ctx.save(); ctx.fillStyle = '#111'; ctx.font = `700 ${15 * T.S * k}px ${FONT}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
         [[m[1], 546], [+m[2], 611], [+m[3], 676], [+m[4], 742], [m[5], 808]].forEach(([t, x]) => ctx.fillText(String(t), T.X(x) * k, T.Y(1580) * k)); ctx.restore(); } }
+    if (ES.done && pg.sheet === DRV_SHEET) {   // 운전자격 확인서 날짜 (서명일)
+      const m = ES.ts.match(/(\d+)-(\d+)-(\d+)/); if (m) { ctx.save(); ctx.fillStyle = '#111'; ctx.font = `700 ${15 * T.S * k}px ${FONT}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        [[m[1], 1046], [+m[2], 1093], [+m[3], 1142]].forEach(([t, x]) => ctx.fillText(String(t), T.X(x) * k, T.Y(830) * k)); ctx.restore(); } }
     if (ES.done) {   // 쪽마다 전자서명 표시
       const dpi = pg.w / 8.27; ctx.save(); ctx.font = `400 ${6.5 / 72 * dpi * k}px ${FONT}`; ctx.fillStyle = '#7a7a7a'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
       ctx.fillText(`전자서명 ${ES.ts} · ${people().map(x => x[1]).join(', ')} · 확인번호 ${ES.hash.slice(0, 12)}`, 0.45 * dpi * k, (pg.h - 0.2 * dpi) * k); ctx.restore();
@@ -3698,14 +3702,14 @@ return tinf_uncompress;
   const _rp = renderPage; renderPage = async function (type, pi, canvas, k) { await _rp.apply(this, arguments); if (ES.on && type === TYPE) drawSigs(canvas, type, pi, k); };
 
   // ---------- 동의 체크 그룹 ----------
-  const CONSENT = /동의|미동의|비동의|동의하지|문자|전화|이메일|^예$|아니오|이상없음|손상 없음/;
+  const CONSENT = /동의|미동의|비동의|동의하지|문자|전화|이메일|^예$|아니오|이상없음|손상 없음|^확인함$/;
   function groups(pi, base) {
     const L = LAYOUT[TYPE], cs = [];
     L.checkboxes.forEach((c, i) => { if (c.page === pi && (c.box || c.rect) && CONSENT.test(c.caption || '') && !base.has(i)) cs.push({ i, c, b: c.box || squareFrom(c.rect, L.pages[pi]) }); });
     const gs = [];
     const CHAN = /^(문자·알림톡|전화|이메일)$/;
     for (const x of cs) { const ch = CHAN.test(x.c.caption || ''), g = gs.find(g => !!g.chan === ch && Math.abs(g.y - x.b[1]) < 9); if (g) g.m.push(x); else gs.push({ y: x.b[1], m: [x], chan: ch }); }
-    gs.forEach(g => { g.multi = !g.m.some(x => /동의|^예$|아니오/.test(x.c.caption)); g.insp = g.multi && g.m.length === 1 && /이상없음/.test(g.m[0].c.caption || ''); g.ok = g.insp ? (ES.checks.has(g.m[0].i) || !!String((ES.iss || {})[g.m[0].i] || '').trim()) : (g.multi || g.m.some(x => ES.checks.has(x.i))); g.no = g.m.some(x => ES.checks.has(x.i) && /미동의|비동의|하지 않음|아니오/.test(x.c.caption)); });
+    gs.forEach(g => { g.multi = !g.m.some(x => /동의|^예$|아니오|^확인함$/.test(x.c.caption)); g.insp = g.multi && g.m.length === 1 && /이상없음/.test(g.m[0].c.caption || ''); g.ok = g.insp ? (ES.checks.has(g.m[0].i) || !!String((ES.iss || {})[g.m[0].i] || '').trim()) : (g.multi || g.m.some(x => ES.checks.has(x.i))); g.no = g.m.some(x => ES.checks.has(x.i) && /미동의|비동의|하지 않음|아니오/.test(x.c.caption)); });
     return gs;
   }
 
@@ -3959,6 +3963,8 @@ return tinf_uncompress;
   const CAPS = /^(□\s*)?(동의|미동의|비동의|동의함|동의하지\s*않음|예|아니오|이상없음\s*확인|손상\s*없음|문자·알림톡|전화|이메일)$/;
   const ROLEW = /^(임차인|연대보증인|추가운전자|임차인\(계약자\)|계약자)$/;
   function itemText(g, book) {   // 동의 항목 글 (서류 원문 그대로 · 엑셀 칸 기준)
+    if (g.m[0].c.drv) { const DT = { 348: '임차인의 운전면허증 원본을 제출받아 사본을 저장하고(주민등록번호 뒷자리는 삭제된 형태), 운전면허증 상의 사진과 운전자 본인 얼굴을 대조 확인하였습니다.', 442: '위 운전면허증에 도로교통법 제93조에 따른 취소 · 정지 사항이 없음을 확인합니다.', 526: '도로교통법 제95조 제1항에 따른 운전면허증 반납의무 위반이 없음을 확인합니다.', 610: '임차인은 운전면허 취소 · 정지 등의 사유가 있음에도 운전면허증 반납의무를 위반하거나 운전면허증을 위 · 변조한 경우 발생하는 본 계약 및 민 · 형사상의 일체의 불이익을 감수합니다.' };
+      return { title: '임차인 운전자격 확인 (여객자동차 운수사업법 제34조의2)', text: DT[g.m[0].c.box[1]] || '' }; }
     const L = LAYOUT[TYPE], c0 = g.m[0].c, sh = L.pages[c0.page].sheet, r = (c0.anchor ? c0.anchor[2] : -2) + 1; if (r < 1) return null;
     const cols = 'ABCDEFGHIJKLMNOP'.split('');
     const rowTx = rr => cols.map(c => { let v = ''; try { v = book.value(sh, c + rr); } catch (e) {} return v == null ? '' : String(v).trim(); })
@@ -4099,7 +4105,7 @@ return tinf_uncompress;
         card.appendChild(d); }
       else { if (!cvs[g.pi]) cvs[g.pi] = await pageCanvas(g.pi, 1); const sn = snippet(g.pi, g, cvs); if (sn) card.appendChild(sn); }
       const row = document.createElement('div'); row.className = 'ob';
-      const lb = document.createElement('span'); lb.textContent = `${j + 1}. ${g.multi ? (/이상없음/.test(g.m[0].c.caption || '') ? '이상이 없으면 체크' : '해당되면 선택') : '동의 여부'}`; row.appendChild(lb);
+      const lb = document.createElement('span'); lb.textContent = `${j + 1}. ${g.multi ? (/이상없음/.test(g.m[0].c.caption || '') ? '이상이 없으면 체크' : '해당되면 선택') : (g.m[0].c.caption === '확인함' ? '확인' : '동의 여부')}`; row.appendChild(lb);
       const itx = it ? [it.title, it.only, it.text].filter(Boolean).join(' ') : '', fms = /FMS|단말기|운행통제/i.test(itx) || (LAYOUT[TYPE].pages[g.pi].sheet === '계약서' && /^\s*(\[[^\]]*\]\s*)?제\s*\d+\s*조/.test(itx));   // FMS 특약은 필수 · 미동의 버튼 없음
       if (g.insp) { ES.iss = ES.iss || {}; const i0 = g.m[0].i, okOn = ES.checks.has(i0), bad = Object.prototype.hasOwnProperty.call(ES.iss, i0);
         lb.textContent = `${j + 1}. 점검 결과`;
