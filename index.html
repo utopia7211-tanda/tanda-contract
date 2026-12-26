@@ -317,9 +317,18 @@ html:has(body.wiz),body.wiz{height:100%;overflow:hidden;background:#f4f4f2}
 #wzReg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}#wzReg .btn{font-size:13.5px}#wzReg .st{font-size:12.5px;color:#666}
 </style>
 <script src="staff.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="pdf.min.js"></script>
+<script>
+// 속도 개선 (2026.12.27): PDF 만들기·엑셀 읽기·PDF 읽기 도구는 처음에 받지 않고 쓸 때 받음
+window.needLib = (function () {
+  const S = { jspdf: ['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', 'jspdf'], xlsx: ['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', 'XLSX'], pdfjs: ['pdf.min.js', 'pdfjsLib'] }, P = {};
+  return function (k) {
+    const src = S[k][0], g = S[k][1]; if (window[g]) return Promise.resolve(window[g]);
+    if (!P[k]) P[k] = new Promise(res => { const s = document.createElement('script'); s.src = src; s.onload = () => res(window[g] || null); s.onerror = () => { P[k] = null; res(null); }; document.head.appendChild(s); });
+    return P[k];
+  };
+})();
+window.addEventListener('load', () => setTimeout(() => { window.needLib('jspdf'); }, 2500));   // 화면이 뜬 뒤 PDF 도구만 미리 받아 둠
+</script>
 <script src="layout_gen.js"></script><script src="fx_gen.js"></script>
 <script src="layout_cf.js"></script><script src="fx_cf.js"></script>
 <script>/*@DOCREQ*/
@@ -1839,7 +1848,7 @@ async function imgToBlob(src, maxW = 1600) {
   c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); return new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
 }
 async function pdfToBlobs(file, maxPages = 4) {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js';
+  await window.needLib('pdfjs'); pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js';
   const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise; const out = [];
   let text = '';
   for (let p = 1; p <= Math.min(doc.numPages, maxPages); p++) {
@@ -1852,7 +1861,7 @@ async function pdfToBlobs(file, maxPages = 4) {
   return { blobs: out, text };
 }
 async function sheetToText(file) {
-  const wb = XLSX.read(new Uint8Array(await file.arrayBuffer()), { type: 'array' });
+  await window.needLib('xlsx'); const wb = XLSX.read(new Uint8Array(await file.arrayBuffer()), { type: 'array' });
   return wb.SheetNames.map(n => `### ${n}\n` + XLSX.utils.sheet_to_csv(wb.Sheets[n], { blankrows: false })).join('\n').replace(/,{3,}/g, ',,').slice(0, 15000);
 }
 const AI_KEYS = {
@@ -1960,7 +1969,7 @@ async function rvOpen(s) {
 }
 async function readContractPdf(file) {
   try {
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js';
+    await window.needLib('pdfjs'); pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js';
     const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
     const md = await doc.getMetadata(); const kw = (md && md.info && md.info.Keywords) || '';
     const m = String(kw).match(/TANDA1:([A-Za-z0-9+/=]+)/); if (!m) return null;
@@ -2280,7 +2289,7 @@ async function attAdd(f) {
   try {
     if (f.type.startsWith('image/')) { ATT.push(mk(0, await fileCanvas(f), null, '')); return; }
     if (!(/\.pdf$/i.test(f.name) || f.type === 'application/pdf')) return;
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js';
+    await window.needLib('pdfjs'); pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js';
     const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
     for (let p = 1; p <= Math.min(doc.numPages, 12); p++) {
       const page = await doc.getPage(p); const vp0 = page.getViewport({ scale: 1 }); const vp = page.getViewport({ scale: Math.min(2.2, 1800 / vp0.width) });
@@ -2462,7 +2471,7 @@ function blockIfMissing() {
 }
 $('btnPdf').onclick = async () => {
   if (blockIfMissing()) return;
-  if (!window.jspdf) return status('stPdf', 'PDF 도구를 불러오지 못했습니다. 새로고침하세요.', 'err');
+  if (!(await window.needLib('jspdf'))) return status('stPdf', 'PDF 도구를 불러오지 못했습니다. 새로고침하세요.', 'err');
   const btn = $('btnPdf'); btn.disabled = true;
   try {
     const L = LAYOUT[TYPE], sel = SHEET_SEL[TYPE]; const { book, checks } = current();
@@ -2483,7 +2492,7 @@ $('btnPdf').onclick = async () => {
     }
     await document.fonts.ready;
     const land = pi => L.pages[pi].w > L.pages[pi].h;
-    const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: land(pages[0]) ? 'landscape' : 'portrait', compress: true });
+    const pdf = new (await window.needLib('jspdf')).jsPDF({ unit: 'mm', format: 'a4', orientation: land(pages[0]) ? 'landscape' : 'portrait', compress: true });
     const c = document.createElement('canvas');
     for (let n = 0; n < pages.length; n++) {
       status('stPdf', `PDF 만드는 중… ${n + 1}/${pages.length}`);
@@ -2516,12 +2525,12 @@ $('btnReset').onclick = () => { VALS[TYPE] = defaults(TYPE); if (MODE === 'contr
 
 $('mClose').onclick = () => $('modal').classList.remove('show');
 async function saveGuide(prev) {
-  if (!window.jspdf) return status('stPdf', 'PDF 도구를 불러오지 못했습니다. 새로고침하세요.', 'err');
+  if (!(await window.needLib('jspdf'))) return status('stPdf', 'PDF 도구를 불러오지 못했습니다. 새로고침하세요.', 'err');
   const btn = $('btnGuide'); btn.disabled = true; const pre = prev ? prev + ' ' : '';
   try {
     await document.fonts.ready;
     const L = LAYOUT[TYPE], { book } = current(), pages = L.pages.map((p, i) => i).filter(i => L.pages[i].sheet === GUIDE_SHEET);
-    const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'landscape', compress: true }), c = document.createElement('canvas');
+    const pdf = new (await window.needLib('jspdf')).jsPDF({ unit: 'mm', format: 'a4', orientation: 'landscape', compress: true }), c = document.createElement('canvas');
     for (let n = 0; n < pages.length; n++) { status('stPdf', `${pre}사고대응가이드 만드는 중… ${n + 1}/${pages.length}`); await renderPage(TYPE, pages[n], c, 1, book, new Set()); if (n) pdf.addPage('a4', 'landscape'); pdf.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 297, 210, undefined, 'FAST'); }
     const V = VALS[TYPE], clean = s => String(s || '').replace(/[\\/:*?"<>|]/g, '').trim();
     const name = `에이원렌탈_사고대응가이드_${clean(V.custName) || '고객'}${filledV(V.plate) ? '_' + clean(V.plate) : ''}.pdf`;
@@ -4568,7 +4577,7 @@ return tinf_uncompress;
   }
   async function esAddPdf(paper) {
     try {
-      const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true }), { book, checks } = current(), c = document.createElement('canvas');
+      const pdf = new (await window.needLib('jspdf')).jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true }), { book, checks } = current(), c = document.createElement('canvas');
       await renderPage(TYPE, addIdx(), c, 2, book, checks);
       pdf.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297, undefined, 'FAST'); if (!paper) await window.esAudit(pdf, book);
       const v = V(), clean = x => String(x || '').replace(/[\\/:*?"<>|]/g, '').trim();
@@ -4639,7 +4648,7 @@ return tinf_uncompress;
   }
   async function esExtPdf(paper) {
     try {
-      const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true }), { book, checks } = current(), c = document.createElement('canvas');
+      const pdf = new (await window.needLib('jspdf')).jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true }), { book, checks } = current(), c = document.createElement('canvas');
       await renderPage(TYPE, extIdx(), c, 2, book, checks);
       pdf.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297, undefined, 'FAST'); if (!paper) await window.esAudit(pdf, book);
       const v = V(), clean = x => String(x || '').replace(/[\\/:*?"<>|\s]/g, '').trim();
