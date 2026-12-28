@@ -479,7 +479,7 @@ var TANDA_DOCS = (function () {
     <div id="dkList"></div><div class="dkSum" id="dkSum"></div>
   </div></section>
   <p class="contact">문의 : <b>A1렌탈 김정배 본부장</b> 010-6220-8304</p>
-  <div class="sticky"><button class="btn ghost" id="btnReset">새 계약</button><button class="btn" id="btnPdf">PDF 저장</button></div>
+  <div class="sticky"><button class="btn ghost" id="btnReset" title="입력한 내용을 비우고 새 계약서를 씁니다">다른 계약</button><button class="btn" id="btnPdf">PDF 저장</button></div>
   <div class="status" id="stPdf" style="margin:0 14px"></div>
 </aside>
 <main><div class="pages" id="pages"></div></main>
@@ -4778,6 +4778,11 @@ return tinf_uncompress;
   ].join('');
   paintBox(); setInterval(() => { if (ov.hidden && !ES.cust) paintBox(); }, 4000);
 }
+
+// 다른 계약 (2026.12.28): 실수로 누르지 않게 두 번 눌러야 비움
+(function () { const b = document.getElementById('btnReset'); if (!b || b.__arm2) return; b.__arm2 = 1; const run = b.onclick; let t = null;
+  b.onclick = function (ev) { if (b.dataset.arm !== '1') { b.dataset.arm = '1'; b.textContent = '한 번 더 누르면 비웁니다'; clearTimeout(t); t = setTimeout(() => { b.dataset.arm = ''; b.textContent = '다른 계약'; }, 3000); return; }
+    b.dataset.arm = ''; clearTimeout(t); b.textContent = '다른 계약'; return run && run.call(this, ev); }; })();
 </script>
 </body>
 </html>
