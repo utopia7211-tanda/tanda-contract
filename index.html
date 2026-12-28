@@ -502,6 +502,10 @@ const LAYOUT = { gen: window.LAYOUT_gen, cf: window.LAYOUT_cf };
     for (const c of L.checkboxes) if (c.page >= at) c.page += 1;
     if (!L.sheets.includes(DRV_SHEET)) L.sheets.splice(L.sheets.indexOf('확인서') + 1, 0, DRV_SHEET);
     [348, 442, 526, 610].forEach(y => L.checkboxes.push({ sheet: DRV_SHEET, page: at, caption: '확인함', rect: [1059, y, 1074, y + 15], box: [1059, y, 1074, y + 15], drv: 1 }));   // 확인 1~4 (전자서명에서 고객이 확인 · 2026.12.18)
+    {   // 효성CMS 자동결제 신청서: 개인정보 수집·이용 / 제3자 제공 동의 (전자서명 동의 체크 · 2026.12.28)
+      const cp = L.pages.findIndex(p => p.sheet === '자동결제신청');
+      if (cp >= 0) [[984, 1], [1223, 2]].forEach(([y, n]) => { L.checkboxes.push({ sheet: '자동결제신청', page: cp, caption: '동의함', rect: [941, y, 954, y + 13], box: [941, y, 954, y + 13], cms: n }); L.checkboxes.push({ sheet: '자동결제신청', page: cp, caption: '동의하지 않음', rect: [1035, y, 1047, y + 13], box: [1035, y, 1047, y + 13], cms: n }); });
+    }
   }
 })();
 // 인수증 모드 추가 서류: 계약사실확인원(세로) · 사고대응가이드(가로 9쪽) — 맨 뒤에 붙임(기존 칸 번호 영향 없음)
@@ -520,6 +524,8 @@ const XBOX = {"lowf.webp":{"no":[947,220,1177,244],"custName":[229,347,619,395],
       L.pages.splice(at, 0, { img: 'emerg1.webp', w: 1241, h: 1754, sheet: EMG_SHEET, scale: 1, extra: 'emerg' });
       for (const f of L.fields) if (f.page >= at) f.page += 1;
       for (const c of L.checkboxes) if (c.page >= at) c.page += 1;
+      [671, 722, 773, 824, 875, 926].forEach((y, n) => L.checkboxes.push({ sheet: EMG_SHEET, page: at, caption: '확인함', rect: [1130, y, 1141, y + 11], box: [1130, y, 1141, y + 11], emg: n + 1 }));   // 확인 1~6 (전자서명 · 2026.12.28)
+      L.checkboxes.push({ sheet: EMG_SHEET, page: at, caption: '동의함', rect: [976, 977, 989, 990], box: [976, 977, 989, 990], emg: 7 }, { sheet: EMG_SHEET, page: at, caption: '동의하지 않음', rect: [1068, 977, 1081, 990], box: [1068, 977, 1081, 990], emg: 7 });
       L.sheets.splice(L.sheets.indexOf('개인정보동의') + 1, 0, EMG_SHEET);
     }
     {   // 고객 안내문(서명 방법 · 서명·날인할 곳 · 제출서류) — 표지 바로 다음 쪽, 계약서 묶음에 기본 포함 (2026.12.03)
@@ -1648,6 +1654,7 @@ async function renderPage(type, pi, canvas, k, book, checks) {
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
   if (pg.extra) { if (im) ctx.drawImage(im, 0, 0, canvas.width, canvas.height); await drawExtraPage(ctx, type, pg, k, book);
+    if (checks) L.checkboxes.forEach((c, i) => { if (c.page === pi && c.box && checks.has(i)) drawCheck(ctx, c.box, k); });   // 추가 서류(비상연락처 등)의 체크
     const pn = type === TYPE ? pageNo(pi) : null;   // 쪽 번호 (noNum이 아닌 추가 쪽: 중고차량 상태 확인서)
     if (pn) { const dpi = pg.w / 8.27; ctx.font = `400 ${8 / 72 * dpi * k}px ${FONT}`; ctx.fillStyle = '#808080'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
       ctx.fillText(pn, canvas.width / 2, (pg.h - 0.2 * dpi) * k); ctx.textAlign = 'left'; }
@@ -3902,7 +3909,7 @@ return tinf_uncompress;
     return window.spItems(v, TYPE);
   }
   const ITEM_ST = ['cons', 'spc', 'used', 'guar', 'exchk', 'adchk'];   // 항목마다 직접 동의 · 확인을 고르는 단계 — 따로 「확인했습니다」 체크 없음
-  const CONS_SHEETS = { '계약서': '계약서 동의 항목', '확인서': '계약 주요 내용 확인', '신용정보동의': '개인(신용)정보 동의', '개인정보동의': '개인(신용)정보 동의', '인수증': '차량 인수 확인' };
+  const CONS_SHEETS = { '계약서': '계약서 동의 항목', '확인서': '계약 주요 내용 확인', '신용정보동의': '개인(신용)정보 동의', '개인정보동의': '개인(신용)정보 동의', '인수증': '차량 인수 확인', '자동결제신청': '효성CMS 자동결제 동의', [DRV_SHEET]: '운전자격 확인', [EMG_SHEET]: '비상연락처 동의' };
   const DOCDESC = { [GUAR_SHEET]: '연대보증인이 종이에 직접 서명하는 서류입니다(전자서명 불가). 임차인은 내용만 확인하면 됩니다.', [DRV_SHEET]: '임차인이 차량을 운전할 자격(운전면허 등)을 갖췄음을 확인하는 서류입니다.', '발주서': '회사가 고객님의 차량을 구매(발주)할 때 쓰는 매매계약서입니다. 차량 · 옵션 · 가격을 확인해 주세요.',
     '원상회복': '차량을 반납할 때 차량 상태에 따라 원상회복 비용과 감가를 정산하는 기준입니다.', '친환경특약': '전기 · 수소차 보조금과 관련된 특약입니다.', '자동결제신청': '매월 대여료를 효성CMS로 자동출금하기 위한 신청서입니다. 은행 · 계좌번호 · 예금주를 확인해 주세요.',
     '결제약관': '자동결제(출금이체) 이용 약관입니다.', [EMG_SHEET]: '연락이 닿지 않을 때 연락할 비상연락처를 등록하고 동의하는 서류입니다.', [EMPF_SHEET]: '임직원 특별 상품 조건(12개월 의무 사용 등)에 대한 특약입니다.', [LOWF_SHEET]: '한정 특가 상품 조건(24개월 의무 사용 후 위약금 없이 자유 반납 등)에 대한 특약입니다.',
@@ -3968,7 +3975,7 @@ return tinf_uncompress;
   const isOpt = (g, book) => { if (g.multi) return true; const it = itemText(g, book); return !!(it && /선택/.test([it.title, it.only, it.text].filter(Boolean).join(' ').slice(0, 80))); };
   const rowOf = g => { const c = g.m[0].c; return c.anchor ? c.anchor[2] : -1; };
   const chanPair = (g, gs) => gs.find(h => !h.chan && h.pi === g.pi && rowOf(h) === rowOf(g) - 1);
-  const POS = x => !/미동의|비동의|하지 않음|아니오/.test(x.c.caption || '') && /동의|^예$|이상없음|손상 없음/.test(x.c.caption || '');
+  const POS = x => !/미동의|비동의|하지 않음|아니오/.test(x.c.caption || '') && /동의|^예$|이상없음|손상 없음|^확인함$/.test(x.c.caption || '');
   function chanMiss(st) { const gs = stepGroups(st); return gs.some(g => g.chan && (p => p && p.m.some(x => POS(x) && ES.checks.has(x.i)))(chanPair(g, gs)) && !g.m.some(x => ES.checks.has(x.i))); }
   function reqNo(st) { const book = current().book; for (const g of stepGroups(st)) if (g.no && !isOpt(g, book)) { const it = itemText(g, book); return ((it && (it.title || it.only || it.text)) || '동의 항목').split('\n')[0].slice(0, 40); } return ''; }
   const isFmsG = g => { try { const it = itemText(g, current().book), t = it ? [it.title, it.only, it.text].filter(Boolean).join(' ') : ''; return /^\s*(\[[^\]]*\]\s*)?제\s*\d+\s*조/.test(t) || (/FMS|단말기|운행통제/i.test(t) && !/블랙박스/.test(t.slice(0, 40))); } catch (e) { return false; } };
@@ -3998,6 +4005,11 @@ return tinf_uncompress;
   function itemText(g, book) {   // 동의 항목 글 (서류 원문 그대로 · 엑셀 칸 기준)
     if (g.m[0].c.drv) { const DT = { 348: '임차인의 운전면허증 원본을 제출받아 사본을 저장하고(주민등록번호 뒷자리는 삭제된 형태), 운전면허증 상의 사진과 운전자 본인 얼굴을 대조 확인하였습니다.', 442: '위 운전면허증에 도로교통법 제93조에 따른 취소 · 정지 사항이 없음을 확인합니다.', 526: '도로교통법 제95조 제1항에 따른 운전면허증 반납의무 위반이 없음을 확인합니다.', 610: '임차인은 운전면허 취소 · 정지 등의 사유가 있음에도 운전면허증 반납의무를 위반하거나 운전면허증을 위 · 변조한 경우 발생하는 본 계약 및 민 · 형사상의 일체의 불이익을 감수합니다.' };
       return { title: '임차인 운전자격 확인 (여객자동차 운수사업법 제34조의2)', text: DT[g.m[0].c.box[1]] || '' }; }
+    if (g.m[0].c.cms) return g.m[0].c.cms === 1
+      ? { title: '[필수] 개인정보 수집 및 이용 동의 (효성CMS 자동결제)', text: '수집 및 이용 목적: 효성CMS 자동결제를 통한 요금 수납\n수집 항목: 성명, 생년월일, 연락처, 은행명, 예금주명, 계좌번호, 예금주 휴대전화번호\n보유 및 이용 기간: 수집 · 이용 동의일부터 자동결제 종료일(해지일)까지\n동의를 거부할 수 있습니다. 단, 거부 시 자동결제 신청이 처리되지 않습니다.' }
+      : { title: '[필수] 개인정보 제3자 제공 동의 (효성CMS 자동결제)', text: '제공받는 자: 효성에프엠에스㈜, 금융기관(신청 가능 은행), 통신사(SKT, KT, LGU+, LG헬로비전) 등\n이용 목적: 자동결제서비스 제공 및 자동결제 동의 사실 통지\n제공 항목: 성명, 생년월일, 연락처, 은행명, 예금주명, 계좌번호, 예금주 휴대전화번호\n보유 및 이용 기간: 동의일부터 자동결제 종료일(해지일)까지. 단, 관계 법령에 의거 일정 기간 동안 보관\n동의를 거부할 수 있습니다. 단, 거부 시 자동결제 신청이 처리되지 않습니다.' };
+    if (g.m[0].c.emg) { const ET = ['수집 · 이용 목적: 임차인과 연락이 되지 않을 때 임차인의 소재 확인 및 차량 위치 · 반납에 관한 연락', '수집 항목: 비상연락인의 성명, 임차인과의 관계, 휴대폰번호', '보유 · 이용 기간: 계약 종료(차량 반납 및 정산 완료) 후 지체 없이 파기. 다만 관계 법령에서 보존을 정한 경우 그 기간', '임대인은 비상연락인에게 임차인의 대여료 연체 등 채무 사실을 알리거나 대신 변제를 요구하지 않습니다.', '임차인은 비상연락인에게 연락처를 제공한 사실과 위 목적을 미리 알렸음을 확인합니다.', '임차인은 위 동의를 거부할 수 있습니다. 다만 비상연락처는 장기 차량 대여 계약의 관리에 필요한 정보로, 제공하지 않으면 계약 체결이 제한될 수 있습니다.'];
+      const n = g.m[0].c.emg; return n === 7 ? { title: '비상연락처 수집 · 이용 동의', text: '위 비상연락처 수집 · 이용에 동의합니다.' } : { title: `비상연락처 확인 ${n}`, text: ET[n - 1] }; }
     const L = LAYOUT[TYPE], c0 = g.m[0].c, sh = L.pages[c0.page].sheet, r = (c0.anchor ? c0.anchor[2] : -2) + 1; if (r < 1) return null;
     const cols = 'ABCDEFGHIJKLMNOP'.split('');
     const rowTx = rr => cols.map(c => { let v = ''; try { v = book.value(sh, c + rr); } catch (e) {} return v == null ? '' : String(v).trim(); })
