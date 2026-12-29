@@ -3262,9 +3262,11 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     const salt = crypto.getRandomValues(new Uint8Array(12)), iv = crypto.getRandomValues(new Uint8Array(12));
     const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await pinKey(pin, salt), b64uDec(code)));
     const all = new Uint8Array(24 + ct.length); all.set(salt, 0); all.set(iv, 12); all.set(ct, 24);
-    return (b6 ? PIN_MARK2 : PIN_MARK) + b64uEnc(all);
+    const body = b64uEnc(all); return (b6 ? PIN_MARK2 : PIN_MARK) + body + '*' + pinCk(body);   // 끝 '*확인값': 링크가 잘렸는지 알 수 있게 (2026.12.29)
   }
+  function pinCk(t) { let h = 7; t = String(t || ''); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 2176782336; return h.toString(36).padStart(6, '0'); }
   async function pinUnwrap(s, pin) {
+    s = String(s).split('*')[0];
     const all = b64uDec(String(s).slice(1));
     const pt = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.slice(12, 24) }, await pinKey(pin, all.slice(0, 12)), all.slice(24)));
     return b64uEnc(pt);
@@ -4489,6 +4491,7 @@ return tinf_uncompress;
     const cName = v.custName || '고객', cPh = String(v.phone || '');
     lb.innerHTML = `<b style="font-size:15px">고객에게 보낸 서명 링크</b>
       <div style="background:#f4f4f4;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:15px">받는 사람 <b>${esc2(cName)}</b> 고객님 · <b>${esc2(cPh || '연락처 없음')}</b></div>
+      ${pinOf(v.phone) ? `<div style="font-size:14px;margin:4px 0">고객이 링크를 열 때 넣는 번호: ${birth6(v.custBirth) ? `생년월일 <b>${esc2(birth6(v.custBirth))}</b> + ` : ''}휴대폰 뒷자리 <b>${esc2(pinOf(v.phone))}</b> — 고객 실제 생년월일 · 휴대폰과 다르면 위 고객 정보를 고친 뒤 링크를 다시 보내세요.</div>` : ''}
       <details style="margin-top:6px"><summary style="font-size:13px;color:#555">보낼 메시지 보기</summary><textarea id="esLinkTx" readonly style="width:100%;height:96px;margin:6px 0;font-size:12px;box-sizing:border-box">${esc2(msg)}</textarea></details>
       <div id="esLinkSt" style="margin-top:6px;color:#555">링크 메시지를 복사했습니다. 고객 대화방에 붙여넣어 보내 주세요. 다시 복사하려면 [고객 휴대폰으로 링크 보내기]를 한 번 더 누르세요. 계약 내용을 바꾸면 그 버튼으로 새 링크를 보내세요.</div>`;
     const tx = $('esLinkTx');
@@ -4522,7 +4525,7 @@ return tinf_uncompress;
     ov.hidden = false; document.body.style.overflow = 'hidden';
     const r = ES.remote || {};
     if (IS_PC) return scrSavedPC(r);
-    ov.innerHTML = `<div class="in"><h2>서명을 마쳤습니다</h2><p>서명된 계약서 PDF를 만들고 있습니다. 잠시 기다려 주세요…</p><div id="esSv"></div>
+    ov.innerHTML = `<div class="in"><h2>서명을 마쳤습니다</h2>${/KAKAOTALK/i.test(navigator.userAgent) ? '<p style="background:#fff4e5;border-radius:8px;padding:10px 12px;font-size:16px"><b>카카오톡 안에서는 PDF가 저장되지 않을 수 있습니다.</b><br>화면 오른쪽 위(또는 아래)의 <b>점 세 개 메뉴에서 「다른 브라우저로 열기」</b>를 누른 뒤, 열린 화면에서 서명을 한 번 더 진행해 주세요.</p>' : ''}<p>서명된 계약서 PDF를 만들고 있습니다. 잠시 기다려 주세요…</p><div id="esSv"></div>
       ${kv([['담당 영업사원', r.staff], ['연락처', r.phone]])}${ADDK() || EXTK() ? '' : `<p style="font-size:13.5px;color:#555">본인서명사실확인서(주민센터 발급) 원본은 서명일부터 ${CERT_DAYS}일 이내에 담당 영업사원에게 제출해 주세요.</p>`}<div class="tip" id="esTip"></div></div>`
       + bar(`<button type="button" class="btn ghost" id="esResave">PDF 다시 저장</button><button type="button" class="btn" id="esSendP" disabled>담당자에게 PDF 보내기</button>`);
     $('esResave').onclick = () => { window.__lastPdf = null; EXTK() ? esExtPdf() : ADDK() ? esAddPdf() : $('btnPdf').click(); wait(); };
@@ -4709,6 +4712,10 @@ return tinf_uncompress;
   }
   ES.cust = !OFF && /^#e=/.test(location.hash);
   if (ES.cust) {   // 고객 휴대폰: 링크로 열림 · 영업사원 로그인 없이 서명 화면만 (2026.12.25부터 휴대폰 뒷자리 4자리 본인 확인)
+    if (/KAKAOTALK/i.test(navigator.userAgent) && !/[?&]kx=1/.test(location.search)) {   // 카톡 안 브라우저는 PDF 저장이 막힘 → 휴대폰 기본 브라우저로 다시 열기 (2026.12.29)
+      const u = location.origin + location.pathname + (location.search ? location.search + '&' : '?') + 'kx=1' + location.hash;
+      try { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(u); } catch (e) {}
+    }
     const hraw = decodeURIComponent(location.hash.slice(3)).replace(/\s/g, ''); let raw = linkNorm(hraw); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     document.documentElement.classList.add('es-cust'); css.textContent += '.es-cust #sgOv{display:none!important}';
     ov.hidden = false; document.body.style.overflow = 'hidden'; ov.innerHTML = '<div class="in"><h2>계약서를 불러오는 중…</h2></div>';
@@ -4723,13 +4730,14 @@ return tinf_uncompress;
             '<p id="pinM" role="alert" style="color:#d93025;min-height:22px"></p></form>' +
             '<p style="font-size:13px">휴대폰 번호가 바뀌었거나 확인이 안 되면 담당 영업사원에게 링크를 다시 요청해 주세요.</p></div>';
           const inp = $('pinI'), inb = $('pinB'); setTimeout(() => { try { (inb || inp).focus(); } catch (e) {} }, 50);
+          { const pc = hraw.slice(1).split('*'); if (pc.length === 2 && pinCk(pc[0]) !== pc[1]) $('pinM').textContent = '링크가 끝까지 열리지 않았습니다. 받은 메시지에서 [전체보기]를 누른 뒤 링크를 다시 눌러 주세요. 그래도 안 되면 담당 영업사원에게 링크를 다시 요청해 주세요.'; }   // 잘린 링크 알림 (2026.12.29)
           if (inb) inb.oninput = () => { if (String(inb.value).replace(/\D/g, '').length === 6) inp.focus(); };
           $('pinF').onsubmit = async ev => { ev.preventDefault(); const p4 = String(inp.value || '').replace(/\D/g, ''), b6 = inb ? String(inb.value || '').replace(/\D/g, '') : '';
             if (inb && b6.length !== 6) { $('pinM').textContent = '생년월일 숫자 6자리를 입력해 주세요.'; inb.focus(); return; }
             if (p4.length !== 4) { $('pinM').textContent = '휴대폰 번호 뒷자리 숫자 4자리를 입력해 주세요.'; inp.focus(); return; }
             $('pinM').textContent = '확인 중…';
             try { const r = await pinUnwrap(hraw.slice(0), inb ? b6 + '|' + p4 : p4); ov.innerHTML = '<div class="in"><h2>계약서를 불러오는 중…</h2></div>'; done(linkNorm(r)); }
-            catch (e) { $('pinM').textContent = '입력한 번호가 맞지 않습니다. 다시 확인해 주세요.'; inp.value = ''; (inb || inp).focus(); } };
+            catch (e) { const pc = hraw.slice(1).split('*'); $('pinM').textContent = pc.length === 2 && pinCk(pc[0]) !== pc[1] ? '링크가 끝까지 열리지 않았습니다. 받은 메시지에서 [전체보기]를 누른 뒤 링크를 다시 눌러 주세요.' : '입력한 번호가 맞지 않습니다. 다시 확인해 주세요. 생년월일은 6자리(예: 850312), 휴대폰은 이 링크를 받은 번호의 끝 4자리입니다.'; inp.value = ''; (inb || inp).focus(); } };
         });
       }
       for (let i = 0; i < 100 && !window.__tryW; i++) await new Promise(r => setTimeout(r, 100));
