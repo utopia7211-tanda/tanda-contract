@@ -3262,8 +3262,10 @@ document.fonts && document.fonts.ready.then(scheduleRender);
     const salt = crypto.getRandomValues(new Uint8Array(12)), iv = crypto.getRandomValues(new Uint8Array(12));
     const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await pinKey(pin, salt), b64uDec(code)));
     const all = new Uint8Array(24 + ct.length); all.set(salt, 0); all.set(iv, 12); all.set(ct, 24);
-    const body = b64uEnc(all); return (b6 ? PIN_MARK2 : PIN_MARK) + body + '*' + pinCk(body);   // 끝 '*확인값': 링크가 잘렸는지 알 수 있게 (2026.12.29)
+    const body = b64uEnc(all), h2 = p4.slice(-2); return (b6 ? PIN_MARK2 : PIN_MARK) + body + '*' + pinCk(body + h2) + '*' + h2;   // 끝 '*확인값*끝2자리': 잘림 확인 + 번호 힌트 (2026.12.30)   // 끝 '*확인값': 링크가 잘렸는지 알 수 있게 (2026.12.29)
   }
+  const ckBad = pc => pc.length === 3 ? pinCk(pc[0] + pc[2]) !== pc[1] : pc.length === 2 && pinCk(pc[0]) !== pc[1];
+  const pinHint = h => { const pc = String(h || '').slice(1).split('*'); return pc.length === 3 && !ckBad(pc) && /^\d{2}$/.test(pc[2]) ? ' 이 링크는 끝자리가 ' + pc[2] + '인 휴대폰 번호(010-****-**' + pc[2] + ')로 잠겨 있습니다. 번호가 다르면 담당 영업사원에게 알려 주세요.' : ''; };
   function pinCk(t) { let h = 7; t = String(t || ''); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 2176782336; return h.toString(36).padStart(6, '0'); }
   async function pinUnwrap(s, pin) {
     s = String(s).split('*')[0];
@@ -4730,14 +4732,14 @@ return tinf_uncompress;
             '<p id="pinM" role="alert" style="color:#d93025;min-height:22px"></p></form>' +
             '<p style="font-size:13px">휴대폰 번호가 바뀌었거나 확인이 안 되면 담당 영업사원에게 링크를 다시 요청해 주세요.</p></div>';
           const inp = $('pinI'), inb = $('pinB'); setTimeout(() => { try { (inb || inp).focus(); } catch (e) {} }, 50);
-          { const pc = hraw.slice(1).split('*'); if (pc.length === 2 && pinCk(pc[0]) !== pc[1]) $('pinM').textContent = '링크가 끝까지 열리지 않았습니다. 받은 메시지에서 [전체보기]를 누른 뒤 링크를 다시 눌러 주세요. 그래도 안 되면 담당 영업사원에게 링크를 다시 요청해 주세요.'; }   // 잘린 링크 알림 (2026.12.29)
+          { const pc = hraw.slice(1).split('*'); if (ckBad(pc)) $('pinM').textContent = '링크가 끝까지 열리지 않았습니다. 받은 메시지에서 [전체보기]를 누른 뒤 링크를 다시 눌러 주세요. 그래도 안 되면 담당 영업사원에게 링크를 다시 요청해 주세요.'; }   // 잘린 링크 알림 (2026.12.29)
           if (inb) inb.oninput = () => { if (String(inb.value).replace(/\D/g, '').length === 6) inp.focus(); };
           $('pinF').onsubmit = async ev => { ev.preventDefault(); const p4 = String(inp.value || '').replace(/\D/g, ''), b6 = inb ? String(inb.value || '').replace(/\D/g, '') : '';
             if (inb && b6.length !== 6) { $('pinM').textContent = '생년월일 숫자 6자리를 입력해 주세요.'; inb.focus(); return; }
             if (p4.length !== 4) { $('pinM').textContent = '휴대폰 번호 뒷자리 숫자 4자리를 입력해 주세요.'; inp.focus(); return; }
             $('pinM').textContent = '확인 중…';
             try { const r = await pinUnwrap(hraw.slice(0), inb ? b6 + '|' + p4 : p4); ov.innerHTML = '<div class="in"><h2>계약서를 불러오는 중…</h2></div>'; done(linkNorm(r)); }
-            catch (e) { const pc = hraw.slice(1).split('*'); $('pinM').textContent = pc.length === 2 && pinCk(pc[0]) !== pc[1] ? '링크가 끝까지 열리지 않았습니다. 받은 메시지에서 [전체보기]를 누른 뒤 링크를 다시 눌러 주세요.' : '입력한 번호가 맞지 않습니다. 다시 확인해 주세요. 생년월일은 6자리(예: 850312), 휴대폰은 이 링크를 받은 번호의 끝 4자리입니다.'; inp.value = ''; (inb || inp).focus(); } };
+            catch (e) { const pc = hraw.slice(1).split('*'); $('pinM').textContent = ckBad(pc) ? '링크가 끝까지 열리지 않았습니다. 받은 메시지에서 [전체보기]를 누른 뒤 링크를 다시 눌러 주세요.' : '입력한 번호가 맞지 않습니다. 다시 확인해 주세요. 생년월일은 6자리(예: 850312), 휴대폰은 이 링크를 받은 번호의 끝 4자리입니다.' + pinHint(hraw); inp.value = ''; (inb || inp).focus(); } };
         });
       }
       for (let i = 0; i < 100 && !window.__tryW; i++) await new Promise(r => setTimeout(r, 100));
