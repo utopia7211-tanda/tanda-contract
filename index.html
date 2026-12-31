@@ -4714,13 +4714,24 @@ return tinf_uncompress;
   }
   ES.cust = !OFF && /^#e=/.test(location.hash);
   if (ES.cust) {   // 고객 휴대폰: 링크로 열림 · 영업사원 로그인 없이 서명 화면만 (2026.12.25부터 휴대폰 뒷자리 4자리 본인 확인)
-    if (/KAKAOTALK/i.test(navigator.userAgent) && !/[?&]kx=1/.test(location.search)) {   // 카톡 안 브라우저는 PDF 저장이 막힘 → 휴대폰 기본 브라우저로 다시 열기 (2026.12.29)
-      const u = location.origin + location.pathname + (location.search ? location.search + '&' : '?') + 'kx=1' + location.hash;
-      try { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(u); } catch (e) {}
-    }
-    const hraw = decodeURIComponent(location.hash.slice(3)).replace(/\s/g, ''); let raw = linkNorm(hraw); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     document.documentElement.classList.add('es-cust'); css.textContent += '.es-cust #sgOv{display:none!important}';
     ov.hidden = false; document.body.style.overflow = 'hidden'; ov.innerHTML = '<div class="in"><h2>계약서를 불러오는 중…</h2></div>';
+    if (/KAKAOTALK/i.test(navigator.userAgent) && !/[?&]kx=1/.test(location.search)) {   // 카톡 안 브라우저는 PDF 저장이 막힘 → 서명 전에 휴대폰 기본 브라우저로 옮기도록 안내 (2026.12.31)
+      const u = location.origin + location.pathname + (location.search ? location.search + '&' : '?') + 'kx=1' + location.hash;
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+      const tryOpen = () => { try { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(u); } catch (e) {} };
+      ov.innerHTML = '<div class="in"><h2>휴대폰 브라우저로 열어 주세요</h2>'
+        + '<p style="background:#fff4e5;border-radius:10px;padding:12px 14px;font-size:16.5px;line-height:1.75"><b>카카오톡 안에서는 서명한 계약서 PDF가 저장되지 않습니다.</b><br>아래 방법으로 휴대폰 기본 브라우저(사파리·크롬)에서 다시 열어 주세요. 이 화면에서 먼저 서명하면 브라우저에서 다시 서명해야 합니다.</p>'
+        + (isIOS
+            ? '<ol style="font-size:16.5px;line-height:1.95;padding-left:22px;color:#111827"><li>이 화면 <b>오른쪽 아래의 공유 아이콘</b>(네모에서 화살표가 위로 나온 모양)을 누릅니다.</li><li>목록에서 <b>「Safari로 열기」</b>를 누릅니다.</li><li>열린 사파리 화면에서 생년월일·휴대폰 뒷자리를 넣고 서명해 주세요.</li></ol><p style="font-size:14px;color:#6b7280">공유 아이콘이 없으면 오른쪽 위 <b>점 세 개(⋯)</b>를 눌러 <b>「다른 브라우저로 열기」</b>를 선택해 주세요.</p>'
+            : '<ol style="font-size:16.5px;line-height:1.95;padding-left:22px;color:#111827"><li>아래 <b>[휴대폰 브라우저로 열기]</b>를 누릅니다.</li><li>열린 브라우저 화면에서 생년월일·휴대폰 뒷자리를 넣고 서명해 주세요.</li></ol><p style="font-size:14px;color:#6b7280">버튼을 눌러도 안 열리면 오른쪽 위 <b>점 세 개(⋮)</b>를 눌러 <b>「다른 브라우저로 열기」</b>를 선택해 주세요.</p>')
+        + '<div id="kkTip" role="status" style="font-size:14px;color:#2b6a3e;min-height:20px;margin:4px 2px"></div></div>'
+        + bar((isIOS ? '' : '<button type="button" class="btn" id="kkOpen">휴대폰 브라우저로 열기</button>') + '<button type="button" class="btn ghost" id="kkCopy">링크 복사</button>');
+      const ob = $('kkOpen'); if (ob) ob.onclick = tryOpen;
+      const cb = $('kkCopy'); if (cb) cb.onclick = async () => { const ok = await copyText(u); $('kkTip').textContent = ok ? '링크를 복사했습니다. 사파리·크롬 주소창에 붙여넣어 열어 주세요.' : '복사가 안 됩니다. 위 안내대로 「다른 브라우저로 열기」를 눌러 주세요.'; };
+      if (!isIOS) setTimeout(tryOpen, 60);   // 안드로이드는 자동 전환 시도 (iOS는 이 방식이 안 먹어 수동 안내만)
+    } else {
+    const hraw = decodeURIComponent(location.hash.slice(3)).replace(/\s/g, ''); let raw = linkNorm(hraw); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     (async () => {
       if (hraw[0] === PIN_MARK || hraw[0] === PIN_MARK2) {   // 본인 확인: (생년월일 6자리 +) 링크를 받은 휴대폰 번호 뒷자리 4자리
         const withB = hraw[0] === PIN_MARK2, IST = 'width:100%;box-sizing:border-box;font-size:26px;letter-spacing:8px;text-align:center;padding:13px;border:1.5px solid #d0d5dd;border-radius:12px;margin:6px 0 4px';
@@ -4759,6 +4770,7 @@ return tinf_uncompress;
       if (!ADDK() && !EXTK() && blockIfMissing()) { try { document.querySelectorAll('.modal,.ov,[role=dialog]').forEach(m => { if (m !== ov) m.hidden = true; }); } catch (e) {} return fail('계약서에 비어 있는 항목이 있어 서명을 진행할 수 없습니다. 담당 영업사원에게 연락해 주세요.'); }
       start();
     })();
+    }
   }
   // ---------- 디자인 (심플 · 가독성) ----------
   css.textContent += [
