@@ -3852,14 +3852,17 @@ return tinf_uncompress;
   }
   async function sendLinkPop(msg, name, phone, ta, made) {
     const ok = await copyText(msg, ta), dg = String(phone || '').replace(/\D/g, '');
-    const smsHref = dg.length >= 10 ? `sms:${dg}${/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}` : '';
-    const how = IS_PC
-      ? `<ol><li>PC 카카오톡에서 <b>${esc2(name)}</b> 대화방을 엽니다.</li><li>입력칸을 누르고 <b>Ctrl + V</b>로 붙여넣은 뒤 보냅니다.</li></ol><p style="font-size:14px;color:#555;margin:6px 0 0">문자로 보내려면 휴대폰에서 이 작성기를 열고 같은 버튼을 누르세요. 카카오톡에서 링크가 열리지 않으면 문자로 다시 보내 주세요.</p>`
-      : `<ol><li><b>문자</b>(권장) 또는 카카오톡에서 <b>${esc2(name)}</b> 대화방을 엽니다.</li><li>입력칸을 <b>길게 눌러 붙여넣기</b> 한 뒤 보냅니다.</li></ol>`;
-    pop.innerHTML = `<div class="bx"><h3 class="${ok ? 'ok' : 'bad'}">${made ? '링크를 만들고 ' : ''}${ok ? '메시지를 복사했습니다' : '자동 복사가 막혀 있습니다'}</h3>
-      <div style="background:#f4f4f4;border-radius:10px;padding:10px 12px;font-size:17px;margin-bottom:6px"><div>받는 사람 <b>${esc2(name)}</b></div><div>연락처 <b>${esc2(phone || '연락처 없음')}</b></div></div>
-      ${ok ? how : `<p style="margin:0">아래 메시지를 ${IS_PC ? '전체 선택(Ctrl + A) → 복사(Ctrl + C)' : '길게 눌러 전체 선택 → 복사'}한 뒤 받는 사람 대화방에 붙여넣어 보내 주세요.</p><textarea readonly style="width:100%;height:100px;font-size:12px;box-sizing:border-box;margin-top:6px">${esc2(msg)}</textarea>`}
-      ${!IS_PC && smsHref ? `<a href="${smsHref}" style="display:block;text-align:center;text-decoration:none;margin-top:10px;min-height:50px;line-height:50px;border-radius:10px;background:#E60012;color:#fff;font-weight:700;font-size:17px">문자 앱 바로 열기</a>` : ''}
+    const isIOSd = /iP(hone|ad|od)/.test(navigator.userAgent);
+    const smsHref = `sms:${dg.length >= 10 ? dg : ''}${isIOSd ? '&' : '?'}body=${encodeURIComponent(msg)}`;   // 서명 링크는 문자로 보내는 것을 권장 — 문자 링크는 사파리·크롬에서 바로 열림 (2026.12.31)
+    const taBox = `<textarea readonly style="width:100%;height:90px;font-size:12px;box-sizing:border-box;margin-top:6px">${esc2(msg)}</textarea>`;
+    const kakaoNote = ok ? `메시지가 복사되어 있습니다. 카카오톡 ${esc2(name)} 대화방에서 입력칸을 길게 눌러 붙여넣어 보내세요. (아이폰 고객은 링크가 안 열릴 수 있어 문자를 권합니다.)` : '아래 메시지를 길게 눌러 전체 선택 → 복사한 뒤 붙여넣어 보내세요.';
+    const head2 = made ? '링크를 만들었습니다' : (ok ? '메시지를 복사했습니다' : '자동 복사가 막혀 있습니다');
+    const body = IS_PC
+      ? `<p style="margin:0 0 6px;font-size:15.5px"><b>문자로 보내 주세요.</b> 문자로 보낸 링크는 고객이 누르면 사파리·크롬에서 바로 열려 서명·저장이 됩니다. 카카오톡으로 보내면 특히 아이폰에서 링크가 열리지 않을 수 있습니다.</p><p style="margin:0 0 6px;font-size:15px;color:#555">휴대폰에서 이 작성기를 열고 [문자로 보내기]를 누르면 문자 앱이 바로 열립니다. PC에서는 아래 복사된 메시지를 고객에게 문자로 보내 주세요.</p>${taBox}`
+      : `<a href="${smsHref}" style="display:block;text-align:center;text-decoration:none;margin:0 0 8px;min-height:54px;line-height:54px;border-radius:12px;background:#E60012;color:#fff;font-weight:800;font-size:18px">문자로 보내기 (권장)</a><p style="margin:0 0 8px;font-size:14.5px;color:#555">문자로 보내면 고객이 링크를 눌러 바로 열 수 있습니다. 카카오톡은 아이폰에서 열기가 불편해 권하지 않습니다.</p><details><summary style="font-size:14px;color:#555">카카오톡으로 보내기</summary><div style="margin-top:6px"><p style="margin:0;font-size:14.5px">${kakaoNote}</p>${ok ? '' : taBox}</div></details>`;
+    pop.innerHTML = `<div class="bx"><h3 class="${ok ? 'ok' : 'bad'}">${head2}</h3>
+      <div style="background:#f4f4f4;border-radius:10px;padding:10px 12px;font-size:17px;margin-bottom:8px"><div>받는 사람 <b>${esc2(name)}</b></div><div>연락처 <b>${esc2(phone || '연락처 없음')}</b></div></div>
+      ${body}
       <div class="bb"><button type="button" id="esPopOk">확인</button></div></div>`;
     pop.hidden = false; $('esPopOk').focus();
     const close = () => { pop.hidden = true; }; $('esPopOk').onclick = close; pop.onclick = e => { if (e.target === pop) close(); };
